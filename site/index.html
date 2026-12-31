@@ -50,6 +50,14 @@
   .takeaway { font-size: 18px; margin: 0 0 8px; max-width: 60ch; }
   .takeaway b { font-weight: 650; }
   .status { font-size: 14px; color: var(--text-secondary); margin: 0 0 32px; max-width: 64ch; }
+  .refresh { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -16px 0 32px; font-size: 14px; color: var(--text-secondary); }
+  .refresh[hidden] { display: none; }
+  .refresh button {
+    font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-2);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  }
+  .refresh button:disabled { cursor: progress; opacity: .6; }
+  .refresh button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 
   /* Controls: native radios, so arrow keys and screen-reader state come free. */
   .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 18px; }
@@ -136,6 +144,10 @@
   <p class="lede">In hockey a player earns a <strong>point</strong> for scoring a goal or for setting one up. Add up every point a team's skaters earned, then ask what share went to its best scorer. A high share means one injury could change the team's season.</p>
   <p class="takeaway" id="takeaway"></p>
   <p class="status" id="status"></p>
+  <p class="refresh" id="refresh" hidden>
+    <button type="button" id="refresh-btn">Update now</button>
+    <span id="refresh-msg" role="status"></span>
+  </p>
 
   <div class="controls">
     <fieldset>
@@ -322,6 +334,27 @@
     $('nrows').textContent = season.stat_lines.toLocaleString('en-US');
   }
   draw();
+
+  // "Update now" exists only when the page is served by `python -m elt.serve` on
+  // this computer. Opened as a file, or hosted anywhere else, it stays hidden.
+  if (location.protocol === 'http:' && /^(127\.0\.0\.1|localhost)$/.test(location.hostname)) {
+    fetch('status').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (!s || !s.can_update) return;
+      var btn = $('refresh-btn'), msg = $('refresh-msg');
+      $('refresh').hidden = false;
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        msg.textContent = 'Fetching the latest games. This takes about a minute.';
+        fetch('update', { method: 'POST', headers: { 'X-Requested-By': 'nhl-page' } })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res.ok) { location.reload(); return; }
+            msg.textContent = 'Not updated: ' + res.message; btn.disabled = false;
+          })
+          .catch(function () { msg.textContent = 'Not updated: the local server did not answer.'; btn.disabled = false; });
+      });
+    }).catch(function () {});
+  }
 })();
 </script>
 </body>

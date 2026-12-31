@@ -309,3 +309,50 @@ def test_web_extract_builds_the_csv_columns_without_the_network():
     assert rows.loc[1, "player_name"] == "Pat Traded" and rows.loc[1, "birth_city"] == "Surrey"
     assert rows.loc[2, "height"] == 73 and rows.loc[2, "team_name"] == "Alpha Aces"
     assert not df.isna().any().any()
+
+
+def test_password_is_read_from_the_env_file(tmp_path):
+    from elt.db import password_from_env_file
+
+    env = tmp_path / ".env"
+    env.write_text("# local only\nOTHER=1\nPOSTGRES_PASSWORD='s3cret'\n", encoding="utf-8")
+    assert password_from_env_file(env) == "s3cret"
+    assert password_from_env_file(tmp_path / "missing.env") is None
+
+
+def test_local_server_serves_the_page_and_guards_the_update(tmp_path):
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    from elt.serve import make_handler
+
+    page = tmp_path / "index.html"
+    page.write_text("<!DOCTYPE html><title>t</title>", encoding="utf-8")
+    calls = []
+
+    def fake_update():
+        calls.append(1)
+        return 0, "Wrote index.html from 3 seasons"
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(page, fake_update))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        assert urllib.request.urlopen(base + "/", timeout=5).read().startswith(b"<!DOCTYPE html>")
+        assert json.load(urllib.request.urlopen(base + "/status", timeout=5))["can_update"] is True
+
+        # Without the page's header the update is refused and never runs.
+        with pytest.raises(urllib.error.HTTPError) as refused:
+            urllib.request.urlopen(urllib.request.Request(base + "/update", method="POST"), timeout=5)
+        assert refused.value.code == 403 and calls == []
+
+        ok = urllib.request.Request(base + "/update", method="POST", headers={"X-Requested-By": "nhl-page"})
+        assert json.load(urllib.request.urlopen(ok, timeout=5)) == {
+            "ok": True, "message": "Wrote index.html from 3 seasons",
+        }
+        assert calls == [1]
+    finally:
+        server.shutdown()

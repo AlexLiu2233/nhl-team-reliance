@@ -38,7 +38,6 @@ Docker Compose reads it from there, and git ignores the file.
 cp .env.example .env          # then edit the password
 docker compose up -d postgres
 pip install -r requirements.txt
-export PGPASSWORD="$(grep ^POSTGRES_PASSWORD= .env | cut -d= -f2 | tr -d '\r')"
 
 python -m elt.update                          # everything, about a minute
 python -m elt.transform top_scorers_by_team   # print one of the reports
@@ -49,7 +48,8 @@ check fails. `python -m elt.pipeline` does load, transform and check only, on
 the original extractor's CSV.
 
 Connection settings are the standard Postgres variables (`PGHOST`, `PGPORT`,
-`PGUSER`, `PGPASSWORD`, `PGDATABASE`); the defaults match the compose file.
+`PGUSER`, `PGPASSWORD`, `PGDATABASE`); the defaults match the compose file, and
+the password is read from `.env` when `PGPASSWORD` is not set.
 
 To look at the data yourself:
 
@@ -95,6 +95,17 @@ season before, and can switch to either finished season. The file is
 self-contained, so it opens straight from disk with no server. Its numbers
 come from `sql/queries/team_reliance.sql` and nothing in it is typed by hand.
 
+### Updating it by hand
+
+```bash
+python -m elt.serve      # then open http://127.0.0.1:8765
+```
+
+Served this way, the page shows an **Update now** button that runs the same
+update and reloads. The button exists only on this local address: opened as a
+file, or hosted anywhere else, the page has no way to run anything and the
+button stays hidden. The server listens on this computer only.
+
 ## Data checks
 
 Each file in `sql/checks/` selects the rows that break one rule, so a check
@@ -109,7 +120,7 @@ passes when its query returns nothing. Run them with `python -m elt.checks`.
 ## Tests
 
 ```bash
-pytest tests/load_transform_test.py   # needs Postgres up and PGPASSWORD set
+pytest tests/load_transform_test.py   # needs Postgres up
 pytest tests/extract_test.py          # some of these call the live NHL API
 ```
 

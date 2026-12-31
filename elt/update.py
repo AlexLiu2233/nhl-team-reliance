@@ -48,14 +48,13 @@ def seasons_to_cover(calendar: list[dict], now: datetime, keep: int = SEASONS_TO
     return [{**s, "complete": s["end"] < now} for s in started[-keep:]]
 
 
-def main() -> int:
-    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper())
+def run() -> tuple[int, str]:
+    """Do one update. Returns (exit code, one line saying what happened)."""
     http = HttpClient()
     now = datetime.now(timezone.utc)
     seasons = seasons_to_cover(season_calendar(http), now)
     if not seasons:
-        logger.error("The league's season list named no season that has started")
-        return 1
+        return 1, "The league's season list named no season that has started"
 
     for s in seasons:
         path = season_csv_path(s["id"])
@@ -75,10 +74,17 @@ def main() -> int:
             logger.error("Check failed: %s (%d rows), e.g. %s", name, len(rows), rows[:3])
         if failed:
             # A page built on numbers that failed their checks is worse than a stale one.
-            logger.error("Page not rebuilt")
-            return 1
-        logger.info("Wrote %s", build(conn))
-    return 0
+            return 1, "Page not rebuilt: failed checks: " + ", ".join(sorted(failed))
+        path = build(conn)
+    live = [s["id"] for s in seasons if not s["complete"]]
+    return 0, f"Wrote {path.name} from {len(seasons)} seasons" + (f"; {live[0]} is in progress" if live else "")
+
+
+def main() -> int:
+    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper())
+    code, message = run()
+    (logger.error if code else logger.info)(message)
+    return code
 
 
 if __name__ == "__main__":
