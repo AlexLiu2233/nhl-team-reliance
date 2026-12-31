@@ -116,6 +116,27 @@
   .detail p:last-child { margin: 0; }
   .detail .muted { font-size: 13px; }
 
+  /* The working: the raw rows and each step from them to the figure shown. */
+  details.work { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 8px; }
+  details.work > summary { color: var(--text-primary); }
+  ol.steps { margin: 10px 0 0; padding-left: 20px; }
+  ol.steps > li { margin-bottom: 10px; }
+  ol.steps > li > b { display: block; font-weight: 600; }
+  .calc { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+  .scroll { max-height: 330px; overflow: auto; margin-top: 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-1); }
+  .scroll table th, .scroll table td { padding: 4px 10px; }
+  .scroll thead th { position: sticky; top: 0; background: var(--surface-1); }
+  .scroll tr.counted td { font-weight: 650; box-shadow: inset 0 0 0 99px color-mix(in srgb, var(--series-1) 16%, transparent); }
+  .scroll tfoot td { font-weight: 650; border-bottom: 0; position: sticky; bottom: 0; background: var(--surface-1); }
+  .ok { color: var(--text-primary); font-weight: 600; }
+  .bad { color: #d03b3b; font-weight: 600; }
+  .log { list-style: none; padding: 0; margin: 12px 0 0; font-size: 14px; }
+  .log > li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .log > li > b { display: block; font-weight: 600; }
+  .log ul { margin: 4px 0 0; padding-left: 18px; }
+  pre.sql { margin: 8px 0 0; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 12px; line-height: 1.45; overflow-x: auto; }
+  a { color: inherit; text-decoration-color: var(--text-secondary); text-underline-offset: 2px; }
+
   h2 { font-size: 18px; margin: 44px 0 10px; }
   p { margin: 0 0 12px; max-width: 64ch; }
   .muted { color: var(--text-secondary); }
@@ -141,12 +162,12 @@
     .track { height: 22px; }
     .bar { top: 4px; } .mark { top: 6px; }
     /* The table becomes one card per team, each cell prefixed with its column name. */
-    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-    td, td.n { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 2px 0; text-align: right; white-space: normal; }
-    td::before { content: attr(data-title); color: var(--text-secondary); text-align: left; }
-    td:first-child { font-weight: 600; }
-    td:first-child::before { content: none; }
+    .cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cards tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    .cards td, .cards td.n { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 2px 0; text-align: right; white-space: normal; }
+    .cards td::before { content: attr(data-title); color: var(--text-secondary); text-align: left; }
+    .cards td:first-child { font-weight: 600; }
+    .cards td:first-child::before { content: none; }
   }
   @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
 </style>
@@ -192,7 +213,7 @@
   <details class="data">
     <summary>Show the numbers as a table</summary>
     <div class="tablewrap">
-      <table>
+      <table class="cards">
         <caption id="caption"></caption>
         <thead><tr>
           <th scope="col">Team</th><th scope="col">Top scorer</th><th scope="col" class="n">Their points</th>
@@ -206,7 +227,7 @@
 
   <h2>How to read this</h2>
   <p>Each bar is one team, longest first unless you change the order. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out; the small number at the end of the row is that change in percentage points. The thin vertical line marks the middle team, with half the league on each side.</p>
-  <p>Select a team for the detail, and press Esc to close it. The address of this page records the season, the measure, the order and the open team, so a view can be bookmarked.</p>
+  <p>Select a team for the detail, and press Esc to close it. Inside the detail, <b>Show the working</b> lists every raw row for that team and each step from those rows to the figure on its bar. The address of this page records the season, the measure, the order and the open team, so a view can be bookmarked.</p>
 
   <h2>Where the numbers come from</h2>
   <ol class="flow">
@@ -215,6 +236,11 @@
     <li>Three checks run on the data. If one fails, this page is left as it was.</li>
     <li>One SQL query ranks each team's scorers and computes the shares, and its result is written into this page. Nothing here is typed in by hand.</li>
   </ol>
+  <p>To follow one team's figure from the raw rows to its bar, select the team and choose <b>Show the working</b>.</p>
+  <details class="data" id="buildlog">
+    <summary>Show the build log: what each step produced</summary>
+    <ul class="log" id="log"></ul>
+  </details>
 
   <footer>
     <p><b>Notes:</b> A goal can hand out up to three points (the scorer and up to two helpers), so these are shares of points credited to players, not shares of goals. A player traded mid-season counts for each team only for the games played there. Goalies are not included. Early in a season the shares swing widely, because a few games are a small sample.</p>
@@ -228,7 +254,7 @@
   var D = JSON.parse(document.getElementById('data').textContent);
   var seasons = D.seasons;                      // newest first
   var KEY = { one: 'top_player_share', three: 'top_three_share' };
-  var state = { season: 0, metric: 'one', sort: 'share', open: null };
+  var state = { season: 0, metric: 'one', sort: 'share', open: null, work: false };
   var $ = function (id) { return document.getElementById(id); };
   var pct = function (v) { return v.toFixed(1) + '%'; };
   function el(tag, cls, text) {
@@ -269,6 +295,7 @@
     if (KEY[q.get('metric')]) state.metric = q.get('metric');
     if (/^(share|change|name)$/.test(q.get('sort') || '')) state.sort = q.get('sort');
     state.open = q.get('team') || null;
+    state.work = q.get('work') === '1';
   }
   function writeHash() {
     var q = new URLSearchParams();
@@ -276,6 +303,7 @@
     if (state.metric !== 'one') q.set('metric', state.metric);
     if (state.sort !== 'share') q.set('sort', state.sort);
     if (state.open) q.set('team', state.open);
+    if (state.open && state.work) q.set('work', '1');
     var h = q.toString();
     try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
   }
@@ -433,6 +461,10 @@
         d.append(el('p', 'muted', 'No ' + prev.label + ' figure for this team.'));
       }
       if (!season.complete) d.append(el('p', 'muted', 'After ' + r.games_played + ' games.'));
+      // Built only for the open team: it is the long part of the page.
+      if (isOpen && r.skaters && r.skaters.length) {
+        d.append(working(r, p, { season: season, prev: prev, k: k, who: who, byShare: byShare, rank: rank, med: med }));
+      }
       item.append(d);
       chart.append(item);
     });
@@ -453,6 +485,137 @@
     $('nrows').textContent = season.stat_lines.toLocaleString('en-US');
   }
   draw();
+
+  function when(iso) {
+    return new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+  function num(n) { return n.toLocaleString('en-US'); }
+  function step(title) {
+    var li = el('li'); li.append(el('b', null, title));
+    for (var i = 1; i < arguments.length; i++) li.append(arguments[i]);
+    return li;
+  }
+  // Half-up to one decimal, as Postgres ROUND does.
+  function round1(x) { return Math.round(x * 10) / 10; }
+
+  // One team's figure, step by step, from its raw rows to the bar. The page
+  // also redoes the arithmetic here and compares it with what the SQL returned.
+  function working(r, p, c) {
+    var S = r.skaters;                           // [name, position, games, goals, assists, points], best first
+    var n = c.k === 'top_player_share' ? 1 : Math.min(3, S.length);
+    var total = S.reduce(function (a, x) { return a + x[5]; }, 0);
+    var counted = S.slice(0, n).reduce(function (a, x) { return a + x[5]; }, 0);
+    var share = round1(100 * counted / total);
+
+    var box = el('details', 'work'); box.open = state.work;
+    box.append(el('summary', null, 'Show the working: from raw rows to ' + pct(r[c.k])));
+    box.addEventListener('toggle', function () { state.work = box.open; writeHash(); });
+    var ol = el('ol', 'steps');
+
+    // 1. Raw
+    var src = el('span');
+    var url = c.season.source_url ? c.season.source_url.replace('{team}', r.team_id) : null;
+    src.append(S.length + ' skater rows for ' + r.team_name + ' in ' + c.season.label + ', one per skater who played for the team');
+    if (url) { var a = el('a', null, url.replace('https://', '')); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(', fetched from ', a); }
+    src.append(c.season.loaded_at ? '. Loaded into the database ' + when(c.season.loaded_at) + '.' : '.');
+    ol.append(step('Start from the raw rows', src));
+
+    // 2. Rank
+    var wrap = el('div', 'scroll'), table = el('table'), thead = el('thead'), hr = el('tr'), tb = el('tbody');
+    [['#', 1], ['Skater'], ['Pos'], ['Games', 1], ['Goals', 1], ['Assists', 1], ['Points', 1], ['Of team', 1]].forEach(function (h) {
+      var th = el('th', h[1] ? 'n' : null, h[0]); th.scope = 'col'; hr.append(th);
+    });
+    thead.append(hr);
+    S.forEach(function (x, i) {
+      var tr = el('tr', i < n ? 'counted' : null);
+      [[i + 1, 1], [x[0]], [x[1]], [x[2], 1], [x[3], 1], [x[4], 1], [x[5], 1], [pct(100 * x[5] / total), 1]].forEach(function (cell) {
+        tr.append(el('td', cell[1] ? 'n' : null, cell[0]));
+      });
+      tb.append(tr);
+    });
+    var tf = el('tfoot'), fr = el('tr'), sum = function (i) { return S.reduce(function (a, x) { return a + x[i]; }, 0); };
+    [['', 1], ['All ' + S.length + ' skaters'], [''], ['', 1], [sum(3), 1], [sum(4), 1], [total, 1], ['100.0%', 1]].forEach(function (cell) {
+      fr.append(el('td', cell[1] ? 'n' : null, cell[0]));
+    });
+    tf.append(fr); table.append(thead, tb, tf); wrap.append(table);
+    ol.append(step('Rank the skaters by points',
+      'Points are goals plus assists. Ties are broken by name. The highlighted ' + (n === 1 ? 'row is' : 'rows are') + ' the ' + c.who + '.', wrap));
+
+    // 3. Team total
+    ol.append(step('Add up the team', el('div', 'calc', 'points of all ' + S.length + ' skaters = ' + total)));
+
+    // 4. Share
+    var parts = S.slice(0, n).map(function (x) { return x[5]; });
+    var line = (n > 1 ? parts.join(' + ') + ' = ' + counted + '\n' : '') +
+      counted + ' \u00f7 ' + total + ' \u00d7 100 = ' + (100 * counted / total).toFixed(3) + ' \u2192 ' + pct(share);
+    var calc = el('div', 'calc', line); calc.style.whiteSpace = 'pre-wrap';
+    ol.append(step('Divide the ' + c.who + '\u2019' + (n === 1 ? 's' : '') + ' points by the team\u2019s', calc,
+      'Rounded to one decimal place. This is the length of the bar.'));
+
+    // 5. Season before
+    if (p) {
+      ol.append(step('Compare with ' + c.prev.label,
+        'The same steps on that season\u2019s rows give ' + pct(p[c.k]) + ' (the diamond).',
+        el('div', 'calc', r[c.k].toFixed(1) + ' \u2212 ' + p[c.k].toFixed(1) + ' = ' + signed(r[c.k] - p[c.k]) + ' percentage points')));
+    }
+
+    // 6. Place in the league
+    var vals = c.byShare.map(function (t) { return t[c.k]; }), m = vals.length >> 1;
+    var mid = vals.length % 2
+      ? 'the ' + ordinal(m + 1) + ' of ' + vals.length + ' shares = ' + pct(vals[m])
+      : '(' + pct(vals[m - 1]) + ' + ' + pct(vals[m]) + ') \u00f7 2 = ' + c.med.toFixed(2) + '%, the ' + ordinal(m) + ' and ' + ordinal(m + 1) + ' of ' + vals.length + ' shares';
+    ol.append(step('Place it in the league',
+      'Every team\u2019s share is worked out the same way and sorted, highest first. ' + r.team_name + ' is ' + ordinal(c.rank[r.team_name]) + ' of ' + vals.length + '.',
+      el('div', 'calc', 'middle team: ' + mid)));
+
+    // 7. Cross-check against the SQL
+    var wrong = [];
+    function same(label, mine, theirs) { if (Math.abs(mine - theirs) > 0.0501) wrong.push(label + ': ' + mine + ' here, ' + theirs + ' from the query'); }
+    var three = S.slice(0, 3).reduce(function (a, x) { return a + x[5]; }, 0);
+    same('team points', total, r.team_points);
+    same('top scorer points', S[0][5], r.top_player_points);
+    same('top three points', three, r.top_three_points);
+    same('top scorer share', round1(100 * S[0][5] / total), r.top_player_share);
+    same('top three share', round1(100 * three / total), r.top_three_share);
+    var verdict = wrong.length
+      ? el('span', 'bad', 'Mismatch. ' + wrong.join('; ') + '.')
+      : el('span', 'ok', '\u2713 All five figures match.');
+    ol.append(step('Cross-check',
+      'The figures on this page come from one SQL query run in the database. The steps above were redone just now in your browser from the rows in step 2, and compared with the query\u2019s result. ', verdict));
+
+    box.append(ol);
+    return box;
+  }
+
+  // The build log: what each pipeline step actually produced for this build.
+  (function () {
+    var L = D.log, ul = $('log');
+    if (!L) { $('buildlog').hidden = true; return; }
+    function entry(title, lines) {
+      var li = el('li'); li.append(el('b', null, title));
+      var inner = el('ul'); lines.forEach(function (x) { var i = el('li'); i.append.apply(i, [].concat(x)); inner.append(i); });
+      li.append(inner); ul.append(li);
+      return li;
+    }
+    entry('1. Extract and load', seasons.map(function (s) {
+      return s.label + ': ' + num(s.raw_rows || 0) + ' raw rows from ' + (s.source || 'the source') + ' (' + (s.dataset || 'n/a') + ')' +
+        (s.loaded_at ? ', loaded ' + when(s.loaded_at) : '') + (s.complete ? '' : '. Season in progress, fetched again on every update');
+    }).concat(['Total in raw_skater_season: ' + num(L.tables.raw_skater_season) + ' rows']));
+    entry('2. Transform', [
+      'teams: ' + num(L.tables.teams) + ' rows',
+      'players: ' + num(L.tables.players) + ' rows (one per person, however many teams)',
+      'player_team_seasons: ' + num(L.tables.player_team_seasons) + ' stat lines (one per player, per team, per season)'
+    ]);
+    entry('3. Checks', L.checks.map(function (c) {
+      return [el('span', c.failed ? 'bad' : 'ok', c.failed ? '\u2717 failed, ' + c.failed + ' rows' : '\u2713 passed'), ' ' + c.name + '. ' + c.rule];
+    }));
+    var teams = seasons.reduce(function (a, s) { return a + s.teams.length; }, 0);
+    var q = entry('4. Report', [
+      L.query.file + ' returned ' + teams + ' rows: ' + seasons.map(function (s) { return s.teams.length + ' teams for ' + s.label; }).join(', '),
+      'Written into this page ' + when(L.built_at) + '. The query, exactly as run:'
+    ]);
+    q.append(el('pre', 'sql', L.query.sql));
+  })();
 
   // "Update now" exists only when the page is served by `python -m elt.serve` on
   // this computer. Opened as a file, or hosted anywhere else, it stays hidden.

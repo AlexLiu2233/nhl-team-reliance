@@ -259,6 +259,20 @@ def test_report_page_carries_the_query_result(conn, two_season_csv, tmp_path):
     assert newest["stat_lines"] == len(NEXT_SEASON_ROWS)
     assert [t["team_name"] for t in newest["teams"]] == ["Beta Bears", "Alpha Aces"]
     assert "__DATA__" not in html
+    # The working: each team carries its raw rows, best scorer first, and they
+    # add up to the figures the query returned.
+    for team in newest["teams"]:
+        points = [line[5] for line in team["skaters"]]
+        assert points == sorted(points, reverse=True)
+        assert sum(points) == team["team_points"] and points[0] == team["top_player_points"]
+        assert team["skaters"][0][0] == team["top_player"]
+    assert newest["raw_rows"] == len(NEXT_SEASON_ROWS) and newest["loaded_at"]
+    assert "/club-stats/{team}/20252026/" in newest["source_url"]
+    # The build log: row counts, the checks with their rules, and the query as run.
+    log = data["log"]
+    assert log["tables"]["raw_skater_season"] == len(ROWS) + len(NEXT_SEASON_ROWS)
+    assert [c["failed"] for c in log["checks"]] == [0, 0, 0] and all(c["rule"] for c in log["checks"])
+    assert "ROW_NUMBER()" in log["query"]["sql"]
 
 
 def test_seasons_to_cover_picks_started_seasons_and_marks_the_live_one():
