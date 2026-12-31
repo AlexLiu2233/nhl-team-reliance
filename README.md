@@ -13,7 +13,12 @@ marks the middle team.
 
 On the page you can switch season, switch between the top scorer and the top
 three, order the teams by share, by change since last season or by name, and
-select a team for its three scorers and its rank. The address records the
+select a team for its three scorers and its rank. Inside a team, **Show the
+working** lists every raw row for that team and each step from those rows to
+the figure on its bar, then redoes the arithmetic in the browser and compares
+it with the SQL result. Lower down, the build log shows what each pipeline
+step produced: rows loaded per season, table sizes, each check and its
+result, and the query exactly as run. The address records the
 view (`#season=2025-26&metric=three&sort=change&team=EDM`), so it can be
 bookmarked and survives an update.
 
@@ -64,6 +69,7 @@ docker compose exec postgres psql -U nhluser -d nhldb
 | Query | Shows |
 |---|---|
 | `team_reliance` | the page's numbers, every season |
+| `team_skaters` | every skater's line, every season: the rows behind the page's working |
 | `team_totals` | goals and points per team |
 | `top_scorers_by_team` | top three scorers on each team |
 | `traded_players` | players with more than one team this season |
