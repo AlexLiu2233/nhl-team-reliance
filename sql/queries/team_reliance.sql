@@ -2,6 +2,7 @@
 -- three, for every season loaded. "Points" are goals plus assists credited to
 -- players while on that team. games_played is the most games any one skater
 -- has played for the team, which stands in for how far into a season it is.
+-- top_three names the three scorers behind top_three_points, best first.
 WITH ranked AS (
     SELECT s.season_id,
            s.team_id,
@@ -24,9 +25,12 @@ SELECT r.season_id,
        MAX(r.team_points)                                 AS team_points,
        MAX(r.games_played)                                AS games_played,
        ROUND(100.0 * MAX(r.points) FILTER (WHERE r.team_rank = 1)  / NULLIF(MAX(r.team_points), 0), 1) AS top_player_share,
-       ROUND(100.0 * SUM(r.points) FILTER (WHERE r.team_rank <= 3) / NULLIF(MAX(r.team_points), 0), 1) AS top_three_share
+       ROUND(100.0 * SUM(r.points) FILTER (WHERE r.team_rank <= 3) / NULLIF(MAX(r.team_points), 0), 1) AS top_three_share,
+       t.team_id,
+       JSON_AGG(JSON_BUILD_OBJECT('name', r.player_name, 'points', r.points) ORDER BY r.team_rank)
+           FILTER (WHERE r.team_rank <= 3)                AS top_three
 FROM ranked AS r
 JOIN teams AS t ON t.team_id = r.team_id
-GROUP BY r.season_id, t.team_name
+GROUP BY r.season_id, t.team_id, t.team_name
 HAVING MAX(r.team_points) > 0
 ORDER BY r.season_id DESC, top_player_share DESC, t.team_name;

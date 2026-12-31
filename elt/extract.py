@@ -86,7 +86,11 @@ def stat_rows(http: HttpClient, season_id: int, teams: dict[str, str]) -> list[d
     for team_id, team_name in teams.items():
         try:
             payload = http.get_json(f"{WEB_URL}/club-stats/{team_id}/{season_id}/{REGULAR_SEASON}")
-        except requests.HTTPError as e:  # a team that did not exist that season answers 404
+        except requests.HTTPError as e:
+            # Only a team that did not exist that season (404) may be skipped. Any
+            # other failure stops the run: a page missing a team would look complete.
+            if e.response is None or e.response.status_code != 404:
+                raise
             logger.warning("No club stats for %s in %s (%s)", team_id, season_id, e)
             continue
         for s in payload.get("skaters", []):

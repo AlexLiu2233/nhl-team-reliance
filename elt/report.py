@@ -67,7 +67,11 @@ def render(data: dict) -> str:
 
 def build(conn: psycopg.Connection, out_path: Path = DEFAULT_OUT) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(render(collect(conn)), encoding="utf-8", newline="\n")
+    # Written beside the page and then swapped in, so a reader (or the local
+    # server) never sees a half-written file.
+    tmp = out_path.with_name(out_path.name + ".tmp")
+    tmp.write_text(render(collect(conn)), encoding="utf-8", newline="\n")
+    os.replace(tmp, out_path)
     return out_path
 
 

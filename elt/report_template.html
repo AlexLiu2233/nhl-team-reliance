@@ -49,6 +49,8 @@
   .lede strong { color: var(--text-primary); font-weight: 600; }
   .takeaway { font-size: 18px; margin: 0 0 8px; max-width: 60ch; }
   .takeaway b { font-weight: 650; }
+  .takeaway .movers { color: var(--text-secondary); }
+  .takeaway .movers b { color: var(--text-primary); }
   .status { font-size: 14px; color: var(--text-secondary); margin: 0 0 32px; max-width: 64ch; }
   .refresh { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -16px 0 32px; font-size: 14px; color: var(--text-secondary); }
   .refresh[hidden] { display: none; }
@@ -67,6 +69,8 @@
   .seg label { position: relative; }
   .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .seg span { display: block; font-size: 14px; color: var(--text-secondary); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .seg input:disabled { cursor: not-allowed; }
+  .seg input:disabled + span { opacity: .45; }
   .seg input:checked + span { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--rule); }
   .seg input:focus-visible + span, .row:focus-visible, summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 
@@ -76,6 +80,8 @@
   .key i { display: inline-block; flex: none; }
   .key .k-bar { width: 26px; height: 10px; background: var(--series-1); border-radius: 0 3px 3px 0; }
   .key .k-mark { width: 10px; height: 10px; margin: 0 3px; }
+  .key .k-med { width: 2px; height: 14px; margin: 0 4px; background: var(--text-secondary); }
+  .key .k-delta { font-style: normal; font-weight: 600; width: 10px; text-align: center; }
 
   .chart { border-top: 1px solid var(--rule); padding-top: 8px; }
   .row {
@@ -83,6 +89,7 @@
     width: 100%; padding: 5px 6px; border: 0; border-radius: 6px; background: none;
     font: inherit; color: inherit; text-align: left; cursor: pointer;
   }
+  .has-prev .row { grid-template-columns: minmax(120px, 190px) 1fr 52px 40px; }
   .row:hover { background: var(--surface-2); }
   .chart.has-open .item:not(.open) { opacity: .35; }
   .item { transition: opacity .15s; }
@@ -97,6 +104,11 @@
   }
   .mark { position: absolute; top: 8px; width: 10px; height: 10px; margin-left: -5px; box-shadow: 0 0 0 2px var(--surface-1); }
   .row:hover .mark { box-shadow: 0 0 0 2px var(--surface-2); }
+  /* The middle team's share, repeated in every row so it reads as one vertical line. */
+  .med { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text-secondary); opacity: .55; }
+  .med.on { background: var(--surface-1); opacity: 1; top: 6px; bottom: 6px; }
+  .row:hover .med.on { background: var(--surface-2); }
+  .delta { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
   .val { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
   .detail { display: none; margin: 2px 6px 10px; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 14px; }
   .item.open .detail { display: block; }
@@ -123,6 +135,8 @@
   @media (max-width: 520px) {
     /* The name goes above its bar, so no team name is cut off. */
     .row { grid-template-columns: 1fr 48px; gap: 0 8px; padding: 6px; }
+    .has-prev .row { grid-template-columns: 1fr 48px 34px; }
+    .med.on { top: 4px; bottom: 4px; }
     .name { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
     .track { height: 22px; }
     .bar { top: 4px; } .mark { top: 6px; }
@@ -161,6 +175,14 @@
         <label><input type="radio" name="metric" value="three"><span>top three scorers</span></label>
       </div>
     </fieldset>
+    <fieldset>
+      <legend class="ctl-label">Order teams by</legend>
+      <div class="seg">
+        <label><input type="radio" name="sort" value="share" checked><span>share</span></label>
+        <label><input type="radio" name="sort" value="change"><span>change since last season</span></label>
+        <label><input type="radio" name="sort" value="name"><span>name</span></label>
+      </div>
+    </fieldset>
   </div>
 
   <div class="key" id="key"></div>
@@ -183,7 +205,8 @@
   </details>
 
   <h2>How to read this</h2>
-  <p>Each bar is one team, longest first. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out. Select a team for the detail.</p>
+  <p>Each bar is one team, longest first unless you change the order. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out; the small number at the end of the row is that change in percentage points. The thin vertical line marks the middle team, with half the league on each side.</p>
+  <p>Select a team for the detail, and press Esc to close it. The address of this page records the season, the measure, the order and the open team, so a view can be bookmarked.</p>
 
   <h2>Where the numbers come from</h2>
   <ol class="flow">
@@ -205,7 +228,7 @@
   var D = JSON.parse(document.getElementById('data').textContent);
   var seasons = D.seasons;                      // newest first
   var KEY = { one: 'top_player_share', three: 'top_three_share' };
-  var state = { season: 0, metric: 'one', open: null };
+  var state = { season: 0, metric: 'one', sort: 'share', open: null };
   var $ = function (id) { return document.getElementById(id); };
   var pct = function (v) { return v.toFixed(1) + '%'; };
   function el(tag, cls, text) {
@@ -213,6 +236,19 @@
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+  function signed(diff) {
+    if (Math.abs(diff) < 0.05) return '0.0';
+    return (diff > 0 ? '+' : '\u2212') + Math.abs(diff).toFixed(1);
+  }
+  function ordinal(n) {
+    var t = n % 100, s = (t > 10 && t < 14) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+    return n + s;
+  }
+  // "Connor McDavid" -> "McDavid": everything after the first name.
+  function surname(full) { var i = full.indexOf(' '); return i < 0 ? full : full.slice(i + 1); }
+  function topThree(r) {
+    return r.top_three && r.top_three.length ? r.top_three : [{ name: r.top_player, points: r.top_player_points }];
   }
 
   $('built').textContent = new Date(D.built + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -224,12 +260,46 @@
     label.append(input, el('span', null, s.label + (s.complete ? '' : ' so far')));
     $('season-seg').append(label);
   });
+
+  // The view lives in the address (#season=2025-26&metric=three&sort=change&team=EDM),
+  // so it survives "Update now" and can be bookmarked or sent to someone.
+  function readHash() {
+    var q = new URLSearchParams(location.hash.slice(1));
+    seasons.forEach(function (s, i) { if (s.label === q.get('season')) state.season = i; });
+    if (KEY[q.get('metric')]) state.metric = q.get('metric');
+    if (/^(share|change|name)$/.test(q.get('sort') || '')) state.sort = q.get('sort');
+    state.open = q.get('team') || null;
+  }
+  function writeHash() {
+    var q = new URLSearchParams();
+    if (state.season) q.set('season', seasons[state.season].label);
+    if (state.metric !== 'one') q.set('metric', state.metric);
+    if (state.sort !== 'share') q.set('sort', state.sort);
+    if (state.open) q.set('team', state.open);
+    var h = q.toString();
+    try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
+  }
+  function check(name, value) {
+    var input = document.querySelector('input[name="' + name + '"][value="' + value + '"]');
+    if (input) input.checked = true;
+  }
+  readHash();
+
   document.addEventListener('change', function (e) {
     if (e.target.name === 'season') { state.season = +e.target.value; state.open = null; }
     else if (e.target.name === 'metric') { state.metric = e.target.value; }
+    else if (e.target.name === 'sort') { state.sort = e.target.value; }
     else return;
     draw();
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !state.open) return;
+    var was = state.open; state.open = null; draw(); focusRow(was);
+  });
+  function focusRow(team) {
+    var b = document.querySelector('.row[data-team="' + team + '"]');
+    if (b) b.focus();
+  }
 
   function prevOf(i) { return seasons[i + 1] || null; }
   function byTeam(season) {
@@ -245,19 +315,47 @@
   function draw() {
     var season = seasons[state.season], prev = prevOf(state.season), prevTeams = byTeam(prev);
     var k = KEY[state.metric];
-    var rows = season.teams.slice().sort(function (a, b) {
+    var who = state.metric === 'one' ? 'top scorer' : 'top three scorers';
+    var byShare = season.teams.slice().sort(function (a, b) {
       return b[k] - a[k] || a.team_name.localeCompare(b.team_name);
     });
-    var who = state.metric === 'one' ? 'top scorer' : 'top three scorers';
+    var rank = {};
+    byShare.forEach(function (r, i) { rank[r.team_name] = i + 1; });
+    function change(r) { var p = prevTeams[r.team_name]; return p ? r[k] - p[k] : null; }
+
+    // Ordering by change needs a season before; the oldest season falls back to share.
+    var sort = state.sort === 'change' && !prev ? 'share' : state.sort;
+    var rows = byShare.slice();
+    if (sort === 'name') rows.sort(function (a, b) { return a.team_name.localeCompare(b.team_name); });
+    if (sort === 'change') rows.sort(function (a, b) {
+      var ca = change(a), cb = change(b);
+      if (ca == null || cb == null) return (ca == null) - (cb == null);
+      return cb - ca || a.team_name.localeCompare(b.team_name);
+    });
+    check('season', state.season); check('metric', state.metric); check('sort', sort);
+    var changeInput = document.querySelector('input[name="sort"][value="change"]');
+    changeInput.disabled = !prev;
+    changeInput.parentNode.title = prev ? '' : 'No earlier season is loaded to compare with.';
+    if (state.open && !season.teams.some(function (t) { return t.team_id === state.open; })) state.open = null;
+    writeHash();
 
     // Takeaway: the answer, in a sentence, before any chart.
-    var hi = rows[0], lo = rows[rows.length - 1], med = median(rows.map(function (r) { return r[k]; }));
+    var hi = byShare[0], lo = byShare[byShare.length - 1], med = median(byShare.map(function (r) { return r[k]; }));
     var t = $('takeaway'); t.innerHTML = '';
     t.append('Most reliant: the ', el('b', null, hi.team_name), ', whose ' + who + ' earned ',
       el('b', null, pct(hi[k])), ' of the team\u2019s points. Most balanced: the ', el('b', null, lo.team_name), ', at ',
       el('b', null, pct(lo[k])), '. The middle team is at ' + pct(med) + '.');
+    var movers = byShare.filter(function (r) { return change(r) != null; })
+      .sort(function (a, b) { return change(b) - change(a); });
+    if (movers.length > 1) {
+      var up = movers[0], down = movers[movers.length - 1];
+      var t2 = el('span', 'movers');
+      t2.append(' Since ' + prev.label + ', the ', el('b', null, up.team_name), ' moved up the most (' + signed(change(up)) +
+        ' percentage points) and the ', el('b', null, down.team_name), ' moved down the most (' + signed(change(down)) + ').');
+      t.append(t2);
+    }
 
-    var games = Math.round(median(rows.map(function (r) { return r.games_played; })));
+    var games = Math.round(median(byShare.map(function (r) { return r.games_played; })));
     $('status').textContent = season.complete
       ? 'The ' + season.label + ' regular season is finished, so these are final.'
       : 'The ' + season.label + ' season is being played now. Teams are about ' + games + ' games in, so these will keep moving.';
@@ -265,11 +363,17 @@
     // Key
     var key = $('key'); key.innerHTML = '';
     var k1 = el('span'); k1.append(el('i', 'k-bar'), season.label + (season.complete ? '' : ' so far'));
+    var k3 = el('span'); k3.append(el('i', 'k-med'), 'the middle team, ' + pct(med));
     key.append(k1);
-    if (prev) { var k2 = el('span'); k2.append(el('i', 'k-mark'), prev.label + ', the season before'); key.append(k2); }
+    if (prev) {
+      var k2 = el('span'); k2.append(el('i', 'k-mark'), prev.label + ', the season before');
+      var k4 = el('span'); k4.append(el('i', 'k-delta', '\u00b1'), 'change since then, in percentage points');
+      key.append(k2, k3, k4);
+    } else key.append(k3);
 
-    $('chart-summary').textContent = 'Ranked bar chart of all ' + rows.length + ' teams for ' + season.label +
-      ', by the share of team points earned by the ' + who + '. Highest: ' + hi.team_name + ' at ' + pct(hi[k]) +
+    var order = sort === 'share' ? 'highest share first' : sort === 'name' ? 'in team-name order' : 'biggest rise since ' + prev.label + ' first';
+    $('chart-summary').textContent = 'Bar chart of all ' + rows.length + ' teams for ' + season.label +
+      ', ' + order + ', showing the share of team points earned by the ' + who + '. Highest: ' + hi.team_name + ' at ' + pct(hi[k]) +
       '. Lowest: ' + lo.team_name + ' at ' + pct(lo[k]) + '. The same numbers are in the table below the chart.';
 
     var maxNow = Math.max.apply(null, rows.map(function (r) { return r[k]; }));
@@ -278,32 +382,47 @@
 
     var chart = $('chart'); chart.innerHTML = '';
     chart.classList.toggle('has-open', state.open != null);
+    chart.classList.toggle('has-prev', !!prev);
     rows.forEach(function (r) {
-      var p = prevTeams[r.team_name];
-      var item = el('div', 'item' + (state.open === r.team_name ? ' open' : ''));
+      var p = prevTeams[r.team_name], three = topThree(r), isOpen = state.open === r.team_id;
+      var item = el('div', 'item' + (isOpen ? ' open' : ''));
       var row = el('button', 'row'); row.type = 'button';
-      row.setAttribute('aria-expanded', String(state.open === r.team_name));
+      row.setAttribute('data-team', r.team_id);
+      row.setAttribute('aria-expanded', String(isOpen));
       var name = el('div', 'name');
-      name.append(el('div', 'team', r.team_name),
-        el('div', 'player', state.metric === 'one' ? r.top_player : r.top_player + ' and two more'));
+      var full = three.map(function (x) { return x.name; }).join(', ');
+      var player = el('div', 'player', state.metric === 'one' ? r.top_player : three.map(function (x) { return surname(x.name); }).join(', '));
+      if (state.metric === 'three') player.title = full;
+      name.append(el('div', 'team', r.team_name), player);
       var track = el('div', 'track'), bar = el('div', 'bar');
       bar.style.width = (100 * r[k] / domain) + '%';
-      track.append(bar);
+      // The middle team's share: a notch where it crosses a bar, a tick where it does not.
+      var medLine = el('div', 'med' + (r[k] >= med ? ' on' : '')); medLine.style.left = (100 * med / domain) + '%';
+      track.append(bar, medLine);
       if (p) { var mark = el('div', 'mark'); mark.style.left = (100 * p[k] / domain) + '%'; track.append(mark); }
       row.append(name, track, el('div', 'val', pct(r[k])));
+      if (prev) {
+        var delta = el('div', 'delta', p ? signed(r[k] - p[k]) : '');
+        if (p) delta.title = 'Change since ' + prev.label + ', in percentage points';
+        row.append(delta);
+      }
       row.addEventListener('click', function () {
-        state.open = state.open === r.team_name ? null : r.team_name;
+        state.open = isOpen ? null : r.team_id;
         draw();
-        var again = Array.prototype.filter.call(chart.querySelectorAll('.row'), function (b) {
-          return b.querySelector('.team').textContent === r.team_name;
-        })[0];
-        if (again) again.focus();
+        focusRow(r.team_id);
       });
       item.append(row);
 
       var d = el('div', 'detail');
       d.append(el('p', null, r.top_player + ' earned ' + r.top_player_points + ' of the team\u2019s ' + r.team_points +
-        ' points (' + pct(r.top_player_share) + '). The top three together earned ' + r.top_three_points + ' (' + pct(r.top_three_share) + ').'));
+        ' points (' + pct(r.top_player_share) + ').'));
+      if (three.length > 1) {
+        d.append(el('p', null, 'Top ' + (three.length === 3 ? 'three' : 'two') + ': ' +
+          three.map(function (x) { return x.name + ' (' + x.points + ')'; }).join(', ') +
+          '. Together they earned ' + r.top_three_points + ' (' + pct(r.top_three_share) + ').'));
+      }
+      d.append(el('p', null, ordinal(rank[r.team_name]) + ' of ' + byShare.length + ' teams for reliance on the ' + who +
+        '; the middle team is at ' + pct(med) + '.'));
       if (p) {
         var diff = r[k] - p[k];
         var word = Math.abs(diff) < 0.05 ? 'unchanged from' : (diff > 0 ? 'up ' : 'down ') + Math.abs(diff).toFixed(1) + ' percentage points from';
@@ -344,14 +463,23 @@
       $('refresh').hidden = false;
       btn.addEventListener('click', function () {
         btn.disabled = true;
-        msg.textContent = 'Fetching the latest games. This takes about a minute.';
+        var started = Date.now();
+        function tick() {
+          msg.textContent = 'Fetching the latest games. This takes about a minute (' +
+            Math.round((Date.now() - started) / 1000) + 's so far).';
+        }
+        tick();
+        var timer = setInterval(tick, 1000);
+        function failed(text) { clearInterval(timer); msg.textContent = 'Not updated: ' + text; btn.disabled = false; }
         fetch('update', { method: 'POST', headers: { 'X-Requested-By': 'nhl-page' } })
           .then(function (r) { return r.json(); })
           .then(function (res) {
-            if (res.ok) { location.reload(); return; }
-            msg.textContent = 'Not updated: ' + res.message; btn.disabled = false;
+            if (!res.ok) { failed(res.message); return; }
+            clearInterval(timer);
+            msg.textContent = 'Updated. Reloading.';
+            location.reload();
           })
-          .catch(function () { msg.textContent = 'Not updated: the local server did not answer.'; btn.disabled = false; });
+          .catch(function () { failed('the local server did not answer.'); });
       });
     }).catch(function () {});
   }
