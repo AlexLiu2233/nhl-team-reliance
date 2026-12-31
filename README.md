@@ -3,7 +3,7 @@
 Built on `nhl-elt-v2`, whose extract step this repo's load, transform, checks and page were added to.
 
 A small extract, load, transform pipeline for NHL skater stats, with a page
-that answers one question from them and updates daily.
+that answers one question from them and updates from a button.
 
 1. **Extract** (`elt/extract_web.py`): calls the NHL's public web API over
    HTTP, with rate limiting and retries, and writes one row per player, per
@@ -19,8 +19,9 @@ that answers one question from them and updates daily.
 
 `python -m elt.update` runs all five for the season being played and the two
 before it. A finished season is fetched once and kept; the one in progress is
-fetched again each run. `.github/workflows/daily.yml` runs it once a day and
-commits what changed.
+fetched again each run. Nothing runs on a schedule: the update happens when
+someone presses **Update now** on the locally served page (below), or runs
+the command.
 
 `elt/extract.py` is the original extractor. It reads a different NHL service
 (`api.nhle.com/stats/rest`), which on 2026-12-30 answered every season request
@@ -127,9 +128,6 @@ pytest tests/extract_test.py          # some of these call the live NHL API
 The load and transform tests create their own schema and drop it, so they
 never touch the tables a real run made. Without a reachable Postgres they are
 skipped, not failed.
-
-`.github/workflows/ci.yml` runs the load and transform tests against a
-Postgres service container on every push.
 
 ## Licence
 
