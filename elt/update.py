@@ -1,5 +1,5 @@
 """
-The daily update: fetch what changed, rebuild everything, rewrite the page.
+The update: fetch what changed, rebuild everything, rewrite the page.
 
     python -m elt.update
 
