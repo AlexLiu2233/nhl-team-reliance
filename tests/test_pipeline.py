@@ -3,7 +3,7 @@ Tests for load and transform against a real Postgres.
 
 They run in their own schema, created and dropped here, so they never touch
 the tables a real run made. If Postgres is not reachable (start it with
-`docker compose up -d postgres` and set PGPASSWORD), they are skipped.
+`docker compose up -d`), they are skipped.
 """
 
 import uuid
@@ -14,7 +14,8 @@ import pytest
 psycopg = pytest.importorskip("psycopg")
 
 from elt.db import connect  # noqa: E402
-from elt.load import COLUMNS, load  # noqa: E402
+from elt.extract import COLUMNS  # noqa: E402
+from elt.load import load  # noqa: E402
 from elt.transform import run_query, transform  # noqa: E402
 
 HEADER = ",".join(COLUMNS)
@@ -281,8 +282,7 @@ def test_seasons_to_cover_picks_started_seasons_and_marks_the_live_one():
 
 
 def test_web_extract_builds_the_csv_columns_without_the_network():
-    from elt.extract import NhlExtractService
-    from elt.extract_web import build_season_df
+    from elt.extract import build_season_df
 
     class FakeHttp:
         def get_json(self, url, params=None, **_):
@@ -304,7 +304,7 @@ def test_web_extract_builds_the_csv_columns_without_the_network():
             raise AssertionError(f"unexpected request: {url}")
 
     df = build_season_df(FakeHttp(), 20242025, teams={"AAA": "Alpha Aces"})
-    assert list(df.columns) == NhlExtractService.TARGET_COLUMNS
+    assert list(df.columns) == COLUMNS
     rows = df.set_index("player_id")
     assert rows.loc[1, "player_name"] == "Pat Traded" and rows.loc[1, "birth_city"] == "Surrey"
     assert rows.loc[2, "height"] == 73 and rows.loc[2, "team_name"] == "Alpha Aces"

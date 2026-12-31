@@ -29,30 +29,30 @@ season_id,team_id,team_name,player_id,player_name,position,games_played,goals,as
 20262027,ANA,Anaheim Ducks,8486052,Nikita Klepov,R,4,0,0,0,6,-2,2008-06-27,Deerfield Beach,72,192,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8476374,Sean Kuraly,C,21,2,3,5,4,0,1993-01-20,Niagara Falls,74,214,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8476854,Hampus Lindholm,D,31,1,5,6,30,10,1994-01-20,Helsingborg,76,220,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8477365,Connor Clifton,D,25,0,4,4,20,-6,1995-04-28,Matawan,72,200,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8477365,Connor Clifton,D,26,0,5,5,22,-5,1995-04-28,Matawan,72,200,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8477496,Elias Lindholm,C,26,11,11,22,10,3,1994-12-02,Boden,73,204,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8477507,Nikita Zadorov,D,29,0,9,9,84,9,1995-04-16,Moscow,79,244,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8477956,David Pastrnak,R,33,12,27,39,20,-1,1996-05-25,Havirov,72,199,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8478401,Pavel Zacha,C,38,10,19,29,14,-7,1997-04-06,Brno,76,212,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8477956,David Pastrnak,R,34,12,27,39,20,-2,1996-05-25,Havirov,72,199,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8478401,Pavel Zacha,C,39,10,19,29,14,-8,1997-04-06,Brno,76,212,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8478840,Will Borgen,D,33,2,5,7,14,17,1996-12-19,Moorhead,75,200,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8479325,Charlie McAvoy,D,33,4,20,24,38,-7,1997-12-21,Long Beach,73,215,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8479325,Charlie McAvoy,D,34,4,20,24,38,-9,1997-12-21,Long Beach,73,215,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8479591,Michael Eyssimont,C,4,1,0,1,2,-2,1996-09-09,Littleton,72,196,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8479661,Tanner Jeannot,L,38,2,6,8,47,4,1997-05-29,Estevan,74,222,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8479987,Morgan Geekie,C,39,12,22,34,19,-12,1998-07-20,Strathclair,75,212,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8479999,Casey Mittelstadt,C,39,12,11,23,14,5,1998-11-22,Eden Prairie,73,202,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8480035,Henri Jokiharju,D,5,0,0,0,2,0,1999-06-17,Oulu,72,194,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8480355,Mark Kastelic,C,39,5,6,11,81,-3,1999-03-11,Phoenix,76,231,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8481219,Jonathan Aspirot,D,16,3,2,5,20,0,1999-05-16,Mascouche,72,216,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8482175,JJ Peterka,R,39,12,18,30,6,5,2002-01-14,Munich,72,184,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8482177,Marat Khusnutdinov,C,39,7,6,13,8,6,2002-07-17,Moscow,70,189,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8479661,Tanner Jeannot,L,39,3,6,9,49,4,1997-05-29,Estevan,74,222,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8479987,Morgan Geekie,C,40,12,22,34,19,-13,1998-07-20,Strathclair,75,212,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8479999,Casey Mittelstadt,C,40,12,11,23,16,4,1998-11-22,Eden Prairie,73,202,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8480035,Henri Jokiharju,D,6,0,0,0,4,-1,1999-06-17,Oulu,72,194,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8480355,Mark Kastelic,C,40,5,6,11,81,-3,1999-03-11,Phoenix,76,231,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8481219,Jonathan Aspirot,D,17,3,2,5,27,0,1999-05-16,Mascouche,72,216,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8482175,JJ Peterka,R,40,12,18,30,6,4,2002-01-14,Munich,72,184,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8482177,Marat Khusnutdinov,C,40,7,6,13,8,6,2002-07-17,Moscow,70,189,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8482213,Riley Duran,C,1,0,0,0,2,-1,2002-01-25,Boston,74,210,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8482511,Mason Lohrei,D,38,4,11,15,4,1,2001-01-17,Baton Rouge,77,224,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8482511,Mason Lohrei,D,39,4,11,15,4,1,2001-01-17,Baton Rouge,77,224,api-web.nhle.com,club_stats_skaters
 20262027,BOS,Boston Bruins,8482634,Alex Steeves,C,2,0,0,0,2,0,1999-12-10,Saint Paul,72,205,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8483017,Frederic Brunet,D,24,1,9,10,8,0,2003-08-21,Gatineau,75,203,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8483489,Fraser Minten,C,39,13,9,22,33,2,2004-07-05,Vancouver,74,207,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8483505,Matthew Poitras,C,33,8,6,14,6,6,2004-03-10,Whitby,72,189,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8483930,Ivan Ivan,C,7,0,1,1,2,1,2002-08-20,Ostrava,72,206,api-web.nhle.com,club_stats_skaters
-20262027,BOS,Boston Bruins,8485395,James Hagens,C,31,9,11,20,4,7,2006-11-03,Hauppauge,71,186,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8483017,Frederic Brunet,D,25,1,9,10,8,1,2003-08-21,Gatineau,75,203,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8483489,Fraser Minten,C,40,13,9,22,33,2,2004-07-05,Vancouver,74,207,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8483505,Matthew Poitras,C,34,8,6,14,6,6,2004-03-10,Whitby,72,189,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8483930,Ivan Ivan,C,8,0,2,2,2,1,2002-08-20,Ostrava,72,206,api-web.nhle.com,club_stats_skaters
+20262027,BOS,Boston Bruins,8485395,James Hagens,C,32,9,11,20,4,7,2006-11-03,Hauppauge,71,186,api-web.nhle.com,club_stats_skaters
 20262027,BUF,Buffalo Sabres,8475722,Jason Zucker,L,27,4,5,9,8,-5,1992-01-16,Newport Beach,71,200,api-web.nhle.com,club_stats_skaters
 20262027,BUF,Buffalo Sabres,8475842,Sam Carrick,C,29,0,5,5,13,0,1992-02-04,Stouffville,72,209,api-web.nhle.com,club_stats_skaters
 20262027,BUF,Buffalo Sabres,8476891,Matt Grzelcyk,D,1,0,0,0,0,-1,1994-01-05,Charlestown,70,180,api-web.nhle.com,club_stats_skaters
@@ -270,32 +270,33 @@ season_id,team_id,team_name,player_id,player_name,position,games_played,goals,as
 20262027,DET,Detroit Red Wings,8484223,Axel Sandin-Pellikka,D,7,0,1,1,4,-1,2005-03-11,Gallivare,72,189,api-web.nhle.com,club_stats_skaters
 20262027,DET,Detroit Red Wings,8484471,Emmitt Finnie,C,40,13,9,22,19,6,2005-06-27,Lethbridge,74,196,api-web.nhle.com,club_stats_skaters
 20262027,DET,Detroit Red Wings,8484794,Michael Brandsegg-Nygård,R,40,6,11,17,24,14,2005-10-05,Oslo,73,205,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8475218,Mattias Ekholm,D,39,4,14,18,38,31,1990-05-24,Borlange,76,211,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8475218,Mattias Ekholm,D,40,4,14,18,38,31,1990-05-24,Borlange,76,211,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8475786,Zach Hyman,L,14,4,2,6,4,-2,1992-06-09,Toronto,73,208,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8476454,Ryan Nugent-Hopkins,C,27,5,11,16,14,-5,1993-04-12,Burnaby,72,190,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8476473,Connor Murphy,D,41,0,4,4,39,-2,1993-03-26,Boston,76,210,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8477450,Jason Dickinson,C,31,2,6,8,0,-2,1995-07-04,Georgetown,74,204,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8477934,Leon Draisaitl,C,41,32,41,73,14,32,1995-10-27,Cologne,75,215,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8477953,Kasperi Kapanen,R,41,8,11,19,25,-1,1996-07-23,Kuopio,73,197,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8478013,Jake Walman,D,20,0,1,1,8,-8,1996-02-20,Toronto,73,210,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8478402,Connor McDavid,C,41,28,59,87,20,40,1997-01-13,Richmond Hill,74,190,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8478472,Mathieu Joseph,R,41,7,9,16,12,-2,1997-02-09,Laval,73,188,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8478854,Ryan Shea,D,41,1,9,10,8,0,1997-02-11,Milton,73,195,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8476454,Ryan Nugent-Hopkins,C,28,5,13,18,14,-4,1993-04-12,Burnaby,72,190,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8476473,Connor Murphy,D,42,0,5,5,41,-1,1993-03-26,Boston,76,210,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8477384,Joshua Brown,D,1,0,0,0,2,-1,1994-01-21,London,78,225,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8477450,Jason Dickinson,C,32,2,6,8,2,-2,1995-07-04,Georgetown,74,204,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8477934,Leon Draisaitl,C,42,32,42,74,14,33,1995-10-27,Cologne,75,215,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8477953,Kasperi Kapanen,R,42,8,11,19,25,-1,1996-07-23,Kuopio,73,197,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8478013,Jake Walman,D,21,0,1,1,8,-7,1996-02-20,Toronto,73,210,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8478402,Connor McDavid,C,42,28,61,89,20,41,1997-01-13,Richmond Hill,74,190,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8478472,Mathieu Joseph,R,42,7,9,16,14,-2,1997-02-09,Laval,73,188,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8478854,Ryan Shea,D,42,1,10,11,8,0,1997-02-11,Milton,73,195,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8479365,Trent Frederic,C,33,1,0,1,31,-2,1998-02-11,St. Louis,75,218,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8479368,Max Jones,L,16,0,0,0,12,-8,1998-02-17,Rochester,75,225,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8479638,Justin Brazeau,R,4,0,0,0,0,1,1998-02-02,New Liskeard,79,236,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8480029,Alex Formenton,L,41,3,5,8,11,2,1999-09-13,Barrie,75,193,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8480803,Evan Bouchard,D,41,15,44,59,16,34,1999-10-20,Oakville,74,196,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8479638,Justin Brazeau,R,5,1,0,1,0,0,1998-02-02,New Liskeard,79,236,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8480029,Alex Formenton,L,42,3,5,8,11,2,1999-09-13,Barrie,75,193,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8480803,Evan Bouchard,D,42,16,45,61,16,35,1999-10-20,Oakville,74,196,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8480834,Ty Emberson,D,34,0,3,3,15,0,2000-05-23,Eau Claire,73,202,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8480842,Filip Hallander,C,15,1,0,1,8,-3,2000-06-29,Sundsvall,74,207,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8481617,Vasily Podkolzin,R,41,19,12,31,35,18,2001-06-24,Moscow,73,212,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8481617,Vasily Podkolzin,R,42,20,12,32,35,20,2001-06-24,Moscow,73,212,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8482166,Shakir Mukhamadullin,D,31,1,1,2,6,-8,2002-01-10,Ufa,77,205,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8482703,Colton Dach,C,34,7,4,11,31,-1,2003-01-04,Fort Saskatchewan,75,215,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8482703,Colton Dach,C,35,8,4,12,36,0,2003-01-04,Fort Saskatchewan,75,215,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8482759,Viljami Marjala,L,3,1,0,1,4,0,2003-01-29,Oulu,73,186,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8483455,Isaac Howard,L,16,1,2,3,2,-1,2004-03-30,Hudson,70,185,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8483512,Matt Savoie,C,5,0,1,1,2,1,2004-01-01,St. Albert,69,180,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8483512,Matt Savoie,C,6,0,1,1,2,0,2004-01-01,St. Albert,69,180,api-web.nhle.com,club_stats_skaters
 20262027,EDM,Edmonton Oilers,8484509,Josh Samanski,C,6,0,1,1,8,1,2002-03-22,Erding,74,198,api-web.nhle.com,club_stats_skaters
-20262027,EDM,Edmonton Oilers,8486161,Owen Michaels,R,41,5,2,7,10,-10,2002-05-01,Detroit,73,184,api-web.nhle.com,club_stats_skaters
+20262027,EDM,Edmonton Oilers,8486161,Owen Michaels,R,42,5,2,7,10,-11,2002-05-01,Detroit,73,184,api-web.nhle.com,club_stats_skaters
 20262027,FLA,Florida Panthers,8473419,Brad Marchand,L,18,3,9,12,18,-1,1988-05-11,Halifax,69,180,api-web.nhle.com,club_stats_skaters
 20262027,FLA,Florida Panthers,8474189,Lars Eller,C,38,5,8,13,6,9,1989-05-08,Rodovre,74,207,api-web.nhle.com,club_stats_skaters
 20262027,FLA,Florida Panthers,8475179,Dmitry Kulikov,D,39,1,6,7,20,-1,1990-10-29,Lipetsk,73,212,api-web.nhle.com,club_stats_skaters
@@ -725,6 +726,33 @@ season_id,team_id,team_name,player_id,player_name,position,games_played,goals,as
 20262027,TOR,Toronto Maple Leafs,8484287,Cole McWard,D,2,0,0,0,0,1,2001-06-09,Fenton,74,196,api-web.nhle.com,club_stats_skaters
 20262027,TOR,Toronto Maple Leafs,8484805,Ben Danford,D,6,0,1,1,0,-5,2006-02-06,Belleville,74,200,api-web.nhle.com,club_stats_skaters
 20262027,TOR,Toronto Maple Leafs,8486067,Gavin McKenna,L,39,10,13,23,8,-17,2007-12-20,Whitehorse,71,164,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8475314,Anders Lee,L,41,8,14,22,14,-2,1990-07-03,Edina,75,234,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8476389,Vincent Trocheck,C,41,10,15,25,19,5,1993-07-11,Pittsburgh,71,187,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8477070,Liam O'Brien,C,18,1,0,1,45,0,1994-07-29,Halifax,73,215,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8477220,Nate Schmidt,D,26,1,5,6,0,0,1991-07-16,St. Cloud,72,197,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8477346,MacKenzie Weegar,D,41,2,11,13,34,2,1994-01-07,Ottawa,72,206,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8477951,Nick Schmaltz,C,28,12,13,25,6,-15,1996-02-23,Madison,72,184,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8478474,Lawson Crouse,L,41,7,5,12,19,1,1997-06-23,Mt. Brydges,76,214,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8478507,John Marino,D,18,4,4,8,14,5,1997-05-21,North Easton,73,200,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8478831,Kevin Stenlund,C,41,3,8,11,20,0,1996-09-20,Stockholm,75,213,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8479343,Clayton Keller,R,40,8,32,40,26,-12,1998-07-29,Chesterfield,70,175,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8479369,Andrew Peeke,D,41,4,9,13,37,0,1998-03-17,Parkland,75,214,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8479410,Mikhail Sergachev,D,33,7,20,27,38,-1,1998-06-25,Nizhnekamsk,75,212,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8479619,Michael Carcone,L,15,1,2,3,4,-1,1996-05-19,Ajax,69,182,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8479977,Kailer Yamamoto,R,30,3,11,14,10,2,1998-09-29,Spokane,69,178,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8480084,Nick DeSimone,D,16,0,0,0,4,-8,1994-11-21,East Amherst,74,194,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8480849,Barrett Hayton,C,41,5,12,17,20,2,2000-06-09,Peterborough,73,200,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8480855,Jack McBain,C,41,4,10,14,49,-1,2000-01-06,Toronto,76,219,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8481708,Zac Jones,D,17,3,2,5,2,-3,2000-10-18,Richmond,71,190,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8481827,Ben McCartney,L,3,0,0,0,0,0,2001-07-13,Portage la Prairie,72,182,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8482699,Dylan Guenther,R,35,12,13,25,20,-13,2003-04-10,Edmonton,73,191,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8483431,Logan Cooley,C,36,19,22,41,12,-4,2004-05-04,Pittsburgh,72,191,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8483436,Artem Duda,D,10,0,0,0,2,-4,2004-04-08,Moscow,73,187,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8484386,Dmitri Simashev,D,41,9,4,13,14,0,2005-02-04,Kostroma,76,198,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8484388,Daniil But,L,25,2,5,7,2,1,2005-02-15,Yaroslavl,77,203,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8484880,Tomas Lavoie,D,1,0,0,0,0,-2,2006-03-31,Repentigny,76,215,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8485010,Gregor Biber,D,4,0,1,1,0,1,2006-08-09,Krems,75,187,api-web.nhle.com,club_stats_skaters
+20262027,UTA,Utah Mammoth,8485594,Yegor Borikov,R,14,2,0,2,0,0,2005-08-28,Zhlobin,73,187,api-web.nhle.com,club_stats_skaters
 20262027,VAN,Vancouver Canucks,8474568,Luke Schenn,D,29,2,4,6,45,-1,1989-11-02,Saskatoon,74,225,api-web.nhle.com,club_stats_skaters
 20262027,VAN,Vancouver Canucks,8475848,Brendan Gallagher,R,27,2,3,5,10,-7,1992-05-06,Edmonton,69,185,api-web.nhle.com,club_stats_skaters
 20262027,VAN,Vancouver Canucks,8476467,Jamie Oleksiak,D,39,2,8,10,31,-7,1992-12-21,Toronto,79,252,api-web.nhle.com,club_stats_skaters
@@ -805,33 +833,6 @@ season_id,team_id,team_name,player_id,player_name,position,games_played,goals,as
 20262027,WPG,Winnipeg Jets,8483526,Danil Zhilkin,C,4,0,0,0,0,-2,2003-12-19,Moscow,73,192,api-web.nhle.com,club_stats_skaters
 20262027,WPG,Winnipeg Jets,8484242,Brayden Yager,C,19,1,2,3,6,-1,2005-01-03,Saskatoon,71,180,api-web.nhle.com,club_stats_skaters
 20262027,WPG,Winnipeg Jets,8486025,Viggo Björck,C,41,3,9,12,14,-2,2008-03-12,Stockholm,69,177,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8475314,Anders Lee,L,41,8,14,22,14,-2,1990-07-03,Edina,75,234,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8476389,Vincent Trocheck,C,41,10,15,25,19,5,1993-07-11,Pittsburgh,71,187,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8477070,Liam O'Brien,C,18,1,0,1,45,0,1994-07-29,Halifax,73,215,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8477220,Nate Schmidt,D,26,1,5,6,0,0,1991-07-16,St. Cloud,72,197,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8477346,MacKenzie Weegar,D,41,2,11,13,34,2,1994-01-07,Ottawa,72,206,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8477951,Nick Schmaltz,C,28,12,13,25,6,-15,1996-02-23,Madison,72,184,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8478474,Lawson Crouse,L,41,7,5,12,19,1,1997-06-23,Mt. Brydges,76,214,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8478507,John Marino,D,18,4,4,8,14,5,1997-05-21,North Easton,73,200,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8478831,Kevin Stenlund,C,41,3,8,11,20,0,1996-09-20,Stockholm,75,213,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8479343,Clayton Keller,R,40,8,32,40,26,-12,1998-07-29,Chesterfield,70,175,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8479369,Andrew Peeke,D,41,4,9,13,37,0,1998-03-17,Parkland,75,214,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8479410,Mikhail Sergachev,D,33,7,20,27,38,-1,1998-06-25,Nizhnekamsk,75,212,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8479619,Michael Carcone,L,15,1,2,3,4,-1,1996-05-19,Ajax,69,182,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8479977,Kailer Yamamoto,R,30,3,11,14,10,2,1998-09-29,Spokane,69,178,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8480084,Nick DeSimone,D,16,0,0,0,4,-8,1994-11-21,East Amherst,74,194,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8480849,Barrett Hayton,C,41,5,12,17,20,2,2000-06-09,Peterborough,73,200,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8480855,Jack McBain,C,41,4,10,14,49,-1,2000-01-06,Toronto,76,219,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8481708,Zac Jones,D,17,3,2,5,2,-3,2000-10-18,Richmond,71,190,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8481827,Ben McCartney,L,3,0,0,0,0,0,2001-07-13,Portage la Prairie,72,182,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8482699,Dylan Guenther,R,35,12,13,25,20,-13,2003-04-10,Edmonton,73,191,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8483431,Logan Cooley,C,36,19,22,41,12,-4,2004-05-04,Pittsburgh,72,191,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8483436,Artem Duda,D,10,0,0,0,2,-4,2004-04-08,Moscow,73,187,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8484386,Dmitri Simashev,D,41,9,4,13,14,0,2005-02-04,Kostroma,76,198,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8484388,Daniil But,L,25,2,5,7,2,1,2005-02-15,Yaroslavl,77,203,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8484880,Tomas Lavoie,D,1,0,0,0,0,-2,2006-03-31,Repentigny,76,215,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8485010,Gregor Biber,D,4,0,1,1,0,1,2006-08-09,Krems,75,187,api-web.nhle.com,club_stats_skaters
-20262027,UTA,Utah Mammoth,8485594,Yegor Borikov,R,14,2,0,2,0,0,2005-08-28,Zhlobin,73,187,api-web.nhle.com,club_stats_skaters
 20262027,WSH,Washington Capitals,8471214,Alex Ovechkin,L,37,3,10,13,2,-1,1985-09-17,Moscow,75,238,api-web.nhle.com,club_stats_skaters
 20262027,WSH,Washington Capitals,8475718,Justin Holl,D,5,2,0,2,0,0,1992-01-30,Tonka Bay,76,200,api-web.nhle.com,club_stats_skaters
 20262027,WSH,Washington Capitals,8475795,Dylan McIlrath,D,4,0,0,0,4,-2,1992-04-20,Winnipeg,77,245,api-web.nhle.com,club_stats_skaters

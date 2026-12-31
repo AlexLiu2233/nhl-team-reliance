@@ -15,8 +15,7 @@ from datetime import datetime, timezone
 
 from elt.checks import run_checks
 from elt.db import connect
-from elt.extract import HttpClient
-from elt.extract_web import STATS_URL, extract_season, season_csv_path
+from elt.extract import HttpClient, extract_season, season_calendar, season_csv_path
 from elt.load import load, load_seasons
 from elt.report import build
 from elt.transform import transform
@@ -24,22 +23,6 @@ from elt.transform import transform
 logger = logging.getLogger("nhl_update")
 
 SEASONS_TO_KEEP = 3
-
-
-def season_calendar(http: HttpClient) -> list[dict]:
-    """Every season the league lists, as {id, start, end} with aware datetimes."""
-    out = []
-    for s in http.get_json(f"{STATS_URL}/season").get("data", []):
-        if not (s.get("startDate") and s.get("regularSeasonEndDate")):
-            continue
-        out.append(
-            {
-                "id": s["id"],
-                "start": datetime.fromisoformat(s["startDate"]).replace(tzinfo=timezone.utc),
-                "end": datetime.fromisoformat(s["regularSeasonEndDate"]).replace(tzinfo=timezone.utc),
-            }
-        )
-    return sorted(out, key=lambda s: s["id"])
 
 
 def seasons_to_cover(calendar: list[dict], now: datetime, keep: int = SEASONS_TO_KEEP) -> list[dict]:
