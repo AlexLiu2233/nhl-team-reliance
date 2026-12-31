@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does each NHL team lean on one player?</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --surface-2: #f5f5f4;
+    --rule: #e4e4e2;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919;
+      --surface-2: #242424;
+      --rule: #353535;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #242424;
+    --rule: #353535;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --series-1: #338ced;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body.viz-root {
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  .kicker { color: var(--text-secondary); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.02em; text-wrap: balance; }
+  .lede { font-size: 18px; color: var(--text-secondary); margin: 0 0 20px; max-width: 60ch; }
+  .lede strong { color: var(--text-primary); font-weight: 600; }
+  .takeaway { font-size: 18px; margin: 0 0 8px; max-width: 60ch; }
+  .takeaway b { font-weight: 650; }
+  .status { font-size: 14px; color: var(--text-secondary); margin: 0 0 32px; max-width: 64ch; }
+
+  /* Controls: native radios, so arrow keys and screen-reader state come free. */
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 18px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .ctl-label { display: block; font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; padding: 0; }
+  .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; font-size: 14px; color: var(--text-secondary); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .seg input:checked + span { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 0 0 1px var(--rule); }
+  .seg input:focus-visible + span, .row:focus-visible, summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+
+  /* Key: one line that teaches the two marks. */
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--text-secondary); margin: 0 0 10px; }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { display: inline-block; flex: none; }
+  .key .k-bar { width: 26px; height: 10px; background: var(--series-1); border-radius: 0 3px 3px 0; }
+  .key .k-mark { width: 10px; height: 10px; margin: 0 3px; }
+
+  .chart { border-top: 1px solid var(--rule); padding-top: 8px; }
+  .row {
+    display: grid; grid-template-columns: minmax(120px, 190px) 1fr 52px; gap: 12px; align-items: center;
+    width: 100%; padding: 5px 6px; border: 0; border-radius: 6px; background: none;
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+  }
+  .row:hover { background: var(--surface-2); }
+  .chart.has-open .item:not(.open) { opacity: .35; }
+  .item { transition: opacity .15s; }
+  .name { min-width: 0; }
+  .name .team { font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name .player { font-size: 12px; line-height: 1.25; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track { position: relative; height: 26px; min-width: 0; }
+  .bar { position: absolute; left: 0; top: 6px; height: 14px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  /* Last season: an outlined diamond in the text colour, never a second hue. */
+  .mark, .key .k-mark {
+    background: var(--surface-1); border: 2px solid var(--text-primary); transform: rotate(45deg);
+  }
+  .mark { position: absolute; top: 8px; width: 10px; height: 10px; margin-left: -5px; box-shadow: 0 0 0 2px var(--surface-1); }
+  .row:hover .mark { box-shadow: 0 0 0 2px var(--surface-2); }
+  .val { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .detail { display: none; margin: 2px 6px 10px; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 14px; }
+  .item.open .detail { display: block; }
+  .detail p { margin: 0 0 4px; max-width: none; }
+  .detail p:last-child { margin: 0; }
+  .detail .muted { font-size: 13px; }
+
+  h2 { font-size: 18px; margin: 44px 0 10px; }
+  p { margin: 0 0 12px; max-width: 64ch; }
+  .muted { color: var(--text-secondary); }
+  details.data { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 14px; }
+  summary { cursor: pointer; font-size: 14px; color: var(--text-secondary); border-radius: 4px; }
+  .tablewrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-size: 13px; color: var(--text-secondary); padding-bottom: 8px; }
+  th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.n, th.n { text-align: right; }
+  ol.flow { padding-left: 20px; margin: 0 0 12px; max-width: 64ch; }
+  ol.flow li { margin-bottom: 4px; }
+  footer { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; color: var(--text-secondary); }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 520px) {
+    /* The name goes above its bar, so no team name is cut off. */
+    .row { grid-template-columns: 1fr 48px; gap: 0 8px; padding: 6px; }
+    .name { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
+    .track { height: 22px; }
+    .bar { top: 4px; } .mark { top: 6px; }
+    /* The table becomes one card per team, each cell prefixed with its column name. */
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+    td, td.n { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 2px 0; text-align: right; white-space: normal; }
+    td::before { content: attr(data-title); color: var(--text-secondary); text-align: left; }
+    td:first-child { font-weight: 600; }
+    td:first-child::before { content: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .item { transition: none; } }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <p class="kicker">NHL regular season · updated <span id="built"></span></p>
+  <h1>How much does each team lean on one player?</h1>
+  <p class="lede">In hockey a player earns a <strong>point</strong> for scoring a goal or for setting one up. Add up every point a team's skaters earned, then ask what share went to its best scorer. A high share means one injury could change the team's season.</p>
+  <p class="takeaway" id="takeaway"></p>
+  <p class="status" id="status"></p>
+
+  <div class="controls">
+    <fieldset>
+      <legend class="ctl-label">Season</legend>
+      <div class="seg" id="season-seg"></div>
+    </fieldset>
+    <fieldset>
+      <legend class="ctl-label">Share of team points earned by its</legend>
+      <div class="seg">
+        <label><input type="radio" name="metric" value="one" checked><span>top scorer</span></label>
+        <label><input type="radio" name="metric" value="three"><span>top three scorers</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="key" id="key"></div>
+  <p class="sr" id="chart-summary"></p>
+  <section class="chart" id="chart" aria-labelledby="chart-summary"></section>
+
+  <details class="data">
+    <summary>Show the numbers as a table</summary>
+    <div class="tablewrap">
+      <table>
+        <caption id="caption"></caption>
+        <thead><tr>
+          <th scope="col">Team</th><th scope="col">Top scorer</th><th scope="col" class="n">Their points</th>
+          <th scope="col" class="n">Team points</th><th scope="col" class="n">Top scorer share</th>
+          <th scope="col" class="n">Top three share</th><th scope="col" class="n" id="th-prev">Season before</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <h2>How to read this</h2>
+  <p>Each bar is one team, longest first. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out. Select a team for the detail.</p>
+
+  <h2>Where the numbers come from</h2>
+  <ol class="flow">
+    <li>A script asks the NHL's public data service for every team's skaters.</li>
+    <li>The rows are loaded into a Postgres database and split into teams, players and stat lines.</li>
+    <li>Three checks run on the data. If one fails, this page is left as it was.</li>
+    <li>One SQL query ranks each team's scorers and computes the shares, and its result is written into this page. Nothing here is typed in by hand.</li>
+  </ol>
+
+  <footer>
+    <p><b>Notes:</b> A goal can hand out up to three points (the scorer and up to two helpers), so these are shares of points credited to players, not shares of goals. A player traded mid-season counts for each team only for the games played there. Goalies are not included. Early in a season the shares swing widely, because a few games are a small sample.</p>
+    <p><b>Source:</b> api-web.nhle.com, <span id="nrows"></span> stat lines for the season shown.</p>
+  </footer>
+</main>
+
+<script id="data" type="application/json">{"built": "2026-12-30", "seasons": [{"id": 20262027, "label": "2026-27", "complete": false, "stat_lines": 858, "teams": [{"team_name": "Edmonton Oilers", "top_player": "Connor McDavid", "top_player_points": 87, "top_three_points": 219, "team_points": 387, "games_played": 41, "top_player_share": 22.5, "top_three_share": 56.6}, {"team_name": "San Jose Sharks", "top_player": "Macklin Celebrini", "top_player_points": 58, "top_three_points": 128, "team_points": 334, "games_played": 43, "top_player_share": 17.4, "top_three_share": 38.3}, {"team_name": "Minnesota Wild", "top_player": "Kirill Kaprizov", "top_player_points": 58, "top_three_points": 148, "team_points": 375, "games_played": 41, "top_player_share": 15.5, "top_three_share": 39.5}, {"team_name": "Winnipeg Jets", "top_player": "Kyle Connor", "top_player_points": 48, "top_three_points": 121, "team_points": 320, "games_played": 41, "top_player_share": 15.0, "top_three_share": 37.8}, {"team_name": "Los Angeles Kings", "top_player": "Artemi Panarin", "top_player_points": 45, "top_three_points": 118, "team_points": 307, "games_played": 37, "top_player_share": 14.7, "top_three_share": 38.4}, {"team_name": "Dallas Stars", "top_player": "Jason Robertson", "top_player_points": 45, "top_three_points": 131, "team_points": 315, "games_played": 38, "top_player_share": 14.3, "top_three_share": 41.6}, {"team_name": "Florida Panthers", "top_player": "Matthew Tkachuk", "top_player_points": 48, "top_three_points": 124, "team_points": 354, "games_played": 40, "top_player_share": 13.6, "top_three_share": 35.0}, {"team_name": "Detroit Red Wings", "top_player": "Lucas Raymond", "top_player_points": 40, "top_three_points": 96, "team_points": 296, "games_played": 40, "top_player_share": 13.5, "top_three_share": 32.4}, {"team_name": "Ottawa Senators", "top_player": "Tim Stützle", "top_player_points": 44, "top_three_points": 101, "team_points": 332, "games_played": 40, "top_player_share": 13.3, "top_three_share": 30.4}, {"team_name": "Toronto Maple Leafs", "top_player": "Auston Matthews", "top_player_points": 41, "top_three_points": 101, "team_points": 313, "games_played": 41, "top_player_share": 13.1, "top_three_share": 32.3}, {"team_name": "Buffalo Sabres", "top_player": "Tage Thompson", "top_player_points": 46, "top_three_points": 124, "team_points": 354, "games_played": 40, "top_player_share": 13.0, "top_three_share": 35.0}, {"team_name": "Tampa Bay Lightning", "top_player": "Nikita Kucherov", "top_player_points": 42, "top_three_points": 112, "team_points": 322, "games_played": 40, "top_player_share": 13.0, "top_three_share": 34.8}, {"team_name": "Nashville Predators", "top_player": "Filip Forsberg", "top_player_points": 44, "top_three_points": 125, "team_points": 342, "games_played": 40, "top_player_share": 12.9, "top_three_share": 36.5}, {"team_name": "New Jersey Devils", "top_player": "Jack Hughes", "top_player_points": 52, "top_three_points": 126, "team_points": 402, "games_played": 41, "top_player_share": 12.9, "top_three_share": 31.3}, {"team_name": "New York Rangers", "top_player": "Alexis Lafrenière", "top_player_points": 41, "top_three_points": 115, "team_points": 318, "games_played": 40, "top_player_share": 12.9, "top_three_share": 36.2}, {"team_name": "Vegas Golden Knights", "top_player": "Jack Eichel", "top_player_points": 47, "top_three_points": 128, "team_points": 370, "games_played": 41, "top_player_share": 12.7, "top_three_share": 34.6}, {"team_name": "Montreal Canadiens", "top_player": "Lane Hutson", "top_player_points": 40, "top_three_points": 109, "team_points": 320, "games_played": 41, "top_player_share": 12.5, "top_three_share": 34.1}, {"team_name": "New York Islanders", "top_player": "Matthew Schaefer", "top_player_points": 37, "top_three_points": 92, "team_points": 300, "games_played": 40, "top_player_share": 12.3, "top_three_share": 30.7}, {"team_name": "Vancouver Canucks", "top_player": "Brock Boeser", "top_player_points": 34, "top_three_points": 83, "team_points": 280, "games_played": 41, "top_player_share": 12.1, "top_three_share": 29.6}, {"team_name": "Anaheim Ducks", "top_player": "Cutter Gauthier", "top_player_points": 47, "top_three_points": 129, "team_points": 393, "games_played": 41, "top_player_share": 12.0, "top_three_share": 32.8}, {"team_name": "Carolina Hurricanes", "top_player": "Sebastian Aho", "top_player_points": 52, "top_three_points": 126, "team_points": 434, "games_played": 39, "top_player_share": 12.0, "top_three_share": 29.0}, {"team_name": "Columbus Blue Jackets", "top_player": "Zach Werenski", "top_player_points": 35, "top_three_points": 97, "team_points": 294, "games_played": 39, "top_player_share": 11.9, "top_three_share": 33.0}, {"team_name": "Utah Mammoth", "top_player": "Logan Cooley", "top_player_points": 41, "top_three_points": 108, "team_points": 345, "games_played": 41, "top_player_share": 11.9, "top_three_share": 31.3}, {"team_name": "St. Louis Blues", "top_player": "Robert Thomas", "top_player_points": 42, "top_three_points": 106, "team_points": 361, "games_played": 41, "top_player_share": 11.6, "top_three_share": 29.4}, {"team_name": "Boston Bruins", "top_player": "David Pastrnak", "top_player_points": 39, "top_three_points": 103, "team_points": 352, "games_played": 39, "top_player_share": 11.1, "top_three_share": 29.3}, {"team_name": "Calgary Flames", "top_player": "Joel Farabee", "top_player_points": 30, "top_three_points": 81, "team_points": 276, "games_played": 40, "top_player_share": 10.9, "top_three_share": 29.3}, {"team_name": "Chicago Blackhawks", "top_player": "Roman Kantserov", "top_player_points": 27, "top_three_points": 73, "team_points": 256, "games_played": 38, "top_player_share": 10.5, "top_three_share": 28.5}, {"team_name": "Colorado Avalanche", "top_player": "Cale Makar", "top_player_points": 41, "top_three_points": 113, "team_points": 399, "games_played": 38, "top_player_share": 10.3, "top_three_share": 28.3}, {"team_name": "Pittsburgh Penguins", "top_player": "Erik Karlsson", "top_player_points": 33, "top_three_points": 92, "team_points": 329, "games_played": 39, "top_player_share": 10.0, "top_three_share": 28.0}, {"team_name": "Washington Capitals", "top_player": "Cole Hutson", "top_player_points": 35, "top_three_points": 96, "team_points": 354, "games_played": 37, "top_player_share": 9.9, "top_three_share": 27.1}, {"team_name": "Philadelphia Flyers", "top_player": "Matvei Michkov", "top_player_points": 28, "top_three_points": 79, "team_points": 292, "games_played": 41, "top_player_share": 9.6, "top_three_share": 27.1}, {"team_name": "Seattle Kraken", "top_player": "Jordan Eberle", "top_player_points": 31, "top_three_points": 90, "team_points": 322, "games_played": 37, "top_player_share": 9.6, "top_three_share": 28.0}]}, {"id": 20252026, "label": "2025-26", "complete": true, "stat_lines": 1023, "teams": [{"team_name": "Edmonton Oilers", "top_player": "Connor McDavid", "top_player_points": 138, "top_three_points": 330, "team_points": 754, "games_played": 82, "top_player_share": 18.3, "top_three_share": 43.8}, {"team_name": "San Jose Sharks", "top_player": "Macklin Celebrini", "top_player_points": 115, "top_three_points": 229, "team_points": 674, "games_played": 82, "top_player_share": 17.1, "top_three_share": 34.0}, {"team_name": "Tampa Bay Lightning", "top_player": "Nikita Kucherov", "top_player_points": 130, "top_three_points": 292, "team_points": 786, "games_played": 82, "top_player_share": 16.5, "top_three_share": 37.2}, {"team_name": "Winnipeg Jets", "top_player": "Mark Scheifele", "top_player_points": 103, "top_three_points": 264, "team_points": 626, "games_played": 82, "top_player_share": 16.5, "top_three_share": 42.2}, {"team_name": "Colorado Avalanche", "top_player": "Nathan MacKinnon", "top_player_points": 127, "top_three_points": 306, "team_points": 819, "games_played": 82, "top_player_share": 15.5, "top_three_share": 37.4}, {"team_name": "Boston Bruins", "top_player": "David Pastrnak", "top_player_points": 100, "top_three_points": 233, "team_points": 733, "games_played": 82, "top_player_share": 13.6, "top_three_share": 31.8}, {"team_name": "Chicago Blackhawks", "top_player": "Connor Bedard", "top_player_points": 75, "top_three_points": 174, "team_points": 560, "games_played": 82, "top_player_share": 13.4, "top_three_share": 31.1}, {"team_name": "Detroit Red Wings", "top_player": "Alex DeBrincat", "top_player_points": 85, "top_three_points": 228, "team_points": 638, "games_played": 82, "top_player_share": 13.3, "top_three_share": 35.7}, {"team_name": "Montreal Canadiens", "top_player": "Nick Suzuki", "top_player_points": 101, "top_three_points": 267, "team_points": 760, "games_played": 82, "top_player_share": 13.3, "top_three_share": 35.1}, {"team_name": "Dallas Stars", "top_player": "Jason Robertson", "top_player_points": 96, "top_three_points": 259, "team_points": 752, "games_played": 82, "top_player_share": 12.8, "top_three_share": 34.4}, {"team_name": "New Jersey Devils", "top_player": "Jack Hughes", "top_player_points": 77, "top_three_points": 214, "team_points": 606, "games_played": 82, "top_player_share": 12.7, "top_three_share": 35.3}, {"team_name": "Los Angeles Kings", "top_player": "Adrian Kempe", "top_player_points": 73, "top_three_points": 166, "team_points": 581, "games_played": 82, "top_player_share": 12.6, "top_three_share": 28.6}, {"team_name": "Utah Mammoth", "top_player": "Clayton Keller", "top_player_points": 88, "top_three_points": 235, "team_points": 704, "games_played": 82, "top_player_share": 12.5, "top_three_share": 33.4}, {"team_name": "Vegas Golden Knights", "top_player": "Jack Eichel", "top_player_points": 90, "top_three_points": 243, "team_points": 720, "games_played": 82, "top_player_share": 12.5, "top_three_share": 33.8}, {"team_name": "Minnesota Wild", "top_player": "Kirill Kaprizov", "top_player_points": 89, "top_three_points": 228, "team_points": 726, "games_played": 82, "top_player_share": 12.3, "top_three_share": 31.4}, {"team_name": "Columbus Blue Jackets", "top_player": "Zach Werenski", "top_player_points": 81, "top_three_points": 207, "team_points": 662, "games_played": 82, "top_player_share": 12.2, "top_three_share": 31.3}, {"team_name": "New York Rangers", "top_player": "Mika Zibanejad", "top_player_points": 78, "top_three_points": 192, "team_points": 647, "games_played": 82, "top_player_share": 12.1, "top_three_share": 29.7}, {"team_name": "Toronto Maple Leafs", "top_player": "William Nylander", "top_player_points": 79, "top_three_points": 216, "team_points": 657, "games_played": 82, "top_player_share": 12.0, "top_three_share": 32.9}, {"team_name": "New York Islanders", "top_player": "Mathew Barzal", "top_player_points": 72, "top_three_points": 188, "team_points": 609, "games_played": 82, "top_player_share": 11.8, "top_three_share": 30.9}, {"team_name": "Nashville Predators", "top_player": "Filip Forsberg", "top_player_points": 75, "top_three_points": 215, "team_points": 654, "games_played": 82, "top_player_share": 11.5, "top_three_share": 32.9}, {"team_name": "Ottawa Senators", "top_player": "Tim Stützle", "top_player_points": 83, "top_three_points": 213, "team_points": 749, "games_played": 82, "top_player_share": 11.1, "top_three_share": 28.4}, {"team_name": "Buffalo Sabres", "top_player": "Tage Thompson", "top_player_points": 81, "top_three_points": 221, "team_points": 758, "games_played": 82, "top_player_share": 10.7, "top_three_share": 29.2}, {"team_name": "Philadelphia Flyers", "top_player": "Travis Konecny", "top_player_points": 68, "top_three_points": 186, "team_points": 642, "games_played": 82, "top_player_share": 10.6, "top_three_share": 29.0}, {"team_name": "Carolina Hurricanes", "top_player": "Sebastian Aho", "top_player_points": 80, "top_three_points": 221, "team_points": 766, "games_played": 82, "top_player_share": 10.4, "top_three_share": 28.9}, {"team_name": "St. Louis Blues", "top_player": "Robert Thomas", "top_player_points": 64, "top_three_points": 166, "team_points": 623, "games_played": 82, "top_player_share": 10.3, "top_three_share": 26.6}, {"team_name": "Anaheim Ducks", "top_player": "Cutter Gauthier", "top_player_points": 69, "top_three_points": 196, "team_points": 711, "games_played": 82, "top_player_share": 9.7, "top_three_share": 27.6}, {"team_name": "Pittsburgh Penguins", "top_player": "Sidney Crosby", "top_player_points": 74, "top_three_points": 205, "team_points": 780, "games_played": 82, "top_player_share": 9.5, "top_three_share": 26.3}, {"team_name": "Florida Panthers", "top_player": "Sam Reinhart", "top_player_points": 61, "top_three_points": 174, "team_points": 647, "games_played": 80, "top_player_share": 9.4, "top_three_share": 26.9}, {"team_name": "Seattle Kraken", "top_player": "Jordan Eberle", "top_player_points": 55, "top_three_points": 154, "team_points": 594, "games_played": 82, "top_player_share": 9.3, "top_three_share": 25.9}, {"team_name": "Vancouver Canucks", "top_player": "Elias Pettersson", "top_player_points": 51, "top_three_points": 148, "team_points": 557, "games_played": 82, "top_player_share": 9.2, "top_three_share": 26.6}, {"team_name": "Washington Capitals", "top_player": "Alex Ovechkin", "top_player_points": 64, "top_three_points": 186, "team_points": 701, "games_played": 82, "top_player_share": 9.1, "top_three_share": 26.5}, {"team_name": "Calgary Flames", "top_player": "Matt Coronato", "top_player_points": 45, "top_three_points": 131, "team_points": 545, "games_played": 82, "top_player_share": 8.3, "top_three_share": 24.0}]}, {"id": 20242025, "label": "2024-25", "complete": true, "stat_lines": 1027, "teams": [{"team_name": "Boston Bruins", "top_player": "David Pastrnak", "top_player_points": 106, "top_three_points": 210, "team_points": 578, "games_played": 82, "top_player_share": 18.3, "top_three_share": 36.3}, {"team_name": "Colorado Avalanche", "top_player": "Nathan MacKinnon", "top_player_points": 116, "top_three_points": 272, "team_points": 731, "games_played": 80, "top_player_share": 15.9, "top_three_share": 37.2}, {"team_name": "Tampa Bay Lightning", "top_player": "Nikita Kucherov", "top_player_points": 121, "top_three_points": 293, "team_points": 789, "games_played": 82, "top_player_share": 15.3, "top_three_share": 37.1}, {"team_name": "Edmonton Oilers", "top_player": "Leon Draisaitl", "top_player_points": 106, "top_three_points": 273, "team_points": 700, "games_played": 82, "top_player_share": 15.1, "top_three_share": 39.0}, {"team_name": "Toronto Maple Leafs", "top_player": "Mitch Marner", "top_player_points": 102, "top_three_points": 264, "team_points": 709, "games_played": 82, "top_player_share": 14.4, "top_three_share": 37.2}, {"team_name": "Pittsburgh Penguins", "top_player": "Sidney Crosby", "top_player_points": 91, "top_three_points": 226, "team_points": 652, "games_played": 82, "top_player_share": 14.0, "top_three_share": 34.7}, {"team_name": "New Jersey Devils", "top_player": "Jesper Bratt", "top_player_points": 88, "top_three_points": 227, "team_points": 640, "games_played": 82, "top_player_share": 13.8, "top_three_share": 35.5}, {"team_name": "Montreal Canadiens", "top_player": "Nick Suzuki", "top_player_points": 89, "top_three_points": 225, "team_points": 652, "games_played": 82, "top_player_share": 13.7, "top_three_share": 34.5}, {"team_name": "Nashville Predators", "top_player": "Filip Forsberg", "top_player_points": 76, "top_three_points": 185, "team_points": 563, "games_played": 82, "top_player_share": 13.5, "top_three_share": 32.9}, {"team_name": "Utah Mammoth", "top_player": "Clayton Keller", "top_player_points": 90, "top_three_points": 218, "team_points": 668, "games_played": 82, "top_player_share": 13.5, "top_three_share": 32.6}, {"team_name": "Winnipeg Jets", "top_player": "Kyle Connor", "top_player_points": 97, "top_three_points": 247, "team_points": 739, "games_played": 82, "top_player_share": 13.1, "top_three_share": 33.4}, {"team_name": "Detroit Red Wings", "top_player": "Lucas Raymond", "top_player_points": 80, "top_three_points": 220, "team_points": 626, "games_played": 82, "top_player_share": 12.8, "top_three_share": 35.1}, {"team_name": "New York Rangers", "top_player": "Artemi Panarin", "top_player_points": 89, "top_three_points": 212, "team_points": 694, "games_played": 82, "top_player_share": 12.8, "top_three_share": 30.5}, {"team_name": "Vegas Golden Knights", "top_player": "Jack Eichel", "top_player_points": 94, "top_three_points": 222, "team_points": 744, "games_played": 82, "top_player_share": 12.6, "top_three_share": 29.8}, {"team_name": "Florida Panthers", "top_player": "Sam Reinhart", "top_player_points": 81, "top_three_points": 209, "team_points": 657, "games_played": 82, "top_player_share": 12.3, "top_three_share": 31.8}, {"team_name": "Minnesota Wild", "top_player": "Matt Boldy", "top_player_points": 73, "top_three_points": 189, "team_points": 592, "games_played": 82, "top_player_share": 12.3, "top_three_share": 31.9}, {"team_name": "Ottawa Senators", "top_player": "Tim Stützle", "top_player_points": 79, "top_three_points": 204, "team_points": 645, "games_played": 82, "top_player_share": 12.2, "top_three_share": 31.6}, {"team_name": "Philadelphia Flyers", "top_player": "Travis Konecny", "top_player_points": 76, "top_three_points": 184, "team_points": 635, "games_played": 82, "top_player_share": 12.0, "top_three_share": 29.0}, {"team_name": "Vancouver Canucks", "top_player": "Quinn Hughes", "top_player_points": 76, "top_three_points": 176, "team_points": 640, "games_played": 82, "top_player_share": 11.9, "top_three_share": 27.5}, {"team_name": "St. Louis Blues", "top_player": "Robert Thomas", "top_player_points": 81, "top_three_points": 214, "team_points": 689, "games_played": 82, "top_player_share": 11.8, "top_three_share": 31.1}, {"team_name": "Calgary Flames", "top_player": "Nazem Kadri", "top_player_points": 67, "top_three_points": 176, "team_points": 573, "games_played": 82, "top_player_share": 11.7, "top_three_share": 30.7}, {"team_name": "Columbus Blue Jackets", "top_player": "Zach Werenski", "top_player_points": 82, "top_three_points": 213, "team_points": 710, "games_played": 82, "top_player_share": 11.5, "top_three_share": 30.0}, {"team_name": "San Jose Sharks", "top_player": "Macklin Celebrini", "top_player_points": 63, "top_three_points": 175, "team_points": 562, "games_played": 78, "top_player_share": 11.2, "top_three_share": 31.1}, {"team_name": "Chicago Blackhawks", "top_player": "Connor Bedard", "top_player_points": 67, "top_three_points": 187, "team_points": 603, "games_played": 82, "top_player_share": 11.1, "top_three_share": 31.0}, {"team_name": "Los Angeles Kings", "top_player": "Adrian Kempe", "top_player_points": 73, "top_three_points": 200, "team_points": 671, "games_played": 82, "top_player_share": 10.9, "top_three_share": 29.8}, {"team_name": "Dallas Stars", "top_player": "Matt Duchene", "top_player_points": 82, "top_three_points": 233, "team_points": 765, "games_played": 82, "top_player_share": 10.7, "top_three_share": 30.5}, {"team_name": "Washington Capitals", "top_player": "Dylan Strome", "top_player_points": 82, "top_three_points": 221, "team_points": 765, "games_played": 82, "top_player_share": 10.7, "top_three_share": 28.9}, {"team_name": "Carolina Hurricanes", "top_player": "Sebastian Aho", "top_player_points": 74, "top_three_points": 196, "team_points": 703, "games_played": 82, "top_player_share": 10.5, "top_three_share": 27.9}, {"team_name": "Buffalo Sabres", "top_player": "Tage Thompson", "top_player_points": 72, "top_three_points": 208, "team_points": 696, "games_played": 82, "top_player_share": 10.3, "top_three_share": 29.9}, {"team_name": "New York Islanders", "top_player": "Bo Horvat", "top_player_points": 57, "top_three_points": 159, "team_points": 578, "games_played": 82, "top_player_share": 9.9, "top_three_share": 27.5}, {"team_name": "Anaheim Ducks", "top_player": "Troy Terry", "top_player_points": 55, "top_three_points": 152, "team_points": 577, "games_played": 82, "top_player_share": 9.5, "top_three_share": 26.3}, {"team_name": "Seattle Kraken", "top_player": "Jared McCann", "top_player_points": 61, "top_three_points": 161, "team_points": 643, "games_played": 82, "top_player_share": 9.5, "top_three_share": 25.0}]}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var seasons = D.seasons;                      // newest first
+  var KEY = { one: 'top_player_share', three: 'top_three_share' };
+  var state = { season: 0, metric: 'one', open: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var pct = function (v) { return v.toFixed(1) + '%'; };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  $('built').textContent = new Date(D.built + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Season switcher, built from whatever seasons the database holds.
+  seasons.forEach(function (s, i) {
+    var label = el('label'), input = el('input');
+    input.type = 'radio'; input.name = 'season'; input.value = i; input.checked = i === 0;
+    label.append(input, el('span', null, s.label + (s.complete ? '' : ' so far')));
+    $('season-seg').append(label);
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.name === 'season') { state.season = +e.target.value; state.open = null; }
+    else if (e.target.name === 'metric') { state.metric = e.target.value; }
+    else return;
+    draw();
+  });
+
+  function prevOf(i) { return seasons[i + 1] || null; }
+  function byTeam(season) {
+    var m = {};
+    if (season) season.teams.forEach(function (t) { m[t.team_name] = t; });
+    return m;
+  }
+  function median(vals) {
+    var s = vals.slice().sort(function (a, b) { return a - b; }), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function draw() {
+    var season = seasons[state.season], prev = prevOf(state.season), prevTeams = byTeam(prev);
+    var k = KEY[state.metric];
+    var rows = season.teams.slice().sort(function (a, b) {
+      return b[k] - a[k] || a.team_name.localeCompare(b.team_name);
+    });
+    var who = state.metric === 'one' ? 'top scorer' : 'top three scorers';
+
+    // Takeaway: the answer, in a sentence, before any chart.
+    var hi = rows[0], lo = rows[rows.length - 1], med = median(rows.map(function (r) { return r[k]; }));
+    var t = $('takeaway'); t.innerHTML = '';
+    t.append('Most reliant: the ', el('b', null, hi.team_name), ', whose ' + who + ' earned ',
+      el('b', null, pct(hi[k])), ' of the team\u2019s points. Most balanced: the ', el('b', null, lo.team_name), ', at ',
+      el('b', null, pct(lo[k])), '. The middle team is at ' + pct(med) + '.');
+
+    var games = Math.round(median(rows.map(function (r) { return r.games_played; })));
+    $('status').textContent = season.complete
+      ? 'The ' + season.label + ' regular season is finished, so these are final.'
+      : 'The ' + season.label + ' season is being played now. Teams are about ' + games + ' games in, so these will keep moving.';
+
+    // Key
+    var key = $('key'); key.innerHTML = '';
+    var k1 = el('span'); k1.append(el('i', 'k-bar'), season.label + (season.complete ? '' : ' so far'));
+    key.append(k1);
+    if (prev) { var k2 = el('span'); k2.append(el('i', 'k-mark'), prev.label + ', the season before'); key.append(k2); }
+
+    $('chart-summary').textContent = 'Ranked bar chart of all ' + rows.length + ' teams for ' + season.label +
+      ', by the share of team points earned by the ' + who + '. Highest: ' + hi.team_name + ' at ' + pct(hi[k]) +
+      '. Lowest: ' + lo.team_name + ' at ' + pct(lo[k]) + '. The same numbers are in the table below the chart.';
+
+    var maxNow = Math.max.apply(null, rows.map(function (r) { return r[k]; }));
+    var maxPrev = Math.max.apply(null, [0].concat(rows.map(function (r) { return prevTeams[r.team_name] ? prevTeams[r.team_name][k] : 0; })));
+    var domain = Math.max(maxNow, maxPrev) * 1.04;
+
+    var chart = $('chart'); chart.innerHTML = '';
+    chart.classList.toggle('has-open', state.open != null);
+    rows.forEach(function (r) {
+      var p = prevTeams[r.team_name];
+      var item = el('div', 'item' + (state.open === r.team_name ? ' open' : ''));
+      var row = el('button', 'row'); row.type = 'button';
+      row.setAttribute('aria-expanded', String(state.open === r.team_name));
+      var name = el('div', 'name');
+      name.append(el('div', 'team', r.team_name),
+        el('div', 'player', state.metric === 'one' ? r.top_player : r.top_player + ' and two more'));
+      var track = el('div', 'track'), bar = el('div', 'bar');
+      bar.style.width = (100 * r[k] / domain) + '%';
+      track.append(bar);
+      if (p) { var mark = el('div', 'mark'); mark.style.left = (100 * p[k] / domain) + '%'; track.append(mark); }
+      row.append(name, track, el('div', 'val', pct(r[k])));
+      row.addEventListener('click', function () {
+        state.open = state.open === r.team_name ? null : r.team_name;
+        draw();
+        var again = Array.prototype.filter.call(chart.querySelectorAll('.row'), function (b) {
+          return b.querySelector('.team').textContent === r.team_name;
+        })[0];
+        if (again) again.focus();
+      });
+      item.append(row);
+
+      var d = el('div', 'detail');
+      d.append(el('p', null, r.top_player + ' earned ' + r.top_player_points + ' of the team\u2019s ' + r.team_points +
+        ' points (' + pct(r.top_player_share) + '). The top three together earned ' + r.top_three_points + ' (' + pct(r.top_three_share) + ').'));
+      if (p) {
+        var diff = r[k] - p[k];
+        var word = Math.abs(diff) < 0.05 ? 'unchanged from' : (diff > 0 ? 'up ' : 'down ') + Math.abs(diff).toFixed(1) + ' percentage points from';
+        var same = p.top_player === r.top_player;
+        d.append(el('p', null, 'The share shown is ' + word + ' ' + pct(p[k]) + ' in ' + prev.label + ', when the top scorer was ' +
+          (same ? 'also ' : '') + p.top_player + '.'));
+      } else if (prev) {
+        d.append(el('p', 'muted', 'No ' + prev.label + ' figure for this team.'));
+      }
+      if (!season.complete) d.append(el('p', 'muted', 'After ' + r.games_played + ' games.'));
+      item.append(d);
+      chart.append(item);
+    });
+
+    // Table
+    $('caption').textContent = season.label + (season.complete ? '' : ' so far') + ', all teams';
+    $('th-prev').textContent = prev ? prev.label + ' top scorer share' : 'Season before';
+    var tb = $('tbody'); tb.innerHTML = '';
+    rows.forEach(function (r) {
+      var p = prevTeams[r.team_name], tr = el('tr');
+      [['Team', r.team_name], ['Top scorer', r.top_player], ['Their points', r.top_player_points, 1], ['Team points', r.team_points, 1],
+       ['Top scorer share', pct(r.top_player_share), 1], ['Top three share', pct(r.top_three_share), 1],
+       [prev ? prev.label + ' share' : 'Season before', p ? pct(p.top_player_share) : 'n/a', 1]].forEach(function (c) {
+        var td = el('td', c[2] ? 'n' : null, c[1]); td.setAttribute('data-title', c[0]); tr.append(td);
+      });
+      tb.append(tr);
+    });
+    $('nrows').textContent = season.stat_lines.toLocaleString('en-US');
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

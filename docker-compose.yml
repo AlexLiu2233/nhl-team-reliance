@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: nhl_postgres
+    environment:
+      POSTGRES_USER: nhluser
+      POSTGRES_PASSWORD: nhlpass
+      POSTGRES_DB: nhldb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  nhl_elt:
+    build: .
+    container_name: nhl_elt
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app  # 👈 makes `import elt` work
+      - PGHOST=postgres  # the database service above, by its compose name
+
+volumes:
+  pgdata:

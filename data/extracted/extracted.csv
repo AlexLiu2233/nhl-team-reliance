@@ -1,0 +1,1013 @@
+season_id,team_id,team_name,player_id,player_name,position,games_played,goals,assists,points,pim,plus_minus,birth_date,birth_city,height,weight,source,dataset
+20242025,CBJ,Columbus Blue Jackets,8476374,Sean Kuraly,C,82,6,11,17,40,-4,1993-01-20,Niagara Falls,74,208,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8478859,Niko Mikkola,D,76,6,16,22,70,12,1996-04-27,Kiiminki,78,204,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8477500,Bo Horvat,C,81,28,29,57,16,-4,1995-04-05,London,73,225,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8480893,Kirill Marchenko,R,79,31,43,74,20,29,2000-07-21,Barnaul,75,201,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8477511,Anthony Mantha,R,13,4,3,7,11,6,1994-09-16,Longueuil,77,240,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482062,Cole Smith,R,71,4,8,12,69,-15,1995-10-28,Brainerd,75,195,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8478409,Anthony Richard,C,15,2,4,6,0,-3,1996-12-20,Trois-Rivières,70,185,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8478882,Vladislav Gavrikov,D,82,5,25,30,28,26,1995-11-21,Yaroslavl,75,210,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8477018,Ben Hutton,D,11,0,2,2,0,0,1993-04-20,Brockville,75,209,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8476453,Nikita Kucherov,R,78,37,84,121,45,22,1993-06-17,Maykop,72,173,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8471685,Anze Kopitar,C,81,21,46,67,4,14,1987-08-24,Jesenice,75,225,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8479421,Jacob Moverare,D,49,1,7,8,10,2,1998-08-31,Ostersund,75,205,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8475314,Anders Lee,L,82,29,25,54,35,3,1990-07-03,Edina,75,234,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8481848,Jacob Gaucher,C,4,0,0,0,0,0,2001-03-09,Longueuil,75,185,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8478474,Lawson Crouse,L,81,12,6,18,39,-4,1997-06-23,Mt. Brydges,76,214,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8478434,Keegan Kolesar,R,82,12,18,30,53,3,1997-04-08,Brandon,74,216,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8474157,Max Pacioretty,L,37,5,8,13,16,-2,1988-11-20,New Canaan,74,217,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8479371,Dante Fabbro,D,6,0,0,0,0,-3,1998-06-20,Coquitlam,72,200,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8479371,Dante Fabbro,D,62,9,17,26,40,23,1998-06-20,Coquitlam,72,200,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8480796,Martin Fehervary,D,81,5,20,25,25,18,1999-10-06,Bratislava,74,215,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8478873,Troy Terry,R,77,21,34,55,20,0,1997-09-10,Denver,72,193,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477015,Connor Brown,R,82,13,17,30,10,9,1994-01-14,Toronto,72,184,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8483678,Elias Pettersson,D,28,1,2,3,17,-4,2004-02-16,Vasteras,74,185,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8484150,Hunter Brzustewicz,D,1,0,0,0,2,2,2004-11-29,Washington,72,190,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8475171,Oliver Ekman-Larsson,D,77,4,25,29,52,14,1991-07-17,Karlskrona,74,190,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8478911,Matt Roy,D,69,3,21,24,25,18,1995-03-01,Detroit,74,220,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8476871,Tanner Pearson,L,78,12,15,27,8,4,1992-08-10,Kitchener,73,207,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8477447,Shea Theodore,D,67,7,50,57,26,18,1995-08-03,Aldergrove,74,197,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8478010,Brayden Point,C,77,42,40,82,7,17,1996-03-13,Calgary,71,177,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8484234,Aydar Suniev,L,1,0,0,0,0,2,2004-11-16,Kazan,74,198,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8481581,Thomas Harley,D,78,16,34,50,16,32,2001-08-19,Syracuse,75,214,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8479353,Brett Howden,C,80,23,17,40,46,17,1998-03-29,Oakbank,74,201,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8483538,Owen Sillinger,C,1,0,0,0,2,0,1997-09-23,Regina,70,182,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8475958,Michael Sgarbossa,C,3,1,1,2,2,2,1992-07-25,Campbellville,72,179,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8483450,Ryan Greene,C,2,0,0,0,0,0,2003-10-21,St. John's,73,174,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482092,Ridly Greig,C,78,13,21,34,60,-11,2002-08-08,Lethbridge,72,184,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8478585,Derek Ryan,C,36,1,5,6,12,-4,1986-12-29,Spokane,70,185,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8481607,Albert Johansson,D,61,3,6,9,30,-11,2001-01-04,Karlstad,72,195,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8478420,Mikko Rantanen,R,49,25,39,64,28,12,1996-10-29,Nousiainen,76,228,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8478420,Mikko Rantanen,R,13,2,4,6,10,-3,1996-10-29,Nousiainen,76,228,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8478420,Mikko Rantanen,R,20,5,13,18,22,4,1996-10-29,Nousiainen,76,228,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8478400,Colin White,C,3,0,0,0,0,-1,1997-01-30,Boston,73,195,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8478416,Erik Cernak,D,76,3,18,21,50,29,1997-05-28,Kosice,76,230,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8478178,Darren Raddysh,D,73,6,31,37,14,9,1996-02-28,Toronto,73,202,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8476448,William Karlsson,C,53,9,20,29,4,17,1993-01-08,Marsta,72,190,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8484164,Dalibor Dvorsky,R,2,0,0,0,0,0,2005-06-15,Zvolen,73,207,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8483733,Nikita Grebenkin,R,7,0,0,0,2,-3,2003-05-02,Serov,74,210,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8482125,Alexander Holtz,R,53,4,8,12,10,-3,2002-01-23,Stockholm,72,198,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8482666,Scott Morrow,D,14,1,5,6,0,4,2002-11-01,Darien,74,210,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482655,J.J. Moser,D,54,2,12,14,22,20,2000-06-06,Biel,74,183,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479365,Trent Frederic,C,57,8,7,15,44,-14,1998-02-11,St. Louis,75,221,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8479365,Trent Frederic,C,1,0,0,0,0,-2,1998-02-11,St. Louis,75,221,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8478366,Frank Vatrano,R,81,21,24,45,80,-9,1994-03-14,East Longmeadow,71,203,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8481533,Trevor Zegras,C,57,12,20,32,23,-8,2001-03-20,Bedford,72,185,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8481462,Mason Morelli,L,1,0,0,0,0,-1,1996-02-01,Minot,72,208,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480035,Henri Jokiharju,D,42,3,3,6,12,6,1999-06-17,Oulu,72,205,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8480035,Henri Jokiharju,D,18,0,4,4,2,7,1999-06-17,Oulu,72,205,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8476854,Hampus Lindholm,D,17,3,4,7,4,-4,1994-01-20,Helsingborg,76,217,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8481422,Jake Lucchini,C,3,0,0,0,2,-2,1995-05-09,Trail,72,180,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8479976,Juuso Välimäki,D,43,2,3,5,14,-5,1998-10-06,Tampere,74,201,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480830,Andrei Svechnikov,R,72,20,28,48,59,-8,2000-03-26,Barnaul,75,200,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8481522,Peyton Krebs,C,81,10,18,28,60,1,2001-01-26,Calgary,72,188,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8474715,Cam Atkinson,R,39,4,5,9,11,-4,1989-06-05,Riverside,68,178,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8477979,Nicolas Aube-Kubel,R,19,1,1,2,17,-4,1996-05-10,Slave Lake,72,213,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8477979,Nicolas Aube-Kubel,R,3,0,0,0,2,-1,1996-05-10,Slave Lake,72,213,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8479671,Mathieu Olivier,R,82,18,14,32,139,-4,1997-02-11,Biloxi,73,232,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8477845,Trevor van Riemsdyk,D,82,1,20,21,34,20,1991-07-24,Middletown,75,210,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8475188,Brayden McNabb,D,82,5,15,20,32,42,1991-01-21,Davidson,76,215,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8475233,David Savard,D,75,1,14,15,36,-8,1990-10-22,St-Hyacinthe,73,235,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482775,Oliver Kapanen,C,18,0,2,2,2,-5,2003-07-29,Timra,74,194,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8480032,Shane Bowers,C,4,0,0,0,0,-1,1999-07-30,Halifax,74,186,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8484801,Macklin Celebrini,C,70,25,38,63,28,-31,2006-06-13,North Vancouver,72,190,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8478508,Yakov Trenin,C,76,7,8,15,54,-1,1997-01-13,Chelyabinsk,74,201,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482859,Zack Ostapchuk,C,43,1,3,4,26,-7,2003-05-29,St. Albert,76,212,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482859,Zack Ostapchuk,C,13,0,0,0,19,-1,2003-05-29,St. Albert,76,212,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8477402,Pavel Buchnevich,L,76,20,37,57,23,10,1995-04-17,Cherepovets,73,196,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8481546,Cam York,D,66,4,13,17,26,-8,2001-01-05,Anaheim,72,194,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8475170,Brayden Schenn,C,82,18,32,50,61,3,1991-08-22,Saskatoon,73,200,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482073,Braden Schneider,D,80,6,15,21,18,9,2001-09-20,Prince Albert,75,206,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482103,Ozzy Wiesblatt,C,5,0,1,1,0,1,2002-03-09,Calgary,70,183,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482715,Ryan Ufko,D,1,0,0,0,0,0,2003-05-07,Smithtown,72,174,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8484210,Gabe Perreault,R,5,0,0,0,0,-1,2005-05-07,Sherbrooke,71,180,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8481580,Connor McMichael,C,82,26,31,57,49,19,2001-01-15,Ajax,72,180,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8478109,Victor Olofsson,L,56,15,14,29,16,17,1995-07-18,Ornskoldsvik,71,180,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8476913,Devin Shore,C,55,1,4,5,6,-8,1994-07-19,Ajax,73,206,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8476934,Brock McGinn,L,26,4,4,8,0,1,1994-02-02,Fergus,72,191,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480890,Jan Jenik,C,2,0,0,0,0,-1,2000-09-15,Nymburk,73,204,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8479385,Jordan Kyrou,R,82,36,34,70,20,23,1998-05-05,Toronto,73,189,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476480,Vladislav Namestnikov,C,78,11,27,38,38,20,1992-11-22,Zhukovskiy,72,181,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8480887,Jordan Harris,D,33,1,4,5,6,-1,2000-07-07,Haverhill,72,189,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8480844,Grigori Denisenko,L,1,0,0,0,2,0,2000-06-24,Novosibirsk,71,198,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8479345,Jakob Chychrun,D,74,20,27,47,52,17,1998-03-31,Boca Raton,74,215,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8475768,Jaden Schwartz,L,81,26,23,49,24,-6,1992-06-25,Wilcox,70,185,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8479465,Drake Caggiula,L,7,0,1,1,5,0,1994-06-20,Pickering,70,179,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8480043,Timothy Liljegren,D,1,0,0,0,2,0,1999-04-30,Kristianstad,73,200,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480043,Timothy Liljegren,D,67,6,11,17,36,-25,1999-04-30,Kristianstad,73,200,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8483424,Owen Beck,C,12,0,1,1,0,-2,2004-02-03,Port Hope,72,199,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8476902,Esa Lindell,D,80,5,21,26,14,34,1994-05-23,Vantaa,75,217,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8478483,Mitch Marner,R,81,27,75,102,14,18,1997-05-05,Markham,72,180,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8480070,Ian Mitchell,D,15,0,1,1,2,-2,1999-01-18,St. Albert,71,198,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8480878,Nils Lundkvist,D,39,0,5,5,20,4,2000-07-27,Pitea,73,194,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8484203,Bradly Nadeau,L,2,0,1,1,0,0,2005-05-05,St-Francois de Madaw,71,180,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8482259,Bobby McMann,C,74,20,14,34,27,12,1996-06-15,Wainwright,74,217,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8478427,Sebastian Aho,C,79,29,45,74,46,7,1997-07-26,Rauma,72,189,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8480873,Rasmus Sandin,D,82,4,26,30,23,13,2000-03-07,Uppsala,71,189,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8482124,Quinton Byfield,R,81,23,31,54,46,16,2002-08-19,Newmarket,77,230,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476869,Brady Skjei,D,82,10,23,33,42,-24,1994-03-26,Lakeville,75,210,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479368,Max Jones,L,7,0,0,0,8,-4,1998-02-17,Rochester,75,216,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8479368,Max Jones,L,19,1,1,2,10,-9,1998-02-17,Rochester,75,216,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8470621,Corey Perry,R,81,19,11,30,61,12,1985-05-16,Peterborough,75,210,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8475722,Jason Zucker,L,73,21,32,53,57,4,1992-01-16,Newport Beach,71,198,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8470613,Brent Burns,D,82,6,23,29,28,7,1985-03-09,Barrie,77,228,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8484145,Zach Benson,L,75,10,18,28,60,-2,2005-05-12,Chilliwack,70,177,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8475791,Taylor Hall,L,46,9,15,24,16,-15,1991-11-14,Calgary,73,210,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8475791,Taylor Hall,L,31,9,9,18,20,1,1991-11-14,Calgary,73,210,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8476853,Morgan Rielly,D,82,7,34,41,21,-8,1994-03-09,Vancouver,73,219,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8477839,Conor Sheary,L,5,0,0,0,4,-2,1992-06-08,Winchester,68,180,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481708,Zachary Jones,D,46,1,10,11,24,0,2000-10-18,Richmond,71,190,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8484821,Sam Morton,C,1,1,0,1,0,1,1999-07-28,Lafayette,72,185,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479996,Cody Glass,C,51,4,11,15,12,-9,1999-04-01,Winnipeg,75,201,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8479996,Cody Glass,C,14,2,5,7,4,4,1999-04-01,Winnipeg,75,201,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8482705,Cole Sillinger,C,66,11,22,33,35,-11,2003-05-16,Columbus,72,202,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482768,Fedor Svechkov,C,52,8,9,17,14,-17,2003-04-05,Togliatti,72,187,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8481725,Elmer Soderblom,L,26,4,7,11,6,2,2001-07-05,Gothenburg,80,252,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8479977,Kailer Yamamoto,R,12,2,1,3,2,-1,1998-09-29,Spokane,69,178,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8481461,Corey Schueneman,D,4,0,0,0,0,0,1995-09-02,Milford,71,204,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8484768,Zayne Parekh,D,1,1,0,1,2,3,2006-02-15,Markham,72,179,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476925,Colton Sissons,C,72,7,14,21,22,-12,1993-11-05,North Vancouver,73,200,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8483497,Jani Nyman,R,12,3,3,6,4,-3,2004-07-30,Valkeakoski,74,212,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8478136,Jake Middleton,D,67,8,13,21,40,11,1996-01-02,Wainwright,75,219,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8478424,Jansen Harkins,C,62,2,4,6,21,-13,1997-05-23,Cleveland,73,197,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8482744,James Malatesta,L,2,0,0,0,0,-1,2003-05-31,Montréal,69,193,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482192,Isaak Phillips,D,3,1,0,1,0,0,2001-09-28,Barrie,75,205,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8476858,Phillip Di Giuseppe,L,20,1,5,6,4,-2,1993-10-09,Toronto,72,193,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8477938,Haydn Fleury,D,39,0,7,7,6,-12,1996-07-08,Carlyle,76,207,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8475764,Cam Fowler,D,17,0,4,4,6,-7,1991-12-05,Windsor,74,213,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8475764,Cam Fowler,D,51,9,27,36,8,19,1991-12-05,Windsor,74,213,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8478439,Travis Konecny,R,82,24,52,76,53,-17,1997-03-11,London,70,192,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8483524,Shane Wright,C,79,19,25,44,18,4,2004-01-05,Burlington,72,192,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8478020,Michael Amadio,R,72,11,16,27,18,12,1996-05-13,Sault Ste. Marie,73,206,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8483490,Pavel Mintyukov,D,68,5,14,19,20,-4,2003-11-25,Moscow,73,207,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8474709,Matt Martin,L,32,0,2,2,10,-5,1989-05-08,Windsor,75,215,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481525,Matthew Robertson,D,2,0,0,0,0,3,2001-03-09,Edmonton,76,210,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8476312,Josh Manson,D,48,1,14,15,28,-6,1991-10-07,Hinsdale,75,218,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8477993,Justin Kirkland,C,21,2,6,8,11,6,1996-08-02,Winnipeg,75,183,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8482093,Seth Jarvis,C,73,32,35,67,16,12,2002-02-01,Winnipeg,70,180,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478569,Noel Acciari,C,79,5,7,12,16,-25,1991-12-01,Johnston,71,204,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8477451,Ryan Hartman,R,69,11,15,26,75,-7,1994-09-20,Hilton Head Island,72,197,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8477504,Josh Morrissey,D,80,14,48,62,22,17,1995-03-28,Calgary,72,195,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8481028,Martin Pospisil,C,81,4,21,25,84,3,1999-11-19,Zvolen,74,173,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480800,Quinn Hughes,D,68,16,60,76,29,2,1999-10-14,Orlando,70,180,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8475413,Justin Dowling,C,52,2,5,7,6,-6,1990-10-01,Calgary,71,178,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8482659,Josh Doan,R,51,7,12,19,8,-2,2002-02-01,Scottsdale,74,198,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8478542,Evan Rodrigues,C,82,15,17,32,38,-4,1993-07-28,Toronto,71,182,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8481068,Yegor Sharangovich,C,73,17,15,32,8,-9,1998-06-06,Minsk,74,196,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8475913,Mark Stone,R,66,19,48,67,14,22,1992-05-13,Winnipeg,75,210,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482703,Colton Dach,C,25,2,5,7,17,-3,2003-01-04,St. Albert,76,196,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8475795,Dylan McIlrath,D,17,0,2,2,28,-3,1992-04-20,Winnipeg,77,240,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8479359,Beck Malenstyn,L,76,4,6,10,29,-16,1998-02-04,Delta,75,209,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482747,Brennan Othmann,L,22,0,2,2,2,7,2003-01-05,Pickering,72,192,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8483567,Georgii Merkulov,C,6,0,1,1,2,-1,2000-10-10,Ryazan,71,174,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8481540,Cole Caufield,R,82,37,33,70,14,9,2001-01-02,Mosinee,68,175,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8478507,John Marino,D,35,1,13,14,2,1,1997-05-21,North Easton,73,200,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8480192,Johnathan Kovacevic,D,81,1,16,17,72,10,1997-07-12,Hamilton,77,223,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8482516,Matthew Kessel,D,29,0,3,3,10,-3,2000-06-23,Bloomfield Hills,75,212,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8481618,Alex Newhook,C,82,15,11,26,24,-21,2001-01-28,St. John's,71,200,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480188,Fabian Zetterlund,L,64,17,19,36,10,8,1999-08-25,Karlstad,71,208,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480188,Fabian Zetterlund,L,20,2,3,5,4,-1,1999-08-25,Karlstad,71,208,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8479337,Alex DeBrincat,R,82,39,31,70,29,-13,1997-12-18,Farmington Hills,68,180,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8471677,Jack Johnson,D,41,0,6,6,2,-13,1987-01-13,Indianapolis,74,225,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482663,Dylan Duke,L,2,1,0,1,0,0,2003-03-04,Strongsville,70,184,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8481563,Drew Helleson,D,56,4,9,13,47,6,2001-03-26,Farmington,75,208,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476460,Mark Scheifele,C,82,39,48,87,61,12,1993-03-15,Kitchener,75,207,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8482874,Jacob Melanson,R,1,0,0,0,0,0,2003-04-22,Halifax,72,207,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8477541,Dakota Mermis,D,1,0,0,0,2,-2,1994-01-05,Alton,72,197,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8477541,Dakota Mermis,D,3,0,1,1,0,0,1994-01-05,Alton,72,197,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8475208,Brian Dumoulin,D,61,2,14,16,10,2,1991-09-06,Biddeford,76,215,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8475208,Brian Dumoulin,D,19,1,5,6,4,-3,1991-09-06,Biddeford,76,215,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8475762,Derek Forbort,D,54,2,9,11,45,-7,1992-03-04,Duluth,76,216,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8478864,Kirill Kaprizov,L,41,25,31,56,16,19,1997-04-26,Novokuznetsk,70,202,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476539,Jonathan Marchessault,R,78,21,35,56,37,-29,1990-12-27,Cap-Rouge,69,185,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8482496,Nils Aman,C,19,1,5,6,2,-2,2000-02-07,Avesta,74,179,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482117,Lukas Reichel,L,70,8,14,22,12,-16,2002-05-17,Nürnberg,72,170,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8477462,Robert Hagg,D,2,0,0,0,0,0,1995-02-08,Uppsala,74,210,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8480803,Evan Bouchard,D,82,14,53,67,32,14,1999-10-20,Oakville,75,192,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8476927,Teddy Blueger,C,82,8,18,26,39,-7,1994-08-15,Riga,72,185,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8480007,Jonas Rondbjerg,R,13,0,0,0,0,-4,1999-03-31,Horsholm,74,206,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8476473,Connor Murphy,D,68,2,17,19,52,-2,1993-03-26,Dublin,76,212,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476994,Vincent Hinostroza,C,13,0,2,2,6,0,1994-04-03,Chicago,70,183,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8476994,Vincent Hinostroza,C,25,5,3,8,4,2,1994-04-03,Chicago,70,183,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8484258,Sam Malinski,D,76,5,10,15,16,8,1998-07-27,Lakeville,71,190,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8482785,Justin Robidas,C,2,1,1,2,0,1,2003-03-13,Plano,68,176,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8483398,Declan Carlile,D,3,1,0,1,0,2,2000-05-18,Hartland,75,190,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8477244,Chad Ruhwedel,D,5,0,1,1,0,2,1990-05-07,San Diego,71,189,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480879,Jacob Bernard-Docker,D,25,1,3,4,4,2,2000-06-30,Canmore,73,196,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480879,Jacob Bernard-Docker,D,15,1,3,4,13,3,2000-06-30,Canmore,73,196,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8477986,Brandon Montour,D,81,18,23,41,70,-22,1994-04-11,Brantford,72,199,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8477021,Alexander Kerfoot,C,81,11,17,28,14,-5,1994-08-11,Vancouver,71,185,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8481186,Logan O'Connor,R,80,10,11,21,26,-4,1996-08-14,Missouri City,72,175,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8482787,Nikita Chibrikov,R,4,2,1,3,0,1,2003-02-16,Moscow,70,170,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480039,Martin Necas,C,49,16,39,55,10,4,1999-01-15,Nove Mesto na Morave,75,195,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8480039,Martin Necas,C,30,11,17,28,6,1,1999-01-15,Nove Mesto na Morave,75,195,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8483487,Rutger McGroarty,R,8,1,2,3,0,0,2004-03-30,Lincoln,73,212,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8476438,Brandon Saad,L,43,7,9,16,6,-14,1992-10-27,Pittsburgh,73,207,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8476438,Brandon Saad,L,29,6,8,14,0,6,1992-10-27,Pittsburgh,73,207,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8480144,David Kampf,C,59,5,8,13,14,-1,1995-01-12,Chomutov,74,198,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8479372,Josh Mahura,D,64,0,9,9,20,5,1998-05-05,St. Albert,72,193,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8482126,Emil Andrae,D,42,1,6,7,16,-5,2002-02-23,Vastervik,69,189,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8479423,Alexander Nylander,L,5,0,0,0,4,-1,1998-03-02,Calgary,73,205,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8477887,Patrick Brown,C,15,0,1,1,8,-2,1992-05-29,Bloomfield Hills,73,217,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482090,Jack Finley,C,1,0,0,0,0,1,2002-09-02,St. Louis,78,227,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8475193,Tomas Tatar,L,74,7,10,17,20,-7,1990-12-01,Ilava,70,173,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8482110,Dawson Mercer,C,82,19,17,36,16,4,2001-10-27,Carbonear,72,180,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8477527,Ross Johnston,L,43,1,3,4,72,-2,1994-02-18,Charlottetown,77,232,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8483485,Denton Mateychuk,D,45,4,9,13,20,4,2004-07-12,Winnipeg,71,188,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8471817,Ryan Reaves,R,35,0,2,2,28,-2,1987-01-20,Winnipeg,74,225,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8481553,Bobby Brink,R,79,12,29,41,22,-11,2001-07-08,Minnetonka,68,169,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8477497,Sean Monahan,C,54,19,38,57,20,19,1994-10-12,Brampton,74,206,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8483491,Ivan Miroshnichenko,L,18,1,3,4,0,1,2004-02-04,Ussuriysk,73,185,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8477070,Liam O'Brien,C,28,0,2,2,50,1,1994-07-29,Halifax,73,215,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8483500,Noah Ostlund,C,8,0,0,0,2,-6,2004-03-11,Stockholm,71,180,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8481704,Juuso Parssinen,C,15,2,3,5,0,-8,2001-02-01,Hameenlinna,75,207,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8481704,Juuso Parssinen,C,22,2,4,6,8,2,2001-02-01,Hameenlinna,75,207,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481704,Juuso Parssinen,C,11,2,3,5,11,1,2001-02-01,Hameenlinna,75,207,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8483573,Ethen Frank,C,24,4,3,7,6,3,1998-02-05,Aurora,71,188,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8481518,Nolan Foote,L,7,0,1,1,0,0,2000-11-29,Denver,75,196,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8473507,Jeff Petry,D,44,1,7,8,16,-2,1987-12-09,Ann Arbor,75,208,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8474102,David Perron,L,43,9,7,16,12,-7,1988-05-28,Sherbrooke,72,202,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8483461,Devin Kaplan,R,1,0,0,0,0,-1,2004-01-10,Bridgewater,74,199,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8475780,Chris Wagner,R,28,1,0,1,14,-8,1991-05-27,Walpole,72,192,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8484783,Artyom Levshunov,D,18,0,6,6,8,-13,2005-10-28,Zhlobin,74,208,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8480825,Patrick Giles,R,9,0,0,0,0,-1,2000-01-03,Chevy Chase,77,218,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480825,Patrick Giles,R,8,1,0,1,0,-2,2000-01-03,Chevy Chase,77,218,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8481716,Dmitri Voronkov,L,73,23,24,47,55,17,2000-09-10,Angarsk,77,234,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8484135,Parker Ford,C,3,1,0,1,2,1,2000-07-20,Wakefield,69,181,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8475794,Tyler Seguin,C,20,9,12,21,4,15,1992-01-31,Brampton,74,205,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8476483,Rickard Rakell,R,81,35,35,70,14,-22,1993-05-05,Sundbyberg,73,194,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479983,Mario Ferraro,D,78,5,12,17,53,-25,1998-09-17,Toronto,71,200,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480196,Jacob Bryson,D,48,0,7,7,10,-9,1997-11-18,London,69,177,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480064,Josh Norris,C,53,20,13,33,34,-5,1999-05-05,Oxford,74,196,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480064,Josh Norris,C,3,1,1,2,10,-1,1999-05-05,Oxford,74,196,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8475181,Nick Leddy,D,31,2,3,5,2,6,1991-03-20,Eden Prairie,72,205,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8483570,Ben Meyers,C,8,0,0,0,2,-2,1998-11-15,Delano,71,194,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8480023,Robert Thomas,C,70,21,60,81,20,20,1999-07-02,Aurora,72,207,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8484304,Uvis Balinskis,D,76,4,14,18,27,-7,1996-08-01,Ventspils,72,196,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8475158,Ryan O'Reilly,C,79,21,32,53,24,-23,1991-02-07,Clinton,73,207,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8474090,Brendan Smith,D,32,1,5,6,33,-9,1989-02-08,Mimico,74,200,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8479026,Philippe Myers,D,36,2,3,5,15,0,1997-01-25,Moncton,77,221,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482070,Mitchell Chaffee,R,66,12,6,18,21,-3,1998-01-26,Grand Rapids,73,197,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8482803,Olen Zellweger,D,62,7,13,20,20,1,2003-09-10,Calgary,70,193,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478854,Ryan Shea,D,39,2,3,5,14,-9,1997-02-11,Milton,73,200,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482132,Brett Berard,L,35,6,4,10,8,-6,2002-09-09,Providence,69,175,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479344,Jesse Puljujarvi,R,26,3,6,9,10,-1,1998-05-07,Alvkarleby,76,216,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8479344,Jesse Puljujarvi,R,5,1,0,1,15,0,1998-05-07,Alvkarleby,76,216,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8478874,Adam Gaudette,R,81,19,7,26,12,12,1996-10-03,Braintree,73,190,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8475753,Justin Faulk,D,78,4,28,32,30,-9,1992-03-20,South St. Paul,72,208,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8483425,Lian Bichsel,D,38,4,5,9,41,2,2004-05-18,Olten,79,237,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8475184,Chris Kreider,L,68,22,8,30,24,-5,1991-04-30,Boxford,75,232,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8475766,Austin Watson,L,13,3,0,3,17,1,1992-01-13,Ann Arbor,76,203,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8475172,Nazem Kadri,C,82,35,32,67,72,-17,1990-10-06,London,72,185,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8476885,Jacob Trouba,D,24,0,6,6,22,-3,1994-02-26,Rochester,75,212,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8476885,Jacob Trouba,D,53,1,7,8,44,-5,1994-02-26,Rochester,75,212,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8476988,Matthew Benning,D,7,0,0,0,4,-5,1994-05-25,Edmonton,73,220,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8484958,Maxim Tsyplakov,R,77,10,25,35,39,4,1998-09-19,Moscow,75,203,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8480246,Nick Perbix,D,74,6,13,19,20,8,1998-06-15,Elk River,76,206,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8476389,Vincent Trocheck,C,82,26,33,59,44,0,1993-07-11,Pittsburgh,71,187,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8477478,William Carrier,L,43,4,7,11,16,0,1994-12-20,LaSalle,74,214,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8478043,Sam Lafferty,C,60,4,3,7,28,-15,1995-03-06,Hollidaysburg,74,205,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482700,Nolan Allan,D,43,1,7,8,16,-13,2003-04-28,Saskatoon,74,195,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480459,Pius Suter,C,81,25,21,46,18,2,1996-05-24,Zurich,71,172,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8482730,Brandt Clarke,D,78,5,28,33,46,13,2003-02-09,Nepean,74,200,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8482809,Jackson Blake,R,80,17,17,34,30,10,2003-08-03,Fargo,71,185,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480874,Adam Ginning,D,1,0,0,0,0,-1,2000-01-13,Linkoping,75,196,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8485512,Tim Washe,C,2,0,0,0,0,0,2001-08-25,Detroit,75,212,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8476469,Joel Armia,R,81,11,18,29,16,-2,1993-05-31,Pori,75,215,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8477073,Kurtis MacDermid,L,23,0,0,0,23,-5,1994-03-25,Quebec City,77,233,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8479675,Trevor Moore,L,71,18,22,40,14,17,1995-03-31,Thousand Oaks,71,195,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8477492,Nathan MacKinnon,C,79,32,84,116,41,25,1995-09-01,Halifax,72,200,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8483569,Wyatt Aamodt,D,2,1,0,1,0,1,1997-11-22,Hermantown,72,201,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482176,Wyatt Kaiser,D,57,4,4,8,14,0,2002-07-31,Andover,72,190,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8481806,Louis Crevier,D,32,3,1,4,10,-6,2001-05-04,Quebec City,80,228,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482146,Luke Evangelista,R,68,10,22,32,22,-2,2002-02-21,Toronto,72,183,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8476897,Oskar Sundqvist,C,67,6,14,20,32,-6,1994-03-23,Boden,75,210,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8477810,Joel Hanley,D,53,2,7,9,21,12,1991-06-08,Keswick,71,186,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8474149,Evgenii Dadonov,L,80,20,20,40,10,1,1989-03-12,Chelyabinsk,71,188,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8475857,Kevin Gravel,D,6,0,1,1,0,3,1992-03-06,Kingsford,76,205,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8480003,Jesper Boqvist,C,78,12,11,23,14,-4,1998-10-30,Falun,73,191,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8478432,Christian Fischer,R,45,1,6,7,11,-5,1997-04-15,Chicago,74,212,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8478432,Christian Fischer,R,1,0,0,0,0,-1,1997-04-15,Chicago,74,212,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480049,Dylan Samberg,D,60,6,14,20,26,34,1999-01-24,Saginaw,76,216,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8481535,Nils Hoglander,L,72,8,17,25,30,5,2000-12-20,Bockträsk,69,185,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8475279,Ben Chiarot,D,81,4,9,13,69,-14,1991-05-09,Hamilton,75,222,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8479980,Nicolas Hague,D,68,5,7,12,40,-2,1998-12-05,Kitchener,78,245,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8475790,Erik Gudbranson,D,16,0,4,4,6,1,1992-01-07,Ottawa,77,222,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8476874,Olli Määttä,D,7,0,0,0,0,0,1994-08-22,Jyväskylä,74,207,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8476874,Olli Määttä,D,70,2,16,18,16,7,1994-08-22,Jyväskylä,74,207,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479398,Samuel Girard,D,73,3,21,24,14,7,1998-05-12,Roberval,70,170,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8482451,Mikael Pyyhtia,L,47,4,3,7,6,-11,2001-12-17,Turku,72,178,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8475455,Brenden Dillon,D,82,2,14,16,67,8,1990-11-13,New Westminster,76,225,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479987,Morgan Geekie,C,77,33,24,57,22,3,1998-07-20,Strathclair,75,212,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8482175,JJ Peterka,R,77,27,41,68,34,-1,2002-01-14,Munich,72,189,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8484938,Arttu Hyry,R,5,0,1,1,0,0,2001-04-06,Oulu,75,211,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8477950,Tony DeAngelo,D,35,4,15,19,10,-11,1995-10-24,Sewell,72,190,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482157,Will Cuylle,L,82,20,25,45,42,12,2002-02-05,Toronto,75,212,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8482765,Isak Rosen,R,8,0,1,1,0,-3,2003-03-15,Solna,72,185,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8476878,Zemgus Girgensons,C,82,2,4,6,47,-7,1994-01-05,Riga,75,197,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8478493,Joel Eriksson Ek,C,46,14,15,29,22,9,1997-01-29,Karlstad,75,207,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8480891,Michael Kesselring,D,82,7,22,29,89,4,2000-01-13,Florence,77,215,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8477506,Ryan Pulock,D,74,5,18,23,16,2,1994-10-06,Dauphin,73,219,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8480074,Alexandre Texier,L,31,6,5,11,10,-3,1999-09-13,Saint-Martin-d'Hères,73,196,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8471215,Evgeni Malkin,C,68,16,34,50,42,-24,1986-07-31,Magnitogorsk,77,213,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8473453,Trevor Lewis,C,60,6,6,12,20,-4,1987-01-08,Salt Lake City,73,205,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8477971,Andreas Englund,D,11,1,0,1,12,-1,1996-01-21,Stockholm,76,200,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8477971,Andreas Englund,D,24,0,2,2,36,-8,1996-01-21,Stockholm,76,200,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8477501,Valeri Nichushkin,R,43,21,13,34,8,11,1995-03-04,Chelyabinsk,76,210,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477493,Aleksander Barkov,C,67,20,51,71,16,1,1995-09-02,Tampere,75,214,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8479390,Taylor Raddysh,R,80,7,20,27,18,-7,1998-02-18,Caledon,74,201,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8483768,Victor Mancini,D,15,1,4,5,2,-3,2002-05-26,Hancock,75,229,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8483768,Victor Mancini,D,16,1,2,3,8,-6,2002-05-26,Hancock,75,229,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8483465,Joakim Kemell,R,2,0,0,0,0,0,2004-04-27,Jyvaskyla,71,182,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8475168,Matt Duchene,C,82,30,52,82,12,13,1991-01-16,Haliburton,71,211,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8474141,Patrick Kane,R,72,21,38,59,12,-16,1988-11-19,Buffalo,70,176,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478465,Guillaume Brisebois,D,3,0,0,0,0,0,1997-07-21,Longueuil,74,175,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8480798,Philipp Kurashev,C,51,7,7,14,14,-28,1999-10-12,Munsingen,72,190,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482476,Emil Heineman,L,62,10,8,18,20,-6,2001-11-16,Leksand,74,204,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8478449,Roope Hintz,C,76,28,39,67,30,18,1996-11-17,Nokia,75,217,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477933,Sam Reinhart,C,79,39,42,81,27,6,1995-11-06,West Vancouver,73,196,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8474716,Jared Spurgeon,D,66,7,25,32,14,8,1989-11-29,Edmonton,69,166,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8482802,Carter Mazur,L,1,0,0,0,0,0,2002-03-28,Jackson,72,200,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478147,Bokondji Imama,L,16,1,0,1,30,2,1996-08-03,Montréal,73,223,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8484152,Luca Cagnoni,D,6,0,2,2,8,-4,2004-12-21,Burnaby,69,180,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482749,Joshua Roy,R,12,2,0,2,2,-6,2003-08-06,Saint-Georges-De-Beauce,72,192,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482733,Logan Mailloux,D,7,2,2,4,6,-5,2003-04-15,Belle River,75,212,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8474641,Adam Henrique,C,81,12,15,27,16,2,1990-02-06,Brantford,72,195,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8483609,Adam Klapka,R,31,6,4,10,29,-3,2000-09-14,Praha,80,235,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8478173,Hayden Hodgson,R,2,0,0,0,5,-2,1996-03-02,Windsor,74,226,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8477426,Nick Paul,L,76,22,19,41,30,13,1995-03-20,Mississauga,76,234,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8477508,Curtis Lazar,C,48,2,3,5,14,-6,1995-02-02,Salmon Arm,72,203,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8478440,Dylan Strome,C,82,29,53,82,34,2,1997-03-07,Mississauga,76,200,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8479425,Filip Hronek,D,61,5,28,33,40,0,1997-11-02,Hradec Kralove,72,190,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8481133,Cole Reinhardt,L,17,1,1,2,15,-4,2000-02-01,Calgary,73,207,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8480980,Connor Dewar,C,31,0,3,3,5,-3,1999-06-26,The Pas,70,187,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8480980,Connor Dewar,C,17,4,3,7,9,0,1999-06-26,The Pas,70,187,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8477404,Jake Guentzel,C,80,41,39,80,24,18,1994-10-06,Omaha,71,176,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8476906,Shayne Gostisbehere,D,70,7,38,45,52,1,1993-04-20,Pembroke Pines,71,183,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8473512,Claude Giroux,R,81,15,35,50,18,-8,1988-01-12,Hearst,71,186,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8484153,Leo Carlsson,C,76,20,25,45,14,6,2004-12-26,Karlstad,75,208,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8473533,Jordan Staal,C,75,13,23,36,16,15,1988-09-10,Thunder Bay,76,220,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8479981,Jonah Gadjovich,L,42,4,0,4,60,-7,1998-10-12,Whitby,75,211,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8480823,Alexander Alexeyev,D,8,0,0,0,0,2,1999-11-15,St. Petersburg,76,230,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8482178,Ian Moore,D,3,0,1,1,0,1,2002-01-04,Salt Lake City,75,205,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8481789,Tye Kartye,L,63,6,7,13,43,-14,2001-04-30,Kingston,71,202,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8481732,Andre Lee,L,19,1,2,3,11,-5,2000-07-26,Karlstad,77,206,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8478401,Pavel Zacha,C,82,14,33,47,21,-8,1997-04-06,Brno,76,211,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476525,Colin Miller,D,60,4,11,15,38,10,1992-10-29,Sault Ste. Marie,73,200,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8477573,Nathan Walker,L,73,8,8,16,63,-5,1994-02-07,Cardiff,69,191,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8481596,Shane Pinto,C,70,21,16,37,26,10,2000-11-12,Franklin Square,75,206,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479379,Givani Smith,R,6,0,0,0,10,-1,1998-02-27,Toronto,74,214,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479379,Givani Smith,R,7,0,0,0,8,-2,1998-02-27,Toronto,74,214,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8476958,Jaccob Slavin,D,80,6,21,27,8,16,1994-05-01,Denver,75,207,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8481534,Raphael Lavoie,C,9,0,0,0,2,-4,2000-09-25,Chambly,76,217,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8478399,Jonas Siegenthaler,D,55,2,7,9,44,9,1997-05-06,Zurich,74,218,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8477903,Garnet Hathaway,R,67,10,11,21,58,5,1991-11-23,Naples,74,212,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8473422,Nick Foligno,L,78,15,20,35,48,-17,1987-10-31,Buffalo,72,210,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8476931,Jake McCabe,D,66,2,21,23,40,23,1993-10-12,Eau Claire,73,210,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8476467,Jamie Oleksiak,D,82,4,13,17,34,-2,1992-12-21,Toronto,79,252,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8480306,Grant Hutton,D,13,0,2,2,4,1,1995-07-25,Carmel,75,210,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8475765,Vladimir Tarasenko,R,80,11,22,33,6,-13,1991-12-13,Yaroslavl,73,219,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8476891,Matt Grzelcyk,D,82,1,39,40,16,-6,1994-01-05,Charlestown,70,180,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8476441,Joel Edmundson,D,73,6,14,20,22,25,1993-06-28,Brandon,77,220,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8474612,Travis Hamonic,D,59,1,6,7,19,-16,1990-08-16,St. Malo,73,193,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8476457,Adam Larsson,D,82,7,21,28,31,22,1992-11-12,Skelleftea,75,207,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8474565,Alex Pietrangelo,D,71,4,29,33,16,11,1990-01-18,King City,75,215,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8480806,Isac Lundeström,C,79,4,11,15,10,-12,1999-11-06,Gallivare,73,192,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8476917,Adam Pelech,D,60,0,21,21,32,4,1994-08-16,Toronto,75,212,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8483499,Liam Ohgren,L,24,2,3,5,2,-6,2004-01-28,Stockholm,72,187,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8480084,Nick DeSimone,D,20,1,5,6,0,4,1994-11-21,East Amherst,74,194,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8479442,Troy Stecher,D,66,3,4,7,27,-2,1994-04-07,Richmond,70,184,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482109,Alexis Lafrenière,L,82,17,28,45,38,-13,2001-10-11,St-Eustache,74,191,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8484255,Jason Polin,R,2,0,0,0,0,0,1999-06-17,Holt,72,198,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8484186,Ryan Leonard,R,9,1,0,1,11,-4,2005-01-21,Northampton,73,205,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8482691,Aatu Raty,C,33,7,4,11,14,-1,2002-11-14,Oulu,74,204,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480028,Morgan Frost,C,49,11,14,25,16,-11,1999-05-14,Aurora,72,193,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8480028,Morgan Frost,C,32,3,9,12,6,-6,1999-05-14,Aurora,72,193,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8475287,Erik Haula,L,69,11,10,21,39,-6,1991-03-23,Pori,71,191,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8475692,Mats Zuccarello,R,69,19,35,54,22,0,1987-09-01,Oslo,68,181,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8480075,Cameron Crotty,D,1,0,0,0,0,-1,1999-05-05,Ottawa,75,213,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8478056,Clark Bishop,C,6,1,0,1,0,-2,1996-03-29,St. John's,73,197,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480014,Gabriel Vilardi,C,71,27,34,61,14,9,1999-08-16,Kingston,75,216,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8482155,Alex Laferriere,R,77,19,23,42,20,22,2001-10-28,Chatham,73,205,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8482684,Luke Hughes,D,71,7,37,44,16,-9,2003-09-09,Manchester,74,198,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8484241,Matthew Wood,R,6,0,1,1,2,0,2005-02-06,Nanaimo,76,202,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480015,Owen Tippett,R,77,20,23,43,16,-12,1999-02-16,Peterborough,73,210,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8481601,Simon Holmstrom,R,75,20,25,45,8,5,2001-05-24,Tranas,73,208,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8483515,Juraj Slafkovský,L,79,18,33,51,45,4,2004-03-30,Kosice,75,225,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8474151,Ryan McDonagh,D,82,4,27,31,22,43,1989-06-13,St. Paul,73,216,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480220,Noah Cates,L,78,16,21,37,14,3,1999-02-05,Stillwater,74,194,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8481178,Egor Zamula,D,63,3,12,15,6,-14,2000-03-30,Chelyabinsk,75,200,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8479944,Zach Aston-Reese,L,79,6,11,17,27,-15,1994-08-10,Staten Island,73,203,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8482641,Matt Kiersted,D,2,0,1,1,2,1,1998-04-14,Elk River,72,182,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8480185,Eetu Luostarinen,C,80,9,15,24,28,12,1998-09-02,Siilinjarvi,75,191,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8477951,Nick Schmaltz,C,82,20,43,63,14,-15,1996-02-23,Madison,72,184,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8477429,Andrew Copp,C,56,10,13,23,8,4,1994-07-08,Ann Arbor,73,200,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482172,Landon Slaggert,L,33,2,4,6,23,-7,2002-06-25,South Bend,72,180,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8483482,Tristan Luneau,D,6,0,0,0,2,-5,2004-01-12,Victoriaville,73,211,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8481624,Ilya Mikheyev,R,80,20,14,34,16,4,1994-10-10,Omsk,74,192,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8475179,Dmitry Kulikov,D,70,4,9,13,38,12,1990-10-29,Lipetsk,73,212,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8478021,William Lagesson,D,7,0,1,1,4,-1,1996-02-22,Gothenburg,74,211,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482111,Justin Barron,D,17,1,0,1,8,-4,2001-11-15,Halifax,74,198,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482111,Justin Barron,D,45,5,7,12,15,-14,2001-11-15,Halifax,74,198,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8480851,Akil Thomas,C,25,1,2,3,7,-4,2000-01-02,Toronto,72,195,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8480990,Declan Chisholm,D,66,2,10,12,10,-5,2000-01-12,Bowmanville,73,205,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8481532,Alex Turcotte,C,68,9,16,25,20,6,2001-02-26,Elk Grove,71,195,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8477335,Kyle Burroughs,D,33,0,3,3,39,3,1995-07-12,Vancouver,72,193,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8481604,Pavel Dorofeyev,R,82,35,17,52,30,2,2000-10-26,Nizhny Tagil,73,194,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482206,Ethan Cardwell,R,6,1,0,1,2,-2,2002-08-30,Oshawa,71,180,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8475462,Radko Gudas,D,81,1,15,16,86,4,1990-06-05,Prague,72,208,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8479335,Rasmus Asplund,C,6,0,0,0,2,-2,1997-12-03,Filipstad,71,190,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477498,Darnell Nurse,D,76,5,28,33,72,11,1995-02-04,Hamilton,76,215,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8482665,Matty Beniers,C,82,20,23,43,14,0,2002-11-05,Hingham,74,181,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8479395,Dennis Cholowski,D,33,3,7,10,10,1,1998-02-15,Langley,74,210,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8479395,Dennis Cholowski,D,6,0,0,0,0,-4,1998-02-15,Langley,74,210,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8481014,Alexander Romanov,D,64,4,16,20,20,5,2000-01-06,Moscow,73,220,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8477942,Kevin Fiala,L,81,35,25,60,38,-7,1996-07-22,St. Gallen,72,205,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8475798,Mikael Granlund,C,52,15,30,45,20,-8,1992-02-26,Oulu,70,193,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8475798,Mikael Granlund,C,31,7,14,21,8,8,1992-02-26,Oulu,70,193,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8481541,Samuel Bolduc,D,1,0,0,0,0,-1,2000-12-09,Laval,76,224,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482652,Walker Duehr,R,16,0,1,1,0,-6,1997-11-23,Sioux Falls,74,210,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482652,Walker Duehr,R,8,2,0,2,0,-5,1997-11-23,Sioux Falls,74,210,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8481711,Matias Maccelli,L,55,8,10,18,8,-13,2000-10-14,Turku,71,187,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480839,Rasmus Dahlin,D,73,17,51,68,54,11,2000-04-13,Lidkoping,75,204,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8471675,Sidney Crosby,C,80,33,58,91,31,-20,1987-08-07,Cole Harbour,71,200,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8482720,Matthew Knies,L,78,29,29,58,43,7,2002-10-17,Phoenix,75,232,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8482408,Jeff Malott,L,12,0,1,1,7,-1,1996-08-07,Burlington,77,215,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8479718,Alex Barré-Boulet,C,2,0,0,0,2,-2,1997-05-21,Montmagny,70,178,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8483460,David Jiricek,D,6,0,1,1,4,-2,2003-11-28,Klatovy,76,204,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8483460,David Jiricek,D,6,1,1,2,2,2,2003-11-28,Klatovy,76,204,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481726,Adam Edstrom,C,51,5,4,9,27,-5,2000-10-12,Karlstad,79,232,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8484901,Jacob Quillan,C,1,0,0,0,0,0,2002-02-02,Dartmouth,73,204,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8474563,Drew Doughty,D,30,4,13,17,20,9,1989-12-08,London,73,210,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8484227,Will Smith,C,74,18,27,45,18,-15,2005-03-17,Boston,72,180,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8480018,Nick Suzuki,C,82,30,59,89,8,19,1999-08-10,London,71,207,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8474679,Gustav Nyquist,R,57,9,12,21,12,-20,1989-09-01,Halmstad,71,180,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8474679,Gustav Nyquist,R,22,2,5,7,4,-4,1989-09-01,Halmstad,71,180,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8482077,Dylan Holloway,L,77,26,37,63,10,21,2001-09-23,Calgary,73,207,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8482866,Ville Ottavainen,D,1,0,1,1,0,0,2002-08-12,Oulu,77,210,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8478414,Timo Meier,R,80,26,27,53,58,7,1996-10-08,Herisau,73,220,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8481567,Henry Thrun,D,60,2,10,12,30,-23,2001-03-12,Southborough,74,211,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8478430,Oliver Kylington,D,13,1,3,4,4,-3,1997-05-19,Stockholm,72,183,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8478430,Oliver Kylington,D,6,0,1,1,4,1,1997-05-19,Stockholm,72,183,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8481237,Kyle MacLean,C,81,4,7,11,14,-15,1999-04-29,Verona,73,190,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8481557,Matt Boldy,L,82,27,46,73,51,1,2001-04-05,Milford,74,201,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8481161,Jake Christiansen,D,68,1,7,8,11,6,1999-09-12,West Vancouver,72,199,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8475786,Zach Hyman,L,73,27,17,44,32,9,1992-06-09,Toronto,73,206,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8484779,Jett Luchanko,C,4,0,0,0,2,-3,2006-08-21,London,71,180,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8482511,Mason Lohrei,D,77,5,28,33,16,-43,2001-01-17,Baton Rouge,77,218,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8483447,Conor Geekie,C,52,8,6,14,16,-4,2004-05-05,Strathclair,76,212,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8475191,Reilly Smith,R,58,10,19,29,22,-1,1991-04-01,Mimico,73,185,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8475191,Reilly Smith,R,21,3,8,11,2,11,1991-04-01,Mimico,73,185,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8479992,Michael Rasmussen,C,77,11,10,21,24,-12,1999-04-17,Surrey,78,222,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8479419,Brett Murray,L,3,0,0,0,0,-2,1998-07-20,Bolton,77,228,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8480036,Miro Heiskanen,D,50,5,20,25,10,7,1999-07-18,Espoo,74,197,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8482072,Jack Ahcan,D,2,0,0,0,2,0,1997-05-18,Savage,68,180,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8482102,Vasily Ponomarev,C,7,0,0,0,2,-1,2002-03-13,Moscow,70,180,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8480259,Ben Jones,C,26,0,0,0,10,-3,1999-02-26,Waterloo,72,187,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8474150,Mikael Backlund,C,76,15,17,32,32,4,1989-03-17,Vasteras,72,206,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8475784,Jeff Skinner,L,72,16,13,29,26,1,1992-05-16,Toronto,71,200,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8480840,Oskar Bäck,C,73,4,12,16,8,1,2000-03-12,Karlstad,76,207,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482087,Kaiden Guhle,D,55,6,12,18,47,6,2002-01-18,Edmonton,75,202,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8478233,Andrew Mangiapane,L,81,14,14,28,24,0,1996-04-04,Toronto,70,183,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477384,Joshua Brown,D,10,0,1,1,11,-2,1994-01-21,London,77,220,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8476967,Brett Kulak,D,82,7,18,25,18,-7,1994-01-06,Edmonton,73,192,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8479420,Tage Thompson,C,76,44,28,72,35,-2,1997-10-30,Phoenix,78,220,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8481598,Philip Broberg,D,68,8,21,29,16,21,2001-06-25,Orebro,76,210,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478047,Michael Bunting,L,58,14,15,29,48,-18,1995-09-17,Scarborough,72,186,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8478047,Michael Bunting,L,18,5,4,9,20,-1,1995-09-17,Scarborough,72,186,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8478831,Kevin Stenlund,C,82,14,14,28,40,-6,1996-09-20,Stockholm,75,213,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8476429,Scott Mayfield,D,66,3,6,9,27,18,1992-10-14,St. Louis,76,215,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8475714,Calle Jarnkrok,C,19,1,6,7,4,1,1991-09-25,Gavle,72,193,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8484180,Samuel Honzek,L,5,0,0,0,2,-1,2004-11-12,Trencin,76,186,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8482122,Brock Faber,D,78,10,19,29,23,-2,2002-08-22,Maple Grove,73,200,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8484166,Adam Fantilli,C,82,31,23,54,18,4,2004-10-12,Nobleton,74,205,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8474574,Tyler Myers,D,71,6,18,24,74,2,1990-02-01,Houston,80,229,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8481609,Vladislav Kolyachonok,D,23,2,3,5,2,-7,2001-05-26,Minsk,74,198,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8481609,Vladislav Kolyachonok,D,12,0,2,2,8,-5,2001-05-26,Minsk,74,198,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8481737,Matt Stienburg,C,8,0,0,0,22,0,2000-10-07,Halifax,73,182,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8483397,Marc McLaughlin,C,12,2,0,2,0,-1,1999-07-26,North Billerica,72,202,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8483397,Marc McLaughlin,C,2,0,1,1,0,-1,1999-07-26,North Billerica,72,202,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8479343,Clayton Keller,R,81,30,60,90,28,-12,1998-07-29,Chesterfield,70,175,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8482142,Jamie Drysdale,D,70,7,13,20,22,-32,2002-04-08,Toronto,71,185,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8482712,Oskar Olausson,R,2,0,0,0,0,0,2002-11-10,Stockholm,73,180,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8475324,Nick Jensen,D,71,3,18,21,6,18,1990-09-21,Rogers,72,202,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8474568,Luke Schenn,D,61,1,4,5,41,-9,1989-11-02,Saskatoon,74,225,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8474568,Luke Schenn,D,15,0,2,2,4,5,1989-11-02,Saskatoon,74,225,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8477947,Sonny Milano,L,3,0,0,0,0,-3,1996-05-12,Massapequa,72,205,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8476979,Erik Gustafsson,D,60,2,16,18,20,-19,1992-03-14,Nynashamn,72,190,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482624,Daniil Miromanov,D,44,2,7,9,12,2,1997-07-11,Moscow,76,207,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8480078,Filip Chytil,C,41,11,9,20,14,4,1999-09-05,Kromeriz,74,210,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480078,Filip Chytil,C,15,2,4,6,4,-11,1999-09-05,Kromeriz,74,210,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8481556,John Beecher,C,78,3,8,11,26,-9,2001-04-05,Elmira,75,220,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8485469,Jack Williams,R,1,0,0,0,0,1,2002-03-02,Biddeford,71,185,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8482250,Callahan Burke,C,7,1,0,1,2,2,1997-03-19,Boxborough,70,183,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8480009,Eeli Tolvanen,R,81,23,12,35,23,3,1999-04-22,Vihti,70,182,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8479982,Conor Timmins,D,51,2,6,8,24,2,1998-09-18,St. Catharines,75,213,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479982,Conor Timmins,D,17,1,6,7,6,9,1998-09-18,St. Catharines,75,213,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8483512,Matt Savoie,C,4,0,1,1,0,-4,2004-01-01,St. Albert,70,179,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8480855,Jack McBain,C,82,13,14,27,78,8,2000-01-06,Toronto,76,219,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8477948,Travis Sanheim,D,82,8,22,30,40,-6,1996-03-29,Elkhorn,76,222,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8481167,Brayden Pachal,D,76,3,9,12,88,5,1999-08-23,Estevan,74,202,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8476882,Teuvo Teravainen,C,82,15,43,58,12,-23,1994-09-11,Helsinki,71,191,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480748,Kiefer Sherwood,L,78,19,21,40,35,-1,1995-03-31,Columbus,72,194,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8478413,Jordan Greenway,L,34,3,5,8,45,-4,1997-02-16,Canton,78,231,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8476879,Cody Ceci,D,54,4,11,15,14,-9,1993-12-21,Ottawa,75,210,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8476879,Cody Ceci,D,31,0,9,9,10,15,1993-12-21,Ottawa,75,210,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8481019,David Gustafsson,C,36,2,4,6,7,10,2000-04-11,Tingsryd,74,196,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478444,Brock Boeser,R,75,25,25,50,16,-25,1997-02-25,Burnsville,73,208,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8475149,Marcus Johansson,L,72,11,23,34,12,-7,1990-10-06,Landskrona,73,203,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8480828,Michael Callahan,D,17,1,0,1,7,-5,1999-09-23,Franklin,74,195,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8477346,MacKenzie Weegar,D,81,8,39,47,33,18,1994-01-07,Ottawa,72,206,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8479356,Kieffer Bellows,L,19,2,2,4,6,-6,1998-06-10,Edina,73,195,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8479393,Noah Gregor,L,40,4,2,6,17,-12,1998-07-28,Beaumont,72,201,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479393,Noah Gregor,L,12,0,1,1,11,-9,1998-07-28,Beaumont,72,201,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8477953,Kasperi Kapanen,R,10,1,0,1,2,-6,1996-07-23,Kuopio,73,194,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477953,Kasperi Kapanen,R,57,5,8,13,14,-16,1996-07-23,Kuopio,73,194,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8477507,Nikita Zadorov,D,81,4,18,22,145,25,1995-04-16,Moscow,79,255,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8477416,Oliver Bjorkstrand,R,61,16,21,37,14,-1,1995-04-10,Herning,72,175,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8477416,Oliver Bjorkstrand,R,18,5,4,9,4,3,1995-04-10,Herning,72,175,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477935,Sam Bennett,C,76,25,26,51,90,-15,1996-06-20,Holland Landing,73,193,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8474564,Steven Stamkos,C,82,27,26,53,48,-36,1990-02-07,Markham,73,193,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478046,Danton Heinen,L,51,6,12,18,31,-1,1995-07-05,Langley,74,187,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478046,Danton Heinen,L,28,3,8,11,0,3,1995-07-05,Langley,74,187,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8481065,Angus Crookshank,C,8,0,1,1,0,-1,1999-10-02,North Vancouver,70,183,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8481523,Kirby Dach,C,57,10,12,22,40,-29,2001-01-21,Fort Saskatchewan,76,221,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8481536,Daniil Misyul,D,1,0,0,0,0,-1,2000-10-20,Minsk,75,176,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8485105,Nikita Prishchepov,C,10,0,0,0,0,0,2004-02-20,Orenburg,73,194,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477932,Aaron Ekblad,D,56,3,30,33,53,11,1996-02-07,Windsor,76,220,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482679,Matt Coronato,R,77,24,23,47,25,6,2002-11-14,Greenlawn,70,183,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8477960,Adrian Kempe,R,81,35,38,73,36,22,1996-09-13,Kramfors,74,205,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476392,Adam Lowry,C,73,16,18,34,28,18,1993-03-29,St. Louis,77,210,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8482964,Arber Xhekaj,D,70,1,5,6,118,-13,2001-01-30,Hamilton,76,240,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8474166,Alec Martinez,D,44,5,7,12,8,-15,1987-07-26,Rochester Hills,73,210,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8475763,Kevin Hayes,R,64,13,10,23,8,-15,1992-05-08,Dorchester,75,217,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8479941,Justin Danforth,R,61,9,12,21,18,-6,1993-03-15,Oshawa,68,193,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8476822,Luke Glendening,C,77,4,3,7,10,-9,1989-04-28,Grand Rapids,71,190,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8483495,Simon Nemec,D,27,2,2,4,14,-10,2004-02-15,Liptovský Mikuláš,73,190,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8483553,Marc Gatcomb,C,39,8,1,9,11,-4,1999-07-22,Woburn,74,200,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8476458,Ryan Strome,C,82,10,31,41,70,-3,1993-07-11,Mississauga,73,192,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8483429,Seamus Casey,D,14,4,4,8,0,3,2004-01-08,Miami,70,181,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8483017,Frederic Brunet,D,1,0,0,0,0,-1,2003-08-21,Gatineau,75,200,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478057,Dakota Joshua,C,57,7,7,14,38,-13,1996-05-15,Dearborn,75,218,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482116,Tim Stützle,C,82,24,55,79,46,0,2002-01-15,Viersen,72,187,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8476278,Colin Blackwell,C,63,6,11,17,16,4,1993-03-28,North Andover,68,181,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8477446,Michael McCarron,C,74,5,9,14,102,-21,1995-03-07,Grosse Pointe,78,232,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8483565,Nick Blankenburg,D,60,4,12,16,24,-2,1998-05-12,Washington,69,177,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8476923,Damon Severson,D,70,6,19,25,47,5,1994-08-07,Melville,74,204,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8471214,Alex Ovechkin,L,65,44,29,73,14,15,1985-09-17,Moscow,75,238,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8476461,Sean Couturier,C,79,15,30,45,41,1,1992-12-07,Phoenix,76,210,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8475799,Nino Niederreiter,R,82,17,20,37,24,16,1992-09-08,Chur,74,218,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8479324,Ryan Lindgren,D,54,2,17,19,36,1,1998-02-11,Burnsville,72,194,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479324,Ryan Lindgren,D,18,2,1,3,4,-1,1998-02-11,Burnsville,72,194,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478466,Daniel Sprong,R,9,1,2,3,2,-2,1997-03-17,Amsterdam,72,195,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8478466,Daniel Sprong,R,10,1,1,2,0,1,1997-03-17,Amsterdam,72,195,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8478466,Daniel Sprong,R,11,0,2,2,0,0,1997-03-17,Amsterdam,72,195,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8478450,Parker Wotherspoon,D,55,1,6,7,10,-10,1997-08-24,Surrey,73,190,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8476867,Brendan Gaunce,C,12,0,1,1,4,-4,1994-03-25,Sudbury,74,222,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8477450,Jason Dickinson,C,59,7,9,16,38,-11,1995-07-04,Georgetown,74,200,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8481591,Samuel Poulin,R,7,0,1,1,2,1,2001-02-25,Blainville,74,217,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8484197,Oliver Moore,C,9,0,4,4,4,-2,2005-01-22,Mounds View,71,188,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8479351,Sam Steel,C,79,6,19,25,31,-6,1998-02-03,Ardrossan,72,185,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8482177,Marat Khusnutdinov,C,57,2,5,7,14,-6,2002-07-17,Moscow,71,184,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8482177,Marat Khusnutdinov,C,18,3,2,5,6,-5,2002-07-17,Moscow,71,184,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481560,Arthur Kaliyev,R,14,3,1,4,2,2,2001-06-26,Tashkent,74,212,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8477939,William Nylander,R,82,45,39,84,26,10,1996-05-01,Calgary,72,200,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8479402,Jake Bean,D,64,2,5,7,8,0,1998-06-09,Calgary,73,191,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480829,Jesperi Kotkaniemi,C,78,12,21,33,50,9,2000-07-06,Pori,75,212,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479249,Andrew Poturalski,C,3,0,1,1,2,-1,1994-01-14,Williamsville,70,187,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8483471,Brad Lambert,C,5,0,1,1,2,0,2003-12-19,Lahti,73,173,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8482623,Josh Dunne,C,2,0,0,0,5,-3,1998-12-08,O'Fallon,76,208,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479968,Vinni Lettieri,C,26,3,2,5,6,-9,1995-02-06,Excelsior,70,184,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8476905,Chandler Stephenson,C,78,13,38,51,24,-9,1994-04-22,Saskatoon,72,201,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8477964,Ivan Barbashev,L,70,23,28,51,10,26,1995-12-14,Moscow,72,203,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480807,Mattias Samuelsson,D,62,4,10,14,22,3,2000-03-14,Philadelphia,76,229,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479369,Andrew Peeke,D,76,1,16,17,15,-10,1998-03-17,Parkland,75,214,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8476889,Radek Faksa,C,70,5,10,15,30,-2,1994-01-09,Vitkov,75,216,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8476459,Mika Zibanejad,C,82,20,42,62,22,-22,1993-04-18,Stockholm,74,208,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8480834,Ty Emberson,D,76,2,11,13,18,-5,2000-05-23,Eau Claire,72,193,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8478396,Noah Hanifin,D,80,10,29,39,14,8,1997-01-25,Boston,75,206,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8481568,Alex Vlasic,D,82,4,26,30,12,-23,2001-06-05,Wilmette,78,217,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8478519,Anthony Cirelli,C,80,27,32,59,28,30,1997-07-15,Etobicoke,73,193,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479638,Justin Brazeau,R,57,10,10,20,16,-6,1998-02-02,New Liskeard,78,232,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8479638,Justin Brazeau,R,19,1,1,2,2,-3,1998-02-02,New Liskeard,78,232,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480068,Ryan Poehling,C,68,12,19,31,16,-4,1999-01-03,Lakeville,74,206,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8475167,Victor Hedman,D,79,15,51,66,30,18,1990-12-18,Ornskoldsvik,79,244,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8482702,Logan Stankoven,C,59,9,20,29,6,2,2003-02-26,Kamloops,68,165,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8482702,Logan Stankoven,C,19,5,4,9,12,-3,2003-02-26,Kamloops,68,165,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482667,William Eklund,L,77,17,41,58,29,-7,2002-10-12,Stockholm,70,185,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8485483,Karsen Dorwart,L,5,0,0,0,2,-1,2002-09-17,Sherwood,73,194,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479316,Luke Kunin,C,63,11,7,18,46,-24,1997-12-04,Chesterfield,72,197,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8479316,Luke Kunin,C,12,0,0,0,9,-4,1997-12-04,Chesterfield,72,197,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482144,Jack Thompson,D,31,4,6,10,10,-9,2002-03-19,Courtice,73,189,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8478851,Alexandre Carrier,D,28,1,6,7,12,-14,1996-10-08,Quebec City,71,174,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8478851,Alexandre Carrier,D,51,2,16,18,28,4,1996-10-08,Quebec City,71,174,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8478970,Jalen Chatfield,D,79,7,11,18,54,22,1996-05-15,Ypsilanti,73,209,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8482807,Ethan Del Mastro,D,24,2,4,6,6,-3,2003-01-15,Burlington,76,210,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8479323,Adam Fox,D,74,10,51,61,32,9,1998-02-17,Jericho,71,185,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8479400,Pierre-Luc Dubois,L,82,20,46,66,76,27,1998-06-24,Ste-Agathe-des-Monts,76,220,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8478211,Dryden Hunt,L,5,0,3,3,0,-1,1995-11-24,Cranbrook,72,193,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8477949,Alex Tuch,R,82,36,31,67,47,16,1996-05-10,Syracuse,76,219,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8477919,Freddy Gaudreau,C,82,18,19,37,8,-2,1993-05-01,Bromont,72,184,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8477851,Jordan Oesterle,D,22,1,5,6,2,3,1992-06-25,Dearborn Heights,72,181,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8477851,Jordan Oesterle,D,15,3,1,4,2,-3,1992-06-25,Dearborn Heights,72,181,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8484929,Juha Jaaska,L,18,0,4,4,9,0,1998-02-09,Helsinki,72,210,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8474673,TJ Brodie,D,54,2,8,10,18,-18,1990-06-07,Chatham,74,187,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8481743,Marc Del Gaizo,D,46,2,7,9,21,-3,1999-10-11,Basking Ridge,71,188,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8480817,K'Andre Miller,D,74,7,20,27,22,0,2000-01-21,St. Paul,77,210,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8475750,Jon Merrill,D,70,2,4,6,20,-8,1992-02-03,Oklahoma City,75,204,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8477955,Jared McCann,L,82,22,39,61,18,8,1996-05-31,Stratford,73,191,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8480950,Ilya Lyubushkin,D,80,1,13,14,32,5,1994-04-06,Moscow,74,206,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8475760,Nick Bjugstad,C,66,8,11,19,16,-2,1992-07-17,Minneapolis,78,210,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8481564,Ryan Johnson,D,3,0,0,0,4,-2,2001-07-24,Newport Beach,73,195,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8482089,Jake Neighbours,L,82,22,24,46,56,0,2002-03-29,Calgary,72,201,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8478460,Zach Werenski,D,81,23,59,82,31,12,1997-07-19,Grosse Pointe,74,214,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8477956,David Pastrnak,R,82,43,63,106,42,0,1996-05-25,Havirov,72,199,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8476892,Colton Parayko,D,64,16,20,36,8,12,1993-05-12,St. Albert,78,228,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8482507,Chase Bradley,L,2,0,0,0,0,0,2002-01-09,St. Louis,71,180,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8480860,Kevin Bahl,D,73,3,17,20,35,-6,2000-06-27,New Westminster,78,230,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8479591,Michael Eyssimont,C,57,5,5,10,44,0,1996-09-09,Littleton,72,195,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8479591,Michael Eyssimont,C,20,4,2,6,19,1,1996-09-09,Littleton,72,195,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8477989,Christian Dvorak,C,82,12,21,33,16,-5,1996-02-02,Palos,73,190,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8477987,Ryan Donato,C,80,31,31,62,41,-15,1996-04-09,Boston,72,190,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8478452,Caleb Jones,D,6,0,0,0,2,-1,1997-06-06,Arlington,73,184,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8479414,Nathan Bastian,R,59,4,6,10,31,-4,1997-12-06,Kitchener,76,217,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480208,Drake Batherson,R,82,26,42,68,30,-9,1998-04-27,Fort Wayne,75,209,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8478975,Mason Marchment,L,62,22,25,47,53,15,1995-06-18,Uxbridge,77,212,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479746,Tye Felhaber,L,5,0,0,0,0,-1,1998-08-05,Pembroke,71,185,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8479407,Jesper Bratt,L,81,21,67,88,18,5,1998-07-30,Stockholm,70,175,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8480801,Brady Tkachuk,L,72,29,26,55,123,0,1999-09-16,Scottsdale,76,226,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8475906,John Klingberg,D,11,1,3,4,8,0,1992-08-14,Gothenburg,74,185,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8476462,Dougie Hamilton,D,64,9,31,40,30,8,1993-06-17,Toronto,78,230,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478498,Jake DeBrusk,L,82,28,20,48,18,-15,1996-10-17,Edmonton,73,198,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480797,Joel Farabee,L,50,8,11,19,26,-12,2000-02-25,Syracuse,72,186,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8480797,Joel Farabee,L,31,3,3,6,8,-5,2000-02-25,Syracuse,72,186,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8473446,Erik Johnson,D,22,1,2,3,11,-3,1988-03-21,Bloomington,76,225,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8473446,Erik Johnson,D,14,1,1,2,4,4,1988-03-21,Bloomington,76,225,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482742,Zachary L'Heureux,L,62,5,10,15,63,-6,2003-05-15,Montréal,71,197,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8480027,Jason Robertson,L,82,35,45,80,18,10,1999-07-22,Arcadia,75,204,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8481600,Tobias Bjornfot,D,14,0,0,0,2,-3,2001-04-06,Upplands Vasby,72,200,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8475231,Casey Cizikas,C,82,7,10,17,51,-13,1991-02-27,Toronto,71,191,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8477476,Artturi Lehkonen,L,69,27,18,45,34,36,1995-07-04,Piikkio,71,179,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8476880,Tom Wilson,R,81,33,32,65,100,20,1994-03-29,Toronto,76,225,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477406,Mattias Janmark,C,80,2,16,18,22,-6,1992-12-08,Danderyd,74,205,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8483549,Lucas Condotta,L,7,1,0,1,0,-2,1997-11-06,Georgetown,73,218,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8482737,Zachary Bolduc,R,72,19,17,36,37,20,2003-02-24,Trois-Rivières,72,187,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8478502,Dennis Gilbert,D,25,0,5,5,50,-3,1996-10-30,Buffalo,74,216,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8478502,Dennis Gilbert,D,4,0,1,1,0,0,1996-10-30,Buffalo,74,216,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8484984,Ivan Demidov,R,2,1,1,2,0,1,2005-12-10,Sergiyev Posad,73,192,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482074,Connor Zary,C,54,13,14,27,14,-7,2001-09-25,Saskatoon,72,178,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8481719,Max Crozier,D,5,0,0,0,0,0,2000-04-19,Calgary,75,204,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8476425,Joseph LaBate,C,6,0,1,1,10,1,1993-04-16,Burnsville,77,225,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8477499,Rasmus Ristolainen,D,63,4,15,19,14,3,1994-10-27,Turku,76,208,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8481206,John Ludvig,D,8,0,2,2,6,-4,2000-08-02,Liberec,73,210,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8481042,Nikolai Kovalenko,R,28,4,4,8,10,-7,1999-10-17,Raleigh,70,180,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8481042,Nikolai Kovalenko,R,29,3,9,12,6,-2,1999-10-17,Raleigh,70,180,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8476442,Matt Nieto,L,32,1,2,3,4,-8,1992-11-05,Long Beach,71,189,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8475745,Charlie Coyle,C,64,15,7,22,18,-14,1992-03-02,East Weymouth,75,221,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8475745,Charlie Coyle,C,19,2,11,13,6,5,1992-03-02,East Weymouth,75,221,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482067,Connor Mackey,D,2,0,0,0,5,0,1996-09-12,Tower Lakes,75,205,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8477353,Tyler Motte,C,55,4,5,9,6,-11,1995-03-10,St. Clair,70,194,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8479550,Tanner Laczynski,C,8,1,0,1,6,-1,1997-06-01,Minooka,73,211,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8484406,Ty Mueller,C,2,0,0,0,2,0,2003-02-26,Edmonton,71,185,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8478055,Gustav Forsling,D,80,11,20,31,16,33,1996-06-12,Linkoping,73,199,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8475690,Chris Tanev,D,75,3,15,18,24,31,1989-12-20,Toronto,75,200,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8481606,Jordan Spence,D,79,4,24,28,16,23,2001-02-24,Manly,71,188,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8478904,Steven Lorentz,C,80,8,11,19,9,6,1996-04-13,Kitchener,76,219,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8478115,Pierre Engvall,L,62,8,7,15,16,-7,1996-05-31,Ljungby,78,208,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8479315,Joey Anderson,R,18,0,1,1,0,-2,1998-06-19,Roseville,72,207,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477220,Nate Schmidt,D,80,5,14,19,30,4,1991-07-16,St. Cloud,72,197,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8478042,Viktor Arvidsson,L,67,15,12,27,24,-3,1993-04-08,Skelleftea,70,181,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8475200,Dmitry Orlov,D,76,6,22,28,24,16,1991-07-23,Novokuznetsk,71,215,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8483493,Frank Nazar,C,53,12,14,26,24,-11,2004-01-14,Detroit,70,190,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479362,Riley Tufte,L,6,0,0,0,4,-3,1998-04-10,Coon Rapids,78,233,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8478421,A.J. Greer,L,81,6,11,17,130,4,1996-12-14,Joliette,75,209,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8479772,Zack MacEwen,R,21,2,1,3,21,0,1996-07-08,Charlottetown,76,226,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8482169,Helge Grans,D,6,0,1,1,2,0,2002-05-10,Ljungby,76,205,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8478133,Jake Evans,C,82,13,23,36,10,1,1996-06-02,Toronto,72,190,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8475225,Craig Smith,C,40,9,7,16,28,-7,1989-09-05,Madison,73,203,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8475225,Craig Smith,C,19,0,2,2,6,-2,1989-09-05,Madison,73,203,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480848,Ty Dellandrea,C,68,1,7,8,59,-31,2000-07-21,Port Perry,74,185,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482166,Shakir Mukhamadullin,D,30,2,7,9,8,-7,2002-01-10,Ufa,76,200,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8479639,Dylan Coghlan,D,6,0,0,0,4,1,1998-02-19,Duncan,74,205,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480883,Ty Smith,D,8,1,1,2,4,1,2000-03-24,Lloydminster,71,180,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8480001,Urho Vaakanainen,D,5,0,1,1,2,0,1999-01-01,Joensuu,74,202,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8480001,Urho Vaakanainen,D,46,2,13,15,16,8,1999-01-01,Joensuu,74,202,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8478038,Devon Toews,D,76,10,34,44,26,30,1994-02-21,Abbotsford,73,191,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8475197,Tyson Barrie,D,13,1,2,3,4,-7,1991-07-26,Victoria,71,197,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8479066,Ryan Lomberg,L,80,3,10,13,57,-5,1994-12-09,Richmond Hill,69,184,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8479619,Michael Carcone,L,53,7,12,19,36,-7,1996-05-19,Ajax,69,182,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8482153,Brendan Brisson,C,9,0,0,0,0,-3,2001-10-22,Los Angeles,72,188,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8474037,James van Riemsdyk,L,71,16,20,36,23,-4,1989-05-04,Middletown,75,210,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8473986,Alex Killorn,L,82,19,18,37,30,12,1989-09-14,Halifax,73,205,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8477380,Jonny Brodzinski,C,51,12,7,19,4,6,1993-06-19,Ham Lake,72,206,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8477940,Nikolaj Ehlers,L,69,24,39,63,17,14,1996-02-14,Aalborg,72,168,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8483448,Isaiah George,D,33,1,4,5,6,-3,2004-02-15,Oakville,73,203,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8475848,Brendan Gallagher,R,82,21,17,38,39,-6,1992-05-06,Edmonton,69,185,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8474586,Jordan Eberle,R,42,9,17,26,14,0,1990-05-15,Regina,71,180,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8481528,Dylan Cozens,C,61,11,20,31,62,-13,2001-02-09,Whitehorse,75,205,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8481528,Dylan Cozens,C,21,5,11,16,6,-4,2001-02-09,Whitehorse,75,205,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8482094,Daemon Hunt,D,1,0,0,0,0,0,2002-05-15,Brandon,73,193,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8477456,J.T. Compher,L,76,11,21,32,24,-7,1995-04-08,Northbrook,72,191,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8484221,Calum Ritchie,C,7,1,0,1,0,-7,2005-01-21,Oakville,74,200,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8483481,Cam Lund,C,11,2,1,3,4,-10,2004-06-07,Bridgewater,74,195,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8481043,Cole Koepke,L,73,10,7,17,17,1,1998-05-17,Two Harbors,73,207,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480012,Elias Pettersson,C,64,15,30,45,14,-10,1998-11-12,Sundsvall,74,176,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8481558,John Farinacci,C,1,1,0,1,0,1,2001-02-14,Red Bank,72,184,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8484829,Justin Hryckowian,C,5,0,1,1,0,1,2001-02-23,L'Ile-Bizard,71,198,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8482699,Dylan Guenther,R,70,27,33,60,26,-4,2003-04-10,Edmonton,73,191,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8481592,Jakob Pelletier,L,24,4,7,11,6,10,2001-03-07,Quebec City,70,172,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8481592,Jakob Pelletier,L,25,3,5,8,4,-3,2001-03-07,Quebec City,70,172,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8478840,Will Borgen,D,33,1,1,2,9,-13,1996-12-19,Moorhead,75,199,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8478840,Will Borgen,D,51,4,9,13,33,9,1996-12-19,Moorhead,75,199,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8477407,Anthony Duclair,L,44,7,4,11,10,-15,1995-08-26,Pointe-Claire,72,198,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477034,Jaycob Megna,D,8,0,0,0,2,-2,1992-12-10,Plantation,78,214,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8478402,Connor McDavid,C,67,26,74,100,37,20,1997-01-13,Richmond Hill,73,194,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8483395,Arshdeep Bains,L,13,1,0,1,0,-5,2001-01-09,Surrey,72,184,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8477488,Brett Pesce,D,72,3,14,17,29,-5,1994-11-15,Tarrytown,75,206,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8481486,Jimmy Schuldt,D,8,0,0,0,0,-2,1995-05-11,Minnetonka,73,203,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8482149,Cole Perfetti,C,82,18,32,50,20,14,2002-01-01,Whitby,71,185,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8482482,Adam Wilsby,D,23,1,4,5,6,3,2000-08-07,Stockholm,73,188,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476331,Dylan DeMelo,D,82,3,16,19,38,31,1993-05-01,London,73,194,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8481059,Scott Perunovich,D,24,2,4,6,6,1,1998-08-18,Hibbing,70,175,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8481059,Scott Perunovich,D,11,0,3,3,4,-4,1998-08-18,Hibbing,70,175,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8477503,Max Domi,C,74,8,25,33,76,5,1995-03-02,Winnipeg,70,208,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8482475,Yegor Chinakhov,R,30,7,8,15,4,-6,2001-02-01,Omsk,73,203,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8478476,Kyle Capobianco,D,1,0,0,0,4,-2,1997-08-13,Mississauga,75,194,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476873,Mark Jankowski,L,41,4,5,9,15,0,1994-09-13,Hamilton,76,200,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8476873,Mark Jankowski,L,19,8,0,8,18,4,1994-09-13,Hamilton,76,200,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8474034,Patrick Maroon,L,68,5,14,19,97,-13,1988-04-23,St. Louis,75,234,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8482159,Tyson Foerster,R,81,25,18,43,49,-9,2002-01-18,Alliston,74,215,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8479410,Mikhail Sergachev,D,77,15,38,53,32,-8,1998-06-25,Nizhnekamsk,75,212,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8481572,Ville Heinola,D,18,0,1,1,4,6,2001-03-02,Honkajoki,72,181,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8482858,Ryker Evans,D,73,5,20,25,30,-12,2001-12-13,Calgary,72,195,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8474567,Zach Bogosian,D,81,4,12,16,43,-6,1990-07-15,Massena,75,231,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479705,Jeffrey Viel,L,5,0,0,0,14,-1,1997-01-28,Rimouski,73,214,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8475718,Justin Holl,D,73,2,6,8,16,-7,1992-01-30,Tonka Bay,76,194,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479533,Joona Koppanen,L,11,1,0,1,0,-3,1998-02-25,Tampere,77,216,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8483930,Ivan Ivan,C,40,5,3,8,8,-9,2002-08-20,Ostrava,72,190,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8478099,Kevin Labanc,R,34,2,10,12,12,1,1995-12-12,Brooklyn,71,185,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8482763,Fabian Lysell,R,12,1,2,3,6,-4,2003-01-19,Gothenburg,71,186,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8480727,Zach Whitecloud,D,74,4,9,13,37,7,1996-11-28,Brandon,74,210,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8479328,Julien Gauthier,R,1,0,0,0,0,0,1997-10-15,Pointe-aux-Trembles,76,230,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8476468,J.T. Miller,C,40,9,26,35,37,-4,1993-03-14,East Palestine,72,211,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8476468,J.T. Miller,C,32,13,22,35,18,-2,1993-03-14,East Palestine,72,211,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8479994,Jaret Anderson-Dolan,C,7,0,1,1,4,3,1999-09-12,Calgary,71,200,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8481030,Jack St. Ivany,D,19,0,1,1,17,-3,1999-07-22,Manhattan Beach,76,197,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8476399,Blake Coleman,L,82,15,24,39,36,-2,1991-11-28,Plano,71,199,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480762,Eric Robinson,L,82,14,18,32,10,14,1995-06-14,Bellmawr,74,220,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8477952,Robby Fabbri,C,44,8,8,16,20,-6,1996-01-22,Mississauga,71,185,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8482751,Ryan Winterton,C,12,0,1,1,2,-11,2003-09-04,Markham,74,175,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8483506,Sam Rinzel,D,9,0,5,5,0,1,2004-06-25,Chanhassen,76,194,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8476624,Barclay Goodrow,C,77,5,3,8,75,-37,1993-02-26,Toronto,74,210,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478463,Anthony Beauvillier,L,63,13,7,20,14,-1,1997-06-08,Sorel-Tracy,71,181,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8478463,Anthony Beauvillier,L,18,2,3,5,0,3,1997-06-08,Sorel-Tracy,71,181,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482101,Danil Gushchin,L,12,0,1,1,6,-3,2002-02-06,Yekaterinburg,68,165,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8480073,Erik Brannstrom,D,28,3,5,8,17,-4,1999-09-02,Eksjo,70,185,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8476456,Jonathan Huberdeau,L,81,28,34,62,34,-13,1993-06-04,Saint-Jerome,73,200,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8474600,Roman Josi,D,53,9,29,38,18,-26,1990-06-01,Bern,73,201,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8478550,Artemi Panarin,L,80,37,52,89,16,-9,1991-10-30,Korkino,72,176,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8478462,Nicolas Roy,C,71,15,16,31,43,-4,1997-02-05,Amos,76,200,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480011,Klim Kostin,C,35,1,6,7,27,-6,1999-05-05,Penza,76,232,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8482634,Alex Steeves,C,7,1,1,2,0,3,1999-12-10,Saint Paul,72,199,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8482740,Wyatt Johnston,C,82,33,38,71,14,2,2003-05-14,Toronto,73,187,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482209,Rory Kerins,C,5,0,4,4,0,3,2002-04-12,Caledon,70,175,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480289,Morgan Barron,C,74,8,7,15,16,8,1998-12-02,Halifax,76,220,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8479370,Tyson Jost,C,39,4,5,9,33,2,1998-03-14,St. Albert,71,187,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8475218,Mattias Ekholm,D,65,9,24,33,30,11,1990-05-24,Borlange,77,225,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8474145,Robert Bortuzzo,D,17,0,2,2,22,-2,1989-03-18,Thunder Bay,76,206,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8484136,Max Sasson,C,29,3,4,7,0,1,2000-09-05,Birmingham,73,181,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8483489,Fraser Minten,C,15,2,2,4,0,-4,2004-07-05,Vancouver,74,204,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8483489,Fraser Minten,C,6,1,0,1,2,-1,2004-07-05,Vancouver,74,204,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8481754,Nikita Nesterenko,C,20,4,2,6,2,-4,2001-09-10,Brooklyn,74,203,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8482055,Drew O'Connor,L,53,6,10,16,16,-14,1998-06-09,Chatham,76,209,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8482055,Drew O'Connor,L,31,4,5,9,18,-2,1998-06-09,Chatham,76,209,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8481593,Jayden Struble,D,56,2,11,13,52,2,2001-09-08,Cumberland,72,207,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8478438,Thomas Novak,C,52,13,9,22,4,-5,1997-04-28,St. Paul,73,190,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8478438,Thomas Novak,C,2,0,0,0,0,-2,1997-04-28,St. Paul,73,190,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478856,Conor Garland,R,81,19,31,50,52,-13,1996-03-11,Scituate,70,165,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8478013,Jake Walman,D,50,6,26,32,36,-1,1996-02-20,Toronto,73,218,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8478013,Jake Walman,D,15,1,7,8,6,5,1996-02-20,Toronto,73,218,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479594,Nathan Clurman,D,1,0,0,0,2,0,1998-05-08,Boulder,74,193,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8481006,Tyler Tucker,D,38,3,4,7,55,4,2000-03-01,Thunder Bay,73,204,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8483464,Marco Kasper,C,77,19,18,37,34,1,2004-04-08,Innsbruck,73,202,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8483466,Kevin Korchinski,D,16,1,1,2,8,-5,2004-06-21,Saskatoon,73,185,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8483516,Jimmy Snuggerud,R,7,1,3,4,0,0,2004-06-01,Minneapolis,73,193,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8479318,Auston Matthews,C,67,33,45,78,20,11,1997-09-17,San Ramon,75,215,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8483445,Cutter Gauthier,L,82,20,24,44,20,8,2004-01-19,Skelleftea,74,205,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8481024,Linus Karlsson,C,23,3,3,6,6,5,1999-11-16,Eksjö,73,178,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8475726,Tyler Toffoli,C,78,30,24,54,14,-21,1992-04-24,Scarborough,72,205,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8478500,Ivan Provorov,D,82,7,26,33,31,11,1997-01-13,Yaroslavl,73,224,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8481582,Nicholas Robertson,L,69,15,7,22,16,-1,2001-09-11,Pasadena,69,180,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8484321,Nikolas Matinpalo,D,41,1,3,4,20,-2,1998-10-05,Espoo,75,213,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8479341,Cam Dineen,D,4,0,0,0,0,0,1998-06-19,Toms River,71,188,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8471724,Kris Letang,D,74,9,21,30,52,-15,1987-04-24,Montréal,72,199,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8479388,Riley Stillman,D,5,0,0,0,7,-1,1998-03-09,Peterborough,74,207,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8481481,Blake Lizotte,C,59,11,9,20,26,-4,1997-12-13,Lindstrom,69,176,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8476881,Tomas Hertl,C,73,32,29,61,20,-3,1993-11-12,Praha,75,220,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8479542,Brandon Hagel,L,82,35,55,90,58,33,1998-08-27,Saskatoon,74,186,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8479998,Mikey Anderson,D,77,6,18,24,28,17,1999-05-25,Roseville,72,195,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8480172,Jan Rutta,D,54,3,6,9,28,-3,1990-07-29,Pisek,75,204,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480835,Jack Drury,C,39,3,6,9,12,1,2000-02-03,New York,71,186,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8480835,Jack Drury,C,33,5,4,9,10,0,2000-02-03,New York,71,186,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8482660,Kent Johnson,C,68,24,33,57,16,2,2002-10-18,Port Moody,72,170,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8481491,Noah Philp,C,15,0,2,2,2,1,1998-08-31,Canmore,75,198,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8476391,T.J. Tynan,C,9,0,1,1,4,-1,1992-02-25,Orland Park,68,160,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8480355,Mark Kastelic,C,61,5,9,14,106,-3,1999-03-11,Phoenix,76,234,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8483432,Luca Del Bel Belluz,C,15,2,6,8,0,2,2003-11-10,Woodbridge,73,185,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8477505,Alexander Wennberg,C,77,10,25,35,14,-21,1994-09-22,Stockholm,74,190,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8476454,Ryan Nugent-Hopkins,C,78,20,29,49,24,4,1993-04-12,Burnaby,73,192,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8474870,Tyler Johnson,C,9,0,2,2,10,-1,1990-07-29,Spokane,68,191,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8476872,Scott Laughton,C,60,11,16,27,21,-17,1994-05-30,Oakville,73,190,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8476872,Scott Laughton,C,20,2,2,4,11,-1,1994-05-30,Oakville,73,190,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8473419,Brad Marchand,L,61,21,26,47,62,-8,1988-05-11,Halifax,69,180,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8473419,Brad Marchand,L,10,2,2,4,2,1,1988-05-11,Halifax,69,180,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8474013,Ian Cole,D,82,1,16,17,77,-2,1989-02-21,Ann Arbor,73,237,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8476463,Jonas Brodin,D,50,4,16,20,18,10,1993-07-12,Karlstad,74,196,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8479339,Patrik Laine,L,52,20,13,33,14,-14,1998-04-19,Tampere,76,208,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8476419,Jean-Gabriel Pageau,C,79,14,28,42,23,4,1992-11-11,Ottawa,71,180,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8476981,Josh Anderson,R,81,15,12,27,90,-2,1994-05-07,Burlington,75,226,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482095,Tyler Kleven,D,79,4,6,10,27,-11,2002-01-10,Fargo,77,225,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8480849,Barrett Hayton,C,82,20,26,46,45,-6,2000-06-09,Peterborough,73,200,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8483406,Taylor Ward,R,1,1,0,1,0,0,1998-03-31,Kelowna,74,207,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8483467,Kirill Kudryavtsev,D,2,0,0,0,0,1,2004-02-05,Yaroslavl,71,200,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8477365,Connor Clifton,D,73,1,15,16,45,-6,1995-04-28,Matawan,72,196,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8482671,Owen Power,D,79,7,33,40,16,-13,2002-11-22,Mississauga,78,226,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8475825,Jani Hakanpää,D,2,0,0,0,0,-1,1992-03-31,Kirkkonummi,79,225,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8476887,Filip Forsberg,L,82,31,45,76,44,-27,1994-08-13,Ostervala,73,205,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8479520,Brandon Duhaime,R,82,9,12,21,98,3,1997-05-22,Coral Springs,74,210,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8482726,Samuel Helenius,C,50,4,3,7,25,1,2002-11-26,Dallas,78,225,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8482713,Mackie Samoskevich,R,72,15,16,31,12,-4,2002-11-15,Newtown,71,180,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8476372,Nick Seeler,D,77,3,17,20,36,10,1993-06-03,Eden Prairie,75,197,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8474590,John Carlson,D,79,5,46,51,22,17,1990-01-10,Natick,75,220,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8480002,Nico Hischier,C,75,35,34,69,20,9,1999-01-04,Naters ,73,200,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8476292,Ondrej Palat,L,77,15,13,28,12,-5,1991-03-28,Frydek-Mistek,72,194,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479523,Lucas Carlsson,D,13,1,3,4,14,-2,1997-07-05,Gavle,72,190,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8477944,Jakub Vrana,L,26,7,4,11,6,6,1996-02-28,Prague,72,197,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8477944,Jakub Vrana,L,13,2,1,3,4,-10,1996-02-28,Prague,72,197,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8478891,Mason Appleton,C,71,10,12,22,22,7,1996-01-15,Green Bay,74,196,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8477444,Andre Burakovsky,L,79,10,27,37,12,-3,1995-02-09,Klagenfurt,75,203,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480145,Neal Pionk,D,69,10,29,39,44,21,1995-07-29,Omaha,72,190,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8482133,Thomas Bordeleau,C,1,0,0,0,0,0,2002-01-03,Houston,70,180,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8482118,Sam Colangelo,R,32,10,2,12,2,-4,2001-12-26,Stoneham,74,213,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8477495,Seth Jones,D,42,7,20,27,18,-18,1994-10-03,Arlington,76,213,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477495,Seth Jones,D,21,2,7,9,4,-6,1994-10-03,Arlington,76,213,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8476422,Mike Reilly,D,18,0,2,2,2,-3,1993-07-13,Glenview,74,191,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8484976,Jere Innala,L,17,0,0,0,2,-3,1998-03-17,Hauho,69,183,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8475151,Kyle Palmieri,C,82,24,24,48,20,-17,1991-02-01,Smithtown,72,192,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8480448,Parker Kelly,C,80,8,11,19,29,-1,1999-05-14,Camrose,73,185,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8475754,Brock Nelson,C,61,20,23,43,14,2,1991-10-15,Warroad,76,205,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8475754,Brock Nelson,C,19,6,7,13,4,6,1991-10-15,Warroad,76,205,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478454,Noah Juulsen,D,35,0,0,0,21,-12,1997-04-02,Surrey,74,201,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8482113,Anton Lundell,C,79,17,28,45,36,17,2001-10-03,Espoo,73,196,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8477998,Warren Foegele,L,82,24,22,46,24,36,1996-04-01,Markham,74,205,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8478398,Kyle Connor,L,82,41,56,97,25,17,1996-12-09,Shelby Township,73,183,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8482758,Ville Koivunen,R,8,0,7,7,4,0,2003-06-13,Oulu,72,184,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8478146,Matthew Highmore,C,41,2,4,6,10,-5,1996-02-27,Halifax,71,192,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477931,Tomas Nosek,L,59,1,8,9,10,4,1992-09-01,Pardubice,75,199,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482245,Artem Zub,D,56,2,11,13,34,3,1995-10-03,Khabarovsk,75,201,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480336,Sean Walker,D,82,5,11,16,46,-7,1994-11-13,Keswick,71,191,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8478408,Travis Dermott,D,10,0,0,0,2,-3,1996-12-22,Newmarket,72,200,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8478408,Travis Dermott,D,9,0,0,0,0,0,1996-12-22,Newmarket,72,200,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479525,Ross Colton,C,61,16,13,29,18,-1,1996-09-11,Robbinsville,72,194,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8476474,Stefan Noesen,R,78,22,19,41,54,-8,1993-02-12,Plano,73,205,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8480995,Pontus Holmberg,R,68,7,12,19,27,4,1999-03-09,Vasteras,72,201,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8480205,Emil Bemstrom,C,14,0,1,1,0,0,1999-06-01,Nykoping,72,190,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8477392,Hudson Fasching,R,43,2,2,4,6,-4,1995-07-28,Apple Valley,75,214,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8475177,Calvin de Haan,D,44,0,7,7,10,-8,1991-05-09,Carp,73,192,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8475177,Calvin de Haan,D,3,0,1,1,2,4,1991-05-09,Carp,73,192,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8479576,Vincent Desharnais,D,34,0,3,3,34,-5,1996-05-29,Laval,79,225,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8479576,Vincent Desharnais,D,10,0,0,0,4,-4,1996-05-29,Laval,79,225,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479576,Vincent Desharnais,D,7,0,0,0,7,0,1996-05-29,Laval,79,225,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8480434,Sean Durzi,D,30,4,7,11,19,4,1998-10-21,Mississauga,73,196,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8481576,Ryan Suzuki,C,2,0,0,0,0,1,2001-05-28,London,73,185,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480845,Rasmus Kupari,C,59,5,3,8,16,-1,2000-03-15,Kotka,74,201,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8479314,Matthew Tkachuk,L,52,22,35,57,54,-3,1997-12-11,Scottsdale,74,202,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8482078,Lucas Raymond,L,82,27,53,80,18,-15,2002-03-28,Gothenburg,71,186,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8481656,Aliaksei Protas,C,76,30,36,66,18,40,2001-01-06,Vitebsk,78,250,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8477479,Tyler Bertuzzi,L,82,23,23,46,51,-39,1995-02-24,Sudbury,74,200,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8484144,Connor Bedard,C,82,23,44,67,70,-36,2005-07-17,North Vancouver,70,190,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8475235,Nicolas Deslauriers,L,31,2,1,3,15,-9,1991-02-22,LaSalle,73,218,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8482097,Jack Quinn,R,74,15,24,39,18,-18,2001-09-19,Ottawa,73,185,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8480853,Liam Foudy,C,2,0,0,0,0,-1,2000-02-04,Scarborough,73,186,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8476875,Mike Matheson,D,80,6,25,31,51,-6,1994-02-27,Pointe-Claire,74,196,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8477409,Carter Verhaeghe,C,81,20,33,53,46,-14,1995-08-14,Toronto,74,183,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8476393,Nick Cousins,C,50,6,9,15,41,-1,1993-07-20,Belleville,71,191,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8480865,Noah Dobson,D,71,10,29,39,28,-16,2000-01-07,Summerside,76,200,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8474189,Lars Eller,C,17,4,3,7,10,-4,1989-05-08,Rodovre,74,207,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8474189,Lars Eller,C,63,6,9,15,26,-1,1989-05-08,Rodovre,74,207,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482201,Gage Goncalves,C,60,8,12,20,14,7,2001-01-16,Mission,73,189,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8483505,Matthew Poitras,C,33,1,10,11,8,-5,2004-03-10,Whitby,72,189,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8480871,Adam Boqvist,D,18,2,4,6,6,-4,2000-08-15,Falun,72,195,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8480871,Adam Boqvist,D,17,2,6,8,4,-5,2000-08-15,Falun,72,195,api.nhle.com,skater_season_summary
+20242025,CBJ,Columbus Blue Jackets,8476432,Boone Jenner,C,26,7,12,19,4,3,1993-06-15,Dorchester,74,204,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8480291,Skyler Brind'Amour,C,2,1,0,1,2,-3,1999-07-27,Raleigh,74,195,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8477496,Elias Lindholm,C,82,17,30,47,14,-4,1994-12-02,Boden,73,200,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8476826,Yanni Gourde,C,36,6,11,17,36,-5,1991-12-15,Saint-Narcisse,69,173,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8476826,Yanni Gourde,C,21,1,13,14,16,4,1991-12-15,Saint-Narcisse,69,173,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479999,Casey Mittelstadt,C,63,11,23,34,20,-12,1998-11-22,Eden Prairie,73,205,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8479999,Casey Mittelstadt,C,18,4,2,6,4,-17,1998-11-22,Eden Prairie,73,205,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8481147,Reese Johnson,C,3,0,0,0,0,0,1998-07-10,Regina,73,193,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8484387,Matvei Michkov,R,80,26,37,63,46,-18,2004-12-09,Perm,70,172,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8480069,Cale Makar,D,80,30,62,92,14,28,1998-10-30,Calgary,72,187,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8481524,Bowen Byram,D,82,7,31,38,46,11,2001-06-13,Cranbrook,73,205,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8479942,Dominik Shine,R,9,0,1,1,15,-1,1993-04-18,Pinckney,71,177,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8478403,Jack Eichel,C,77,28,66,94,8,32,1996-10-28,North Chelmsford,74,208,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8485511,Quinn Hutson,R,2,0,0,0,2,0,2002-01-01,North Barrington,71,176,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8480813,Joseph Veleno,C,56,5,5,10,13,-14,2000-01-13,Montréal,73,201,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8480813,Joseph Veleno,C,18,3,4,7,4,-9,2000-01-13,Montréal,73,201,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8477369,Carson Soucy,D,59,3,7,10,42,-13,1994-07-27,Viking,76,211,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8477369,Carson Soucy,D,16,1,2,3,4,2,1994-07-27,Viking,76,211,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8482762,Simon Edvinsson,D,78,7,24,31,67,12,2003-02-05,Kungsbacka,78,222,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8483468,Jiri Kulich,C,62,15,9,24,18,-4,2004-04-14,Kadan,73,193,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8480281,Alexey Toropchenko,R,80,4,14,18,25,-1,1999-06-25,Moscow,78,225,api.nhle.com,skater_season_summary
+20242025,OTT,Ottawa Senators,8482131,Donovan Sebrango,D,2,0,0,0,0,-1,2002-01-12,Ottawa,74,223,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8478472,Mathieu Joseph,R,60,4,10,14,28,-6,1997-02-09,Laval,73,189,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8475842,Sam Carrick,C,80,6,14,20,58,5,1992-02-04,Stouffvile,72,202,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8478017,Mark Friedman,D,5,0,0,0,10,-4,1995-12-25,Toronto,71,185,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8479291,Kevin Rooney,C,70,5,5,10,14,-6,1993-05-21,Canton,74,190,api.nhle.com,skater_season_summary
+20242025,BUF,Buffalo Sabres,8480802,Ryan McLeod,C,79,20,33,53,16,13,1999-09-21,Mississauga,75,204,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8481122,Simon Benoit,D,78,1,9,10,59,12,1998-09-19,Laval,76,210,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8481605,Jackson LaCombe,D,75,14,29,43,28,0,2001-01-09,Eden Prairie,74,208,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8481554,Kaapo Kakko,R,30,4,10,14,14,9,2001-02-13,Turku,73,215,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8481554,Kaapo Kakko,R,49,10,20,30,24,-11,2001-02-13,Turku,73,215,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8483476,Jonathan Lekkerimäki,R,24,3,3,6,2,-6,2004-07-24,Tullinge,71,172,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8477494,Jonathan Drouin,L,43,11,26,37,6,4,1995-03-28,Ste-Agathe,71,189,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8481527,Kaedan Korczak,D,40,0,10,10,2,15,2001-01-29,Yorkton,75,206,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8481056,Spencer Stastney,D,23,0,3,3,4,-7,2000-01-04,Woodridge,72,184,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8481559,Jack Hughes,C,62,27,43,70,18,12,2001-05-14,Orlando,71,175,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8477425,Miles Wood,L,37,4,4,8,48,-5,1995-09-13,Buffalo,74,209,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8479387,Keaton Middleton,D,41,0,2,2,28,0,1998-02-10,Edmonton,78,240,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8478407,Vince Dunn,D,62,11,28,39,33,-3,1996-10-29,Mississauga,72,200,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8478477,Mitchell Stephens,C,28,1,2,3,6,-8,1997-02-05,Peterborough,72,203,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8475810,Bryan Rust,R,71,31,34,65,18,-21,1992-05-11,Pontiac,71,202,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8480113,Alex Iafallo,L,82,15,16,31,15,21,1993-12-21,Eden,72,201,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8476856,Mathew Dumba,D,63,1,9,10,60,-5,1994-07-25,Regina,72,191,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8478458,Jack Roslovic,C,81,22,17,39,10,-10,1997-01-29,Columbus,73,198,api.nhle.com,skater_season_summary
+20242025,VGK,Vegas Golden Knights,8481655,Cole Schwindt,R,42,1,7,8,0,3,2001-04-25,Kitchener,75,210,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8478397,Rasmus Andersson,D,81,11,20,31,60,-38,1996-10-27,Malmo,73,202,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8477401,John Hayden,C,20,1,1,2,31,0,1995-02-14,Chicago,75,223,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8479022,Rodrigo Abols,C,22,2,3,5,4,-10,1996-01-05,Riga,76,206,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8478445,Mathew Barzal,C,30,6,14,20,4,10,1997-05-26,Coquitlam,73,186,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8483808,Andrei Kuzmenko,L,37,4,11,15,12,-7,1996-02-04,Yakutsk,71,200,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8483808,Andrei Kuzmenko,L,7,2,3,5,0,-5,1996-02-04,Yakutsk,71,200,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8483808,Andrei Kuzmenko,L,22,5,12,17,2,6,1996-02-04,Yakutsk,71,200,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8477934,Leon Draisaitl,C,71,52,54,106,34,32,1995-10-27,Cologne,74,209,api.nhle.com,skater_season_summary
+20242025,NYI,New York Islanders,8480789,Oliver Wahlstrom,R,27,2,2,4,9,-6,2000-06-13,Portland,74,205,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8480789,Oliver Wahlstrom,R,16,1,1,2,28,0,2000-06-13,Portland,74,205,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8470600,Ryan Suter,D,82,2,13,15,24,7,1985-01-21,Madison,73,201,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8471709,Marc-Edouard Vlasic,D,27,1,2,3,2,-10,1987-03-30,Montréal,73,205,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8481577,Philip Tomasino,R,11,0,1,1,0,0,2001-07-28,Mississauga,72,187,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8481577,Philip Tomasino,R,50,11,12,23,8,-10,2001-07-28,Mississauga,72,187,api.nhle.com,skater_season_summary
+20242025,CHI,Chicago Blackhawks,8476960,Andreas Athanasiou,C,8,1,0,1,0,-1,1994-08-06,Woodbridge,74,190,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8481093,Rafael Harvey-Pinard,L,1,0,0,0,0,0,1999-01-06,Saguenay,69,179,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8478443,Brandon Carlo,D,63,1,8,9,24,2,1996-11-26,Colorado Springs,77,227,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8478443,Brandon Carlo,D,20,0,3,3,13,4,1996-11-26,Colorado Springs,77,227,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8477969,Marcus Pettersson,D,47,3,15,18,25,-2,1996-05-08,Skelleftea,77,174,api.nhle.com,skater_season_summary
+20242025,VAN,Vancouver Canucks,8477969,Marcus Pettersson,D,31,1,10,11,20,8,1996-05-08,Skelleftea,77,174,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8481477,Nico Sturm,C,47,7,6,13,13,-4,1995-05-03,Augsburg,75,209,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8481477,Nico Sturm,C,15,0,1,1,7,-2,1995-05-03,Augsburg,75,209,api.nhle.com,skater_season_summary
+20242025,CAR,Carolina Hurricanes,8476921,Jordan Martinook,L,79,15,21,36,18,16,1992-07-25,Brandon,73,208,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8482460,Matt Rempe,C,42,3,5,8,67,7,2002-06-29,Calgary,81,261,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8482079,Marco Rossi,C,82,24,36,60,26,3,2001-09-23,Feldkirch,69,182,api.nhle.com,skater_season_summary
+20242025,FLA,Florida Panthers,8482088,Justin Sourdif,R,1,1,0,1,0,1,2002-03-24,Richmond,72,195,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8479378,Logan Stanley,D,63,1,13,14,78,9,1998-05-26,Waterloo,79,231,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8482148,Hendrix Lapierre,C,27,0,8,8,4,-3,2002-02-09,Gatineau,72,195,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8479543,Michael Pezzetta,L,25,0,0,0,24,-2,1998-03-13,Toronto,73,222,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8479336,Carl Grundstrom,R,56,3,6,9,24,-21,1997-12-01,Umea,72,200,api.nhle.com,skater_season_summary
+20242025,STL,St. Louis Blues,8480058,Pierre-Olivier Joseph,D,23,0,2,2,23,-7,1999-07-01,Laval,74,185,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8480058,Pierre-Olivier Joseph,D,24,0,1,1,22,-15,1999-07-01,Laval,74,185,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8481712,Matej  Blümel,R,7,1,0,1,0,-1,2000-05-31,Tabor,72,202,api.nhle.com,skater_season_summary
+20242025,MTL,Montreal Canadiens,8483457,Lane Hutson,D,82,6,60,66,34,-2,2004-02-14,Holland,69,162,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8483503,Owen Pickering,D,25,1,2,3,6,-5,2004-01-27,St. Adolphe,77,206,api.nhle.com,skater_season_summary
+20242025,NSH,Nashville Predators,8478468,Jeremy Lauzon,D,28,0,1,1,37,-4,1997-04-28,Val-d'Or,75,225,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8477435,Ryan Graves,D,61,1,3,4,29,-15,1995-05-21,Yarmouth,77,225,api.nhle.com,skater_season_summary
+20242025,BOS,Boston Bruins,8482213,Riley Duran,C,2,0,0,0,2,-1,2002-01-25,Boston,74,198,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8481542,Moritz Seider,D,82,8,38,46,40,-5,2001-04-06,Zell,74,210,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8482635,Mike Hardman,L,2,0,1,1,0,0,1999-02-05,Hanover,74,205,api.nhle.com,skater_season_summary
+20242025,ANA,Anaheim Ducks,8481517,Brett Leason,R,62,5,12,17,22,-2,1999-04-30,Calgary,77,220,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8477149,Scott Sabourin,R,1,0,0,0,0,-2,1992-07-30,Orleans,75,205,api.nhle.com,skater_season_summary
+20242025,PHI,Philadelphia Flyers,8480245,Olle Lycksell,R,19,0,5,5,2,-3,1999-08-24,Oskarshamn,71,197,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8483531,Brian Halonen,L,2,0,0,0,0,-1,1999-01-11,Delano,72,207,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8482929,Emil Lilleberg,D,76,1,18,19,105,-1,2001-02-02,Sarpsborg,75,215,api.nhle.com,skater_season_summary
+20242025,CGY,Calgary Flames,8482470,Ilya Solovyov,D,5,0,1,1,2,-3,2000-07-20,Mogilev,75,208,api.nhle.com,skater_season_summary
+20242025,PIT,Pittsburgh Penguins,8474578,Erik Karlsson,D,82,11,42,53,20,-24,1990-05-31,Landsbro,72,185,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8479985,Cale Fleury,D,14,0,1,1,0,1,1998-11-19,Carlyle,73,204,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8476952,Dominic Toninato,C,5,0,0,0,0,0,1994-03-09,Duluth,74,201,api.nhle.com,skater_season_summary
+20242025,TOR,Toronto Maple Leafs,8475166,John Tavares,C,75,38,36,74,46,10,1990-09-20,Mississauga,73,217,api.nhle.com,skater_season_summary
+20242025,TBL,Tampa Bay Lightning,8477463,Steven Santini,D,1,0,0,0,0,0,1995-03-07,Bronxville,75,217,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8475220,Marcus Foligno,L,77,14,15,29,75,7,1991-08-10,Buffalo,75,226,api.nhle.com,skater_season_summary
+20242025,SJS,San Jose Sharks,8484911,Collin Graf,R,33,5,6,11,8,-4,2002-09-21,Lincoln,73,190,api.nhle.com,skater_season_summary
+20242025,EDM,Edmonton Oilers,8481617,Vasily Podkolzin,R,82,8,16,24,48,1,2001-06-24,Moscow,73,190,api.nhle.com,skater_season_summary
+20242025,SEA,Seattle Kraken,8479293,Brandon Tanev,L,60,9,8,17,10,-12,1991-12-31,Toronto,72,189,api.nhle.com,skater_season_summary
+20242025,WPG,Winnipeg Jets,8479293,Brandon Tanev,L,19,1,4,5,6,0,1991-12-31,Toronto,72,189,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8481013,Jonatan Berggren,R,75,12,12,24,14,-13,2000-07-16,Uppsala,71,195,api.nhle.com,skater_season_summary
+20242025,UTA,Utah Mammoth,8483431,Logan Cooley,C,75,25,40,65,46,1,2004-05-04,Pittsburgh,72,191,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8475755,Alexander Petrovic,D,5,0,0,0,4,-2,1992-03-03,Edmonton,77,215,api.nhle.com,skater_season_summary
+20242025,NYR,New York Rangers,8476918,Jimmy Vesey,L,33,4,2,6,0,-2,1993-05-26,Boston,74,203,api.nhle.com,skater_season_summary
+20242025,COL,Colorado Avalanche,8476918,Jimmy Vesey,L,10,1,1,2,0,-2,1993-05-26,Boston,74,203,api.nhle.com,skater_season_summary
+20242025,WSH,Washington Capitals,8475343,Nic Dowd,C,82,14,13,27,56,7,1990-05-27,Huntsville,74,195,api.nhle.com,skater_season_summary
+20242025,NJD,New Jersey Devils,8481032,Paul Cotter,L,79,16,6,22,62,-14,1999-11-16,Canton,74,213,api.nhle.com,skater_season_summary
+20242025,MIN,Minnesota Wild,8476329,Travis Boyd,C,3,0,0,0,0,0,1993-09-14,Hopkins,72,190,api.nhle.com,skater_season_summary
+20242025,DET,Detroit Red Wings,8477946,Dylan Larkin,C,82,30,40,70,40,-16,1996-07-30,Waterford,73,204,api.nhle.com,skater_season_summary
+20242025,LAK,Los Angeles Kings,8476479,Phillip Danault,C,80,8,35,43,26,20,1993-02-24,Victoriaville,73,200,api.nhle.com,skater_season_summary
+20242025,DAL,Dallas Stars,8482145,Mavrik Bourque,C,73,11,14,25,8,6,2002-01-08,Plessisville,71,187,api.nhle.com,skater_season_summary
