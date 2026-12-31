@@ -31,13 +31,14 @@ The logic of steps 2 and 3 is plain SQL in `sql/`. The Python only runs it.
 
 ## Run it
 
-Postgres 16 runs in Docker. The database user, name, and password are in
-`docker-compose.yml`.
+Postgres 16 runs in Docker. Copy `.env.example` to `.env` and choose a password;
+Docker Compose reads it from there, and git ignores the file.
 
 ```bash
+cp .env.example .env          # then edit the password
 docker compose up -d postgres
 pip install -r requirements.txt
-export PGPASSWORD=<POSTGRES_PASSWORD from docker-compose.yml>
+export PGPASSWORD="$(grep ^POSTGRES_PASSWORD= .env | cut -d= -f2 | tr -d '\r')"
 
 python -m elt.update                          # everything, about a minute
 python -m elt.transform top_scorers_by_team   # print one of the reports
@@ -118,3 +119,7 @@ skipped, not failed.
 
 `.github/workflows/ci.yml` runs the load and transform tests against a
 Postgres service container on every push.
+
+## Licence
+
+MIT. See `LICENSE`. The statistics come from the NHL's public web API and remain the NHL's.
