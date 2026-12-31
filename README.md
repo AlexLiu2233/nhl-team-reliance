@@ -11,6 +11,13 @@ current share; the diamond is where the same team stood the season before, and
 the number at the end of the row is the change between them. The thin line
 marks the middle team.
 
+The four tiles under the headline give the answer as numbers, and each opens
+its team. **Present**, in the bar at the top, walks the whole story in six
+steps with the left and right arrow keys (Esc leaves): the question, the
+answer, the top three, who changed, the working, and the pipeline with what
+each step produced. Every step is an address too (`#tour=3`). The same bar
+switches between light and dark.
+
 On the page you can switch season, switch between the top scorer and the top
 three, order the teams by share, by change since last season or by name, and
 select a team for its three scorers and its rank. Inside a team, **Show the
