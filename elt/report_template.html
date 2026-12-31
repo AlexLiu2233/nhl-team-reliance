@@ -42,12 +42,12 @@
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 20px 72px; }
   .kicker { color: var(--text-secondary); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 12px; }
   h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.02em; text-wrap: balance; }
   .lede { font-size: 18px; color: var(--text-secondary); margin: 0 0 20px; max-width: 60ch; }
   .lede strong { color: var(--text-primary); font-weight: 600; }
-  .takeaway { font-size: 18px; margin: 0 0 8px; max-width: 60ch; }
+  .takeaway { font-size: 16px; margin: 0 0 8px; max-width: 68ch; }
   .takeaway b { font-weight: 650; }
   .takeaway .movers { color: var(--text-secondary); }
   .takeaway .movers b { color: var(--text-primary); }
@@ -62,7 +62,8 @@
   .refresh button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
 
   /* Controls: native radios, so arrow keys and screen-reader state come free. */
-  .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 18px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 8px; padding: 10px 0; background: var(--surface-1); }
+  @media (min-width: 700px) and (min-height: 560px) { .controls { position: sticky; top: 45px; z-index: 5; } }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .ctl-label { display: block; font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; padding: 0; }
   .seg { display: inline-flex; flex-wrap: wrap; background: var(--surface-2); border-radius: 999px; padding: 3px; }
@@ -85,11 +86,21 @@
 
   .chart { border-top: 1px solid var(--rule); padding-top: 8px; }
   .row {
-    display: grid; grid-template-columns: minmax(120px, 190px) 1fr 52px; gap: 12px; align-items: center;
+    display: grid; grid-template-columns: minmax(140px, 210px) 1fr 52px; gap: 12px; align-items: center;
     width: 100%; padding: 5px 6px; border: 0; border-radius: 6px; background: none;
     font: inherit; color: inherit; text-align: left; cursor: pointer;
   }
-  .has-prev .row { grid-template-columns: minmax(120px, 190px) 1fr 52px 40px; }
+  .has-prev .row { grid-template-columns: minmax(140px, 210px) 1fr 52px 40px; }
+  /* The scale: the same grid as a team row, so the ticks sit over the bars. */
+  .row.axis { cursor: default; padding-top: 0; padding-bottom: 0; }
+  .row.axis:hover { background: none; }
+  .axis .track { height: 18px; }
+  .tick { position: absolute; top: 0; font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; transform: translateX(-50%); }
+  .tick:first-child { transform: none; }
+  .rk { display: inline-block; width: 24px; color: var(--text-secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .name .player { padding-left: 24px; }
+  .item, details.work { scroll-margin-top: 140px; }
+  #answer, #chart-top, #method, #buildlog, .log > li { scroll-margin-top: 60px; }
   .row:hover { background: var(--surface-2); }
   .chart.has-open .item:not(.open) { opacity: .35; }
   .item { transition: opacity .15s; }
@@ -137,6 +148,62 @@
   pre.sql { margin: 8px 0 0; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 12px; line-height: 1.45; overflow-x: auto; }
   a { color: inherit; text-decoration-color: var(--text-secondary); text-underline-offset: 2px; }
 
+  /* Top bar: where everything on the page is reached from. */
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--surface-1); border-bottom: 1px solid var(--rule); }
+  .topbar-in { max-width: 900px; margin: 0 auto; padding: 5px 20px; min-height: 44px; display: flex; align-items: center; gap: 4px 10px; }
+  .brand { font-size: 14px; font-weight: 650; margin-right: auto; white-space: nowrap; }
+  .topbar nav { display: flex; gap: 2px; }
+  .topbar nav a { font-size: 14px; color: var(--text-secondary); text-decoration: none; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+  .topbar nav a:hover { background: var(--surface-2); color: var(--text-primary); }
+  .btn { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--text-primary); border-color: var(--text-primary); color: var(--surface-1); font-weight: 600; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn:focus-visible, .topbar a:focus-visible, .tile:focus-visible, .pipe button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+
+  /* The answer, as numbers that can be read from the back of a room. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 18px; }
+  .tile { display: block; min-width: 0; text-align: left; font: inherit; color: inherit; background: var(--surface-2); border: 1px solid transparent; border-radius: 10px; padding: 14px 16px; }
+  button.tile { cursor: pointer; }
+  button.tile:hover { border-color: var(--text-secondary); }
+  .tile span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .t-label { font-size: 12px; color: var(--text-secondary); letter-spacing: .05em; text-transform: uppercase; }
+  .tile .t-val { font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
+  .tile.lead .t-val { color: var(--series-1); }
+  .tile .t-name { font-size: 14px; font-weight: 600; }
+  .tile .t-sub { font-size: 12px; color: var(--text-secondary); }
+
+  /* The pipeline, with what each step produced for this build. */
+  .pipe { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 0; margin: 0 0 18px; }
+  .pipe[hidden] { display: none; }
+  .pipe li { position: relative; min-width: 0; }
+  .pipe li + li::before { content: "\2192"; position: absolute; left: -17px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 14px; }
+  .pipe button { display: block; width: 100%; height: 100%; text-align: left; font: inherit; color: inherit; background: var(--surface-2); border: 1px solid transparent; border-radius: 10px; padding: 12px; cursor: pointer; }
+  .pipe button:hover { border-color: var(--text-secondary); }
+  .pipe span { display: block; }
+  .pipe .p-step { font-size: 12px; color: var(--text-secondary); letter-spacing: .05em; text-transform: uppercase; }
+  .pipe .p-val { font-size: 19px; font-weight: 700; line-height: 1.2; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .pipe .p-note { font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
+  .log > li.flash { box-shadow: inset 3px 0 0 var(--series-1); padding-left: 12px; background: var(--surface-2); }
+
+  /* Present mode: a caption bar that walks the page, and larger type. */
+  .tourbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--text-primary); color: var(--surface-1); }
+  .tourbar[hidden] { display: none; }
+  .tourbar-in { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  .tour-n { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tour-text { flex: 1 1 320px; min-width: 0; }
+  .tour-text b { display: block; font-size: 18px; line-height: 1.3; }
+  .tour-text span { font-size: 16px; line-height: 1.4; opacity: .85; }
+  .tour-keys { display: flex; gap: 8px; }
+  .tourbar .btn { background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+  .tourbar .btn.primary { background: var(--surface-1); color: var(--text-primary); border-color: var(--surface-1); }
+  .tourbar .btn:focus-visible { outline-color: var(--surface-1); }
+  body.presenting { padding-bottom: 130px; }
+  @media (min-width: 1200px) {
+    .presenting main { zoom: 1.2; }
+    .presenting .topbar-in { max-width: 1080px; }
+    .presenting .controls { top: 38px; }
+  }
+
   h2 { font-size: 18px; margin: 44px 0 10px; }
   p { margin: 0 0 12px; max-width: 64ch; }
   .muted { color: var(--text-secondary); }
@@ -161,6 +228,11 @@
     .name { grid-column: 1 / -1; display: flex; gap: 8px; align-items: baseline; }
     .track { height: 22px; }
     .bar { top: 4px; } .mark { top: 6px; }
+    .name .player { padding-left: 0; }
+    .topbar nav { display: none; }
+    .pipe { grid-template-columns: 1fr; gap: 8px; }
+    .pipe li + li::before { content: none; }
+    .tile .t-val { font-size: 28px; }
     /* The table becomes one card per team, each cell prefixed with its column name. */
     .cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .cards tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--rule); }
@@ -173,10 +245,24 @@
 </style>
 </head>
 <body class="viz-root">
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="brand">Team reliance</span>
+    <nav aria-label="On this page">
+      <a href="#answer" data-go="answer">Answer</a>
+      <a href="#chart-top" data-go="chart-top">Chart</a>
+      <a href="#method" data-go="method">Method</a>
+      <a href="#buildlog" data-go="buildlog">Build log</a>
+    </nav>
+    <button type="button" class="btn" id="theme-btn"></button>
+    <button type="button" class="btn primary" id="present-btn" title="A guided walk through the page. Arrow keys move, Esc leaves.">Present</button>
+  </div>
+</header>
 <main>
   <p class="kicker">NHL regular season · updated <span id="built"></span></p>
   <h1>How much does each team lean on one player?</h1>
   <p class="lede">In hockey a player earns a <strong>point</strong> for scoring a goal or for setting one up. Add up every point a team's skaters earned, then ask what share went to its best scorer. A high share means one injury could change the team's season.</p>
+  <div class="tiles" id="answer"></div>
   <p class="takeaway" id="takeaway"></p>
   <p class="status" id="status"></p>
   <p class="refresh" id="refresh" hidden>
@@ -184,7 +270,9 @@
     <span id="refresh-msg" role="status"></span>
   </p>
 
-  <div class="controls">
+  <div id="chart-wrap">
+  <div id="chart-top"></div>
+  <div class="controls" id="controls">
     <fieldset>
       <legend class="ctl-label">Season</legend>
       <div class="seg" id="season-seg"></div>
@@ -200,7 +288,7 @@
       <legend class="ctl-label">Order teams by</legend>
       <div class="seg">
         <label><input type="radio" name="sort" value="share" checked><span>share</span></label>
-        <label><input type="radio" name="sort" value="change"><span>change since last season</span></label>
+        <label><input type="radio" name="sort" value="change"><span>change</span></label>
         <label><input type="radio" name="sort" value="name"><span>name</span></label>
       </div>
     </fieldset>
@@ -209,6 +297,7 @@
   <div class="key" id="key"></div>
   <p class="sr" id="chart-summary"></p>
   <section class="chart" id="chart" aria-labelledby="chart-summary"></section>
+  </div>
 
   <details class="data">
     <summary>Show the numbers as a table</summary>
@@ -226,10 +315,11 @@
   </details>
 
   <h2>How to read this</h2>
-  <p>Each bar is one team, longest first unless you change the order. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out; the small number at the end of the row is that change in percentage points. The thin vertical line marks the middle team, with half the league on each side.</p>
-  <p>Select a team for the detail, and press Esc to close it. Inside the detail, <b>Show the working</b> lists every raw row for that team and each step from those rows to the figure on its bar. The address of this page records the season, the measure, the order and the open team, so a view can be bookmarked.</p>
+  <p>Each bar is one team, longest first unless you change the order; the number before a team's name is its rank by share, and the scale along the top is in percent. A longer bar means more of that team's scoring ran through the players counted. The diamond shows where the same team stood the season before, so a bar that stops short of its diamond is a team that has spread its scoring out; the small number at the end of the row is that change in percentage points. The thin vertical line marks the middle team, with half the league on each side.</p>
+  <p>Select a team for the detail, and press Esc to close it; the up and down arrow keys move between teams. <b>Present</b>, at the top of the page, walks through the whole story in six steps with the left and right arrow keys. Inside the detail, <b>Show the working</b> lists every raw row for that team and each step from those rows to the figure on its bar. The address of this page records the season, the measure, the order and the open team, so a view can be bookmarked.</p>
 
-  <h2>Where the numbers come from</h2>
+  <h2 id="method">Where the numbers come from</h2>
+  <ol class="pipe" id="pipe" aria-label="The pipeline, with what each step produced for this build"></ol>
   <ol class="flow">
     <li>A script asks the NHL's public data service for every team's skaters.</li>
     <li>The rows are loaded into a Postgres database and split into teams, players and stat lines.</li>
@@ -248,13 +338,29 @@
   </footer>
 </main>
 
+<div class="tourbar" id="tourbar" hidden>
+  <div class="tourbar-in">
+    <span class="tour-n" id="tour-n"></span>
+    <div class="tour-text" aria-live="polite"><b id="tour-title"></b><span id="tour-body"></span></div>
+    <div class="tour-keys">
+      <button type="button" class="btn" id="tour-prev" aria-label="Previous step">&larr;</button>
+      <button type="button" class="btn primary" id="tour-next"></button>
+      <button type="button" class="btn" id="tour-exit">Exit</button>
+    </div>
+  </div>
+</div>
+
 <script id="data" type="application/json">__DATA__</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent);
   var seasons = D.seasons;                      // newest first
   var KEY = { one: 'top_player_share', three: 'top_three_share' };
-  var state = { season: 0, metric: 'one', sort: 'share', open: null, work: false };
+  var state = { season: 0, metric: 'one', sort: 'share', open: null, work: false, tour: null };
+  var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function go(node, block) {
+    if (node) node.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: block || 'start' });
+  }
   var $ = function (id) { return document.getElementById(id); };
   var pct = function (v) { return v.toFixed(1) + '%'; };
   function el(tag, cls, text) {
@@ -296,6 +402,8 @@
     if (/^(share|change|name)$/.test(q.get('sort') || '')) state.sort = q.get('sort');
     state.open = q.get('team') || null;
     state.work = q.get('work') === '1';
+    var tour = parseInt(q.get('tour'), 10);
+    state.tour = tour >= 1 ? tour - 1 : null;
   }
   function writeHash() {
     var q = new URLSearchParams();
@@ -304,6 +412,7 @@
     if (state.sort !== 'share') q.set('sort', state.sort);
     if (state.open) q.set('team', state.open);
     if (state.open && state.work) q.set('work', '1');
+    if (state.tour != null) q.set('tour', state.tour + 1);
     var h = q.toString();
     try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
   }
@@ -321,12 +430,32 @@
     draw();
   });
   document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (state.tour != null) {
+      // Taken before the radios see them, so an arrow never changes a control mid-walk.
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); moveTour(1); return; }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); moveTour(-1); return; }
+      if (e.key === 'Escape') { endTour(); return; }
+    }
+    var row = e.target.closest ? e.target.closest('.row[data-team]') : null;
+    if (row && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      var all = [].slice.call(document.querySelectorAll('.row[data-team]'));
+      var next = all[all.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (next) { e.preventDefault(); next.focus(); }
+      return;
+    }
     if (e.key !== 'Escape' || !state.open) return;
     var was = state.open; state.open = null; draw(); focusRow(was);
-  });
+  }, true);
   function focusRow(team) {
     var b = document.querySelector('.row[data-team="' + team + '"]');
-    if (b) b.focus();
+    if (b) b.focus({ preventScroll: true });
+    return b;
+  }
+  function openTeam(id) {
+    state.open = id; draw();
+    var b = focusRow(id);
+    if (b) go(b.parentNode);
   }
 
   function prevOf(i) { return seasons[i + 1] || null; }
@@ -383,6 +512,28 @@
       t.append(t2);
     }
 
+    // Tiles: the same answer as large numbers. Each one opens its team.
+    var tiles = $('answer'); tiles.innerHTML = '';
+    function tile(cls, label, value, name, sub, team) {
+      var b = el(team ? 'button' : 'div', 'tile' + (cls ? ' ' + cls : ''));
+      if (team) {
+        b.type = 'button';
+        b.title = 'Open ' + name + ' in the chart';
+        b.addEventListener('click', function () { openTeam(team); });
+      }
+      b.append(el('span', 't-label', label), el('span', 't-val', value), el('span', 't-name', name), el('span', 't-sub', sub));
+      tiles.append(b);
+    }
+    function names(r) {
+      return state.metric === 'one' ? r.top_player : topThree(r).map(function (x) { return surname(x.name); }).join(', ');
+    }
+    tile('lead', 'Most reliant', pct(hi[k]), hi.team_name, names(hi), hi.team_id);
+    tile('', 'Middle team', pct(med), 'Half the league', 'sits on each side');
+    tile('', 'Most balanced', pct(lo[k]), lo.team_name, names(lo), lo.team_id);
+    if (movers.length > 1) {
+      tile('', 'Biggest rise', signed(change(movers[0])), movers[0].team_name, 'points since ' + prev.label, movers[0].team_id);
+    }
+
     var games = Math.round(median(byShare.map(function (r) { return r.games_played; })));
     $('status').textContent = season.complete
       ? 'The ' + season.label + ' regular season is finished, so these are final.'
@@ -411,6 +562,15 @@
     var chart = $('chart'); chart.innerHTML = '';
     chart.classList.toggle('has-open', state.open != null);
     chart.classList.toggle('has-prev', !!prev);
+    var every = domain > 60 ? 20 : domain > 30 ? 10 : 5;
+    var axis = el('div', 'row axis'), ticks = el('div', 'track');
+    axis.setAttribute('aria-hidden', 'true');
+    for (var v = 0; v <= domain; v += every) {
+      var tick = el('span', 'tick', v + '%'); tick.style.left = (100 * v / domain) + '%'; ticks.append(tick);
+    }
+    axis.append(el('div', 'name'), ticks, el('div', 'val'));
+    if (prev) axis.append(el('div', 'delta'));
+    chart.append(axis);
     rows.forEach(function (r) {
       var p = prevTeams[r.team_name], three = topThree(r), isOpen = state.open === r.team_id;
       var item = el('div', 'item' + (isOpen ? ' open' : ''));
@@ -421,7 +581,10 @@
       var full = three.map(function (x) { return x.name; }).join(', ');
       var player = el('div', 'player', state.metric === 'one' ? r.top_player : three.map(function (x) { return surname(x.name); }).join(', '));
       if (state.metric === 'three') player.title = full;
-      name.append(el('div', 'team', r.team_name), player);
+      var team = el('div', 'team');
+      team.append(el('span', 'rk', rank[r.team_name] + ' '), r.team_name);
+      team.title = ordinal(rank[r.team_name]) + ' of ' + byShare.length + ' by share';
+      name.append(team, player);
       var track = el('div', 'track'), bar = el('div', 'bar');
       bar.style.width = (100 * r[k] / domain) + '%';
       // The middle team's share: a notch where it crosses a bar, a tick where it does not.
@@ -485,6 +648,113 @@
     $('nrows').textContent = season.stat_lines.toLocaleString('en-US');
   }
   draw();
+
+  // Top bar. Its links scroll rather than navigate: the address belongs to the view.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute('data-go');
+    if (id === 'buildlog') $('buildlog').open = true;
+    go($(id));
+  });
+  (function () {
+    var root = document.documentElement, btn = $('theme-btn');
+    function dark() {
+      var t = root.getAttribute('data-theme');
+      return t ? t === 'dark' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function paint() { btn.textContent = dark() ? 'Light' : 'Dark'; btn.setAttribute('aria-label', 'Switch to the ' + (dark() ? 'light' : 'dark') + ' theme'); }
+    try {
+      var saved = localStorage.getItem('nhl-theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    paint();
+    btn.addEventListener('click', function () {
+      var next = dark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('nhl-theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+
+  // Present: a guided walk. Each step only sets the ordinary view state and
+  // scrolls, so a step is also an address (#tour=3) and nothing is staged.
+  function leader() {
+    return seasons[0].teams.slice().sort(function (a, b) {
+      return b.top_player_share - a.top_player_share || a.team_name.localeCompare(b.team_name);
+    })[0];
+  }
+  function view(metric, sort, open, work) {
+    state.season = 0; state.metric = metric; state.sort = sort; state.open = open; state.work = !!work;
+  }
+  var STEPS = [
+    { title: 'The question',
+      text: function () { return 'If a team\u2019s best scorer were hurt tomorrow, how much of its scoring would go with them? One number for each of the ' + seasons[0].teams.length + ' teams.'; },
+      set: function () { view('one', 'share', null); },
+      at: function () { return null; } },
+    { title: 'The answer',
+      text: function (L) { return L.top_player + ' has earned ' + pct(L.top_player_share) + ' of the ' + L.team_name + '\u2019 points, ' + L.top_player_points + ' of ' + L.team_points + '. No team leans harder on one player.'; },
+      set: function (L) { view('one', 'share', L.team_id); },
+      at: function () { return $('answer'); } },
+    { title: 'Count the top three',
+      text: function (L) { return 'Count three scorers instead of one: ' + topThree(L).map(function (x) { return surname(x.name); }).join(', ') + ' have ' + pct(L.top_three_share) + ' of the ' + L.team_name + '\u2019 points. The order of the league changes.'; },
+      set: function (L) { view('three', 'share', null); },
+      at: function () { return $('chart-top'); } }
+  ];
+  if (seasons[1]) STEPS.push(
+    { title: 'Who changed',
+      text: function () { return 'Ordered by change since ' + seasons[1].label + '. The diamond is last season: a bar that runs past it is a team leaning harder on one player than it did.'; },
+      set: function () { view('one', 'change', null); },
+      at: function () { return $('chart-top'); } });
+  STEPS.push(
+    { title: 'Show the working',
+      text: function (L) { return 'Any figure can be opened. These are the raw rows for the ' + L.team_name + ', each step from them to the bar, and at the end the arithmetic redone in this browser and compared with the SQL result.'; },
+      set: function (L) { view('one', 'share', L.team_id, true); },
+      at: function () { return document.querySelector('details.work'); } },
+    { title: 'Where it comes from',
+      text: function () { return 'Five pipeline steps, with what each one produced for this build: rows fetched, tables built, checks passed, and below them the query exactly as it ran.'; },
+      set: function () { view('one', 'share', null); $('buildlog').open = true; },
+      at: function () { return $('method'); } });
+
+  function showStep() {
+    var s = STEPS[state.tour], L = leader();
+    s.set(L);
+    draw();
+    $('tour-n').textContent = (state.tour + 1) + ' / ' + STEPS.length;
+    $('tour-title').textContent = s.title;
+    $('tour-body').textContent = s.text(L);
+    $('tour-prev').disabled = state.tour === 0;
+    $('tour-next').textContent = state.tour === STEPS.length - 1 ? 'Finish' : 'Next \u2192';
+    requestAnimationFrame(function () {
+      var t = s.at();
+      if (t) go(t); else window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+  function startTour(i) {
+    state.tour = Math.min(Math.max(i || 0, 0), STEPS.length - 1);
+    document.body.classList.add('presenting');
+    $('tourbar').hidden = false;
+    showStep();
+  }
+  function endTour() {
+    state.tour = null;
+    document.body.classList.remove('presenting');
+    $('tourbar').hidden = true;
+    draw();
+    $('present-btn').focus({ preventScroll: true });
+  }
+  function moveTour(d) {
+    var n = state.tour + d;
+    if (n < 0) return;
+    if (n >= STEPS.length) { endTour(); return; }
+    state.tour = n; showStep();
+  }
+  $('present-btn').addEventListener('click', function () { if (state.tour == null) startTour(0); else endTour(); });
+  $('tour-prev').addEventListener('click', function () { moveTour(-1); });
+  $('tour-next').addEventListener('click', function () { moveTour(1); });
+  $('tour-exit').addEventListener('click', endTour);
+  if (state.tour != null) startTour(state.tour);
 
   function when(iso) {
     return new Date(iso).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
@@ -590,23 +860,23 @@
   // The build log: what each pipeline step actually produced for this build.
   (function () {
     var L = D.log, ul = $('log');
-    if (!L) { $('buildlog').hidden = true; return; }
+    if (!L) { $('buildlog').hidden = true; $('pipe').hidden = true; return; }
     function entry(title, lines) {
       var li = el('li'); li.append(el('b', null, title));
       var inner = el('ul'); lines.forEach(function (x) { var i = el('li'); i.append.apply(i, [].concat(x)); inner.append(i); });
       li.append(inner); ul.append(li);
       return li;
     }
-    entry('1. Extract and load', seasons.map(function (s) {
+    var e1 = entry('1. Extract and load', seasons.map(function (s) {
       return s.label + ': ' + num(s.raw_rows || 0) + ' raw rows from ' + (s.source || 'the source') + ' (' + (s.dataset || 'n/a') + ')' +
         (s.loaded_at ? ', loaded ' + when(s.loaded_at) : '') + (s.complete ? '' : '. Season in progress, fetched again on every update');
     }).concat(['Total in raw_skater_season: ' + num(L.tables.raw_skater_season) + ' rows']));
-    entry('2. Transform', [
+    var e2 = entry('2. Transform', [
       'teams: ' + num(L.tables.teams) + ' rows',
       'players: ' + num(L.tables.players) + ' rows (one per person, however many teams)',
       'player_team_seasons: ' + num(L.tables.player_team_seasons) + ' stat lines (one per player, per team, per season)'
     ]);
-    entry('3. Checks', L.checks.map(function (c) {
+    var e3 = entry('3. Checks', L.checks.map(function (c) {
       return [el('span', c.failed ? 'bad' : 'ok', c.failed ? '\u2717 failed, ' + c.failed + ' rows' : '\u2713 passed'), ' ' + c.name + '. ' + c.rule];
     }));
     var teams = seasons.reduce(function (a, s) { return a + s.teams.length; }, 0);
@@ -615,6 +885,24 @@
       'Written into this page ' + when(L.built_at) + '. The query, exactly as run:'
     ]);
     q.append(el('pre', 'sql', L.query.sql));
+
+    // The same four entries as a strip of five boxes; each box opens its entry.
+    var passed = L.checks.filter(function (c) { return !c.failed; }).length;
+    [['Extract', num(L.tables.raw_skater_season) + ' rows', 'fetched from the NHL web API', e1],
+     ['Load', seasons.length + ' season' + (seasons.length === 1 ? '' : 's'), 'into Postgres, one CSV each', e1],
+     ['Transform', '3 tables', num(L.tables.teams) + ' teams, ' + num(L.tables.players) + ' players, ' + num(L.tables.player_team_seasons) + ' stat lines', e2],
+     ['Check', passed + ' of ' + L.checks.length + ' passed', 'a failure leaves the page as it was', e3],
+     ['Report', teams + ' rows', 'one SQL query, written into this page', q]].forEach(function (b) {
+      var li = el('li'), btn = el('button'); btn.type = 'button';
+      btn.append(el('span', 'p-step', b[0]), el('span', 'p-val', b[1]), el('span', 'p-note', b[2]));
+      btn.addEventListener('click', function () {
+        $('buildlog').open = true;
+        go(b[3]);
+        b[3].classList.add('flash');
+        setTimeout(function () { b[3].classList.remove('flash'); }, 1800);
+      });
+      li.append(btn); $('pipe').append(li);
+    });
   })();
 
   // "Update now" exists only when the page is served by `python -m elt.serve` on
