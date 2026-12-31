@@ -1,27 +1,14 @@
 services:
   postgres:
     image: postgres:16
-    container_name: nhl_postgres
     environment:
       POSTGRES_USER: nhluser
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env and set POSTGRES_PASSWORD}
       POSTGRES_DB: nhldb
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"   # this computer only
     volumes:
       - pgdata:/var/lib/postgresql/data
-
-  nhl_elt:
-    build: .
-    container_name: nhl_elt
-    depends_on:
-      - postgres
-    volumes:
-      - .:/app
-    working_dir: /app
-    environment:
-      - PYTHONPATH=/app  # 👈 makes `import elt` work
-      - PGHOST=postgres  # the database service above, by its compose name
 
 volumes:
   pgdata:

@@ -1,534 +1,186 @@
 """
-NHL -> CSV (player-season-team) EXTRACT ONLY
+NHL web API -> CSV, one season (EXTRACT ONLY)
+
+One request per team returns that team's skaters with the stats they earned
+on that team, so a traded player's split needs no extra work. Height, weight
+and birth details come from the team's roster, and from a per-player lookup
+for anyone no longer on it.
 """
 
-import os
 import logging
+import os
 import time
-from typing import Any, Dict, Optional
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
-import requests
 import pandas as pd
+import requests
 
-# -----------------------------------------------------------------------------
-# Logging
-# -----------------------------------------------------------------------------
-LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
-logging.basicConfig(
-    level=LOG_LEVEL,
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
-)
 logger = logging.getLogger("nhl_extract")
 
+WEB_URL = "https://api-web.nhle.com/v1"
+STATS_URL = "https://api.nhle.com/stats/rest/en"
+SOURCE = "api-web.nhle.com"
+DATASET = "club_stats_skaters"
+REGULAR_SEASON = 2
 
-def get_env_var(name: str, default: Optional[str] = None) -> str:
-    v = os.getenv(name, default)
-    if v is None:
-        raise RuntimeError(f"Missing required env var: {name}")
-    return v
+COLUMNS = [
+    "season_id", "team_id", "team_name", "player_id", "player_name", "position",
+    "games_played", "goals", "assists", "points", "pim", "plus_minus",
+    "birth_date", "birth_city", "height", "weight", "source", "dataset",
+]
+
+TEAMS = {
+    "ANA": "Anaheim Ducks", "BOS": "Boston Bruins", "BUF": "Buffalo Sabres",
+    "CAR": "Carolina Hurricanes", "CBJ": "Columbus Blue Jackets", "CGY": "Calgary Flames",
+    "CHI": "Chicago Blackhawks", "COL": "Colorado Avalanche", "DAL": "Dallas Stars",
+    "DET": "Detroit Red Wings", "EDM": "Edmonton Oilers", "FLA": "Florida Panthers",
+    "LAK": "Los Angeles Kings", "MIN": "Minnesota Wild", "MTL": "Montreal Canadiens",
+    "NJD": "New Jersey Devils", "NSH": "Nashville Predators", "NYI": "New York Islanders",
+    "NYR": "New York Rangers", "OTT": "Ottawa Senators", "PHI": "Philadelphia Flyers",
+    "PIT": "Pittsburgh Penguins", "SEA": "Seattle Kraken", "SJS": "San Jose Sharks",
+    "STL": "St. Louis Blues", "TBL": "Tampa Bay Lightning", "TOR": "Toronto Maple Leafs",
+    "UTA": "Utah Mammoth", "VAN": "Vancouver Canucks", "VGK": "Vegas Golden Knights",
+    "WPG": "Winnipeg Jets", "WSH": "Washington Capitals",
+}
 
 
-# -----------------------------------------------------------------------------
-# HTTP wrapper (RATE-LIMIT SAFE)
-# -----------------------------------------------------------------------------
 class HttpClient:
-    def __init__(
-        self,
-        session: Optional[requests.Session] = None,
-        timeout: int = 15,
-        min_interval: float = 0.35,  # ~3 req/sec
-    ):
-        self.session = session or requests.Session()
-        self.timeout = timeout
-        self.min_interval = min_interval
-        self._last_request_ts = 0.0
+    """GET JSON politely: a pause between requests, and a backoff on HTTP 429."""
 
-        # identify politely to NHL
+    def __init__(self, timeout: int = 15, min_interval: float = 0.35):
+        self.session = requests.Session()
         self.session.headers.update(
-            {
-                "User-Agent": "nhl-elt/1.0 (data engineering project)",
-                "Accept": "application/json",
-            }
+            {"User-Agent": "nhl-team-reliance/1.0 (data engineering project)", "Accept": "application/json"}
         )
+        self.timeout = timeout
+        self.min_interval = min_interval  # about three requests a second
+        self._last_request = 0.0
 
-    def _throttle(self):
-        elapsed = time.time() - self._last_request_ts
-        if elapsed < self.min_interval:
-            time.sleep(self.min_interval - elapsed)
-        self._last_request_ts = time.time()
-
-    def get_json(
-        self,
-        url: str,
-        params: Optional[Dict[str, Any]] = None,
-        retries: int = 7,
-        backoff: float = 2.0,
-    ) -> Dict[str, Any]:
+    def get_json(self, url: str, params: dict[str, Any] | None = None, retries: int = 7) -> dict:
         for attempt in range(retries):
-            self._throttle()
-
+            wait = self.min_interval - (time.time() - self._last_request)
+            if wait > 0:
+                time.sleep(wait)
+            self._last_request = time.time()
             resp = self.session.get(url, params=params or {}, timeout=self.timeout)
-
             if resp.status_code == 429:
-                sleep_for = backoff * (2 ** attempt)
-                logger.warning(
-                    "429 rate limit hit — retrying in %.1fs (attempt %d/%d)",
-                    sleep_for,
-                    attempt + 1,
-                    retries,
-                )
-                time.sleep(sleep_for)
+                pause = 2.0 * 2**attempt
+                logger.warning("Rate limited; retrying in %.0fs (%d/%d)", pause, attempt + 1, retries)
+                time.sleep(pause)
                 continue
-
             resp.raise_for_status()
             return resp.json()
-
         resp.raise_for_status()
+        return {}
 
 
-# -----------------------------------------------------------------------------
-# NHL API client
-# -----------------------------------------------------------------------------
-class NhlApiClient:
-    BASE_URL = "https://api.nhle.com/stats/rest/en"
-
-    def __init__(self, http: HttpClient):
-        self.http = http
-
-    def _skater_summary_page(self, season_id: str, game_type_id: str, start: int, limit: int):
-        return self.http.get_json(
-            f"{self.BASE_URL}/skater/summary",
-            params={
-                "isAggregate": "false",
-                "reportType": "season",
-                "isGame": "false",
-                "start": start,
-                "limit": limit,
-                "cayenneExp": f"gameTypeId={game_type_id} and seasonId={season_id}",
-            },
-        )
-
-    def fetch_all_skater_season_summary(self, season_id: str, game_type_id: str):
-        rows = []
-        start = 0
-        limit = 50  # ↓ safer page size
-
-        while True:
-            payload = self._skater_summary_page(season_id, game_type_id, start, limit)
-            page = payload.get("data", [])
-            rows.extend(page)
-
-            if len(rows) >= payload.get("total", 0) or not page:
-                break
-
-            start += len(page)
-            time.sleep(0.5)  # gentle pagination pacing
-
-        logger.info("Fetched %d skater season summary rows", len(rows))
-        return rows
-
-    def fetch_skater_team_summary(
-        self,
-        season_id: str,
-        game_type_id: str,
-        player_id: int,
-        team_abbrev: str,
-    ):
-        payload = self.http.get_json(
-            f"{self.BASE_URL}/skater/summary",
-            params={
-                "isAggregate": "false",
-                "reportType": "season",
-                "isGame": "false",
-                "start": 0,
-                "limit": 1,
-                "cayenneExp": (
-                    f"gameTypeId={game_type_id} "
-                    f"and seasonId={season_id} "
-                    f"and playerId={player_id} "
-                    f"and teamAbbrev='{team_abbrev}'"
-                ),
-            },
-        )
-
-        data = payload.get("data", [])
-        return data[0] if data else None
-
-    def _skater_bios_page(self, season_id: str, start: int, limit: int):
-        return self.http.get_json(
-            f"{self.BASE_URL}/skater/bios",
-            params={
-                "start": start,
-                "limit": limit,
-                "cayenneExp": f"seasonId={season_id}",
-            },
-        )
-
-    def fetch_all_skater_bios(self, season_id: str):
-        rows = []
-        start = 0
-        limit = 50  # ↓ safer page size
-
-        while True:
-            payload = self._skater_bios_page(season_id, start, limit)
-            page = payload.get("data", [])
-            rows.extend(page)
-
-            if len(rows) >= payload.get("total", 0) or not page:
-                break
-
-            start += len(page)
-            time.sleep(0.5)
-
-        logger.info("Fetched %d skater bios rows", len(rows))
-        return rows
-
-    def fetch_skater_bios_by_player_id(self, player_id: int):
-        payload = self.http.get_json(
-            f"{self.BASE_URL}/skater/bios",
-            params={
-                "start": 0,
-                "limit": 5,
-                "cayenneExp": f"playerId={player_id}",
-            },
-        )
-
-        data = payload.get("data", [])
-        return data[0] if data else None
+def name(value) -> str | None:
+    """The web API wraps names as {"default": "..."}."""
+    return value.get("default") if isinstance(value, dict) else value
 
 
-# -----------------------------------------------------------------------------
-# Extract / Transform (UNCHANGED LOGIC)
-# -----------------------------------------------------------------------------
-class NhlExtractService:
-    TARGET_COLUMNS = [
-        "season_id",
-        "team_id",
-        "team_name",
-        "player_id",
-        "player_name",
-        "position",
-        "games_played",
-        "goals",
-        "assists",
-        "points",
-        "pim",
-        "plus_minus",
-        "birth_date",
-        "birth_city",
-        "height",
-        "weight",
-        "source",
-        "dataset",
-    ]
+def stat_rows(http: HttpClient, season_id: int, teams: dict[str, str]) -> list[dict]:
+    rows = []
+    for team_id, team_name in teams.items():
+        try:
+            payload = http.get_json(f"{WEB_URL}/club-stats/{team_id}/{season_id}/{REGULAR_SEASON}")
+        except requests.HTTPError as e:  # a team that did not exist that season answers 404
+            logger.warning("No club stats for %s in %s (%s)", team_id, season_id, e)
+            continue
+        for s in payload.get("skaters", []):
+            rows.append(
+                {
+                    "season_id": season_id,
+                    "team_id": team_id,
+                    "team_name": team_name,
+                    "player_id": s["playerId"],
+                    "player_name": f"{name(s['firstName'])} {name(s['lastName'])}",
+                    "position": s["positionCode"],
+                    "games_played": s["gamesPlayed"],
+                    "goals": s["goals"],
+                    "assists": s["assists"],
+                    "points": s["points"],
+                    "pim": s["penaltyMinutes"],
+                    "plus_minus": s["plusMinus"],
+                }
+            )
+    return rows
 
-    TEAM_ABBREV_TO_NAME = {
-        "ANA": "Anaheim Ducks",
-        "ARI": "Arizona Coyotes",
-        "BOS": "Boston Bruins",
-        "BUF": "Buffalo Sabres",
-        "CAR": "Carolina Hurricanes",
-        "CBJ": "Columbus Blue Jackets",
-        "CGY": "Calgary Flames",
-        "CHI": "Chicago Blackhawks",
-        "COL": "Colorado Avalanche",
-        "DAL": "Dallas Stars",
-        "DET": "Detroit Red Wings",
-        "EDM": "Edmonton Oilers",
-        "FLA": "Florida Panthers",
-        "LAK": "Los Angeles Kings",
-        "MIN": "Minnesota Wild",
-        "MTL": "Montreal Canadiens",
-        "NJD": "New Jersey Devils",
-        "NSH": "Nashville Predators",
-        "NYI": "New York Islanders",
-        "NYR": "New York Rangers",
-        "OTT": "Ottawa Senators",
-        "PHI": "Philadelphia Flyers",
-        "PIT": "Pittsburgh Penguins",
-        "SEA": "Seattle Kraken",
-        "SJS": "San Jose Sharks",
-        "STL": "St. Louis Blues",
-        "TBL": "Tampa Bay Lightning",
-        "TOR": "Toronto Maple Leafs",
-        "VAN": "Vancouver Canucks",
-        "VGK": "Vegas Golden Knights",
-        "WPG": "Winnipeg Jets",
-        "UTA": "Utah Mammoth",
-        "WSH": "Washington Capitals",
+
+def bio_from(person: dict) -> dict:
+    return {
+        "birth_date": person.get("birthDate"),
+        "birth_city": name(person.get("birthCity")),
+        "height": person.get("heightInInches"),
+        "weight": person.get("weightInPounds"),
     }
 
-    def __init__(self, api: NhlApiClient):
-        self.api = api
 
-    def build_player_season_df(self, season_id: str, game_type_id: str) -> pd.DataFrame:
-        # 🔒 ALL ORIGINAL LOGIC RETAINED
-        summary_rows = self.api.fetch_all_skater_season_summary(season_id, game_type_id)
-        bios_rows = self.api.fetch_all_skater_bios(season_id)
+def roster_bios(http: HttpClient, season_id: int, teams: dict[str, str]) -> dict[int, dict]:
+    bios = {}
+    for team_id in teams:
+        try:
+            roster = http.get_json(f"{WEB_URL}/roster/{team_id}/{season_id}")
+        except requests.HTTPError as e:
+            logger.warning("No roster for %s in %s (%s)", team_id, season_id, e)
+            continue
+        for group in ("forwards", "defensemen"):
+            for person in roster.get(group, []):
+                bios[person["id"]] = bio_from(person)
+    return bios
 
-        summary = pd.DataFrame(summary_rows)
 
-        df = pd.DataFrame()
-        df["season_id"] = summary["seasonId"]
-        df["player_id"] = summary["playerId"]
-        df["position"] = summary["positionCode"]
-        df["team_id"] = summary["teamAbbrevs"].str.split(",")
+def build_season_df(http: HttpClient, season_id: int, teams: dict[str, str] | None = None) -> pd.DataFrame:
+    teams = teams or TEAMS
+    rows = stat_rows(http, season_id, teams)
+    if not rows:
+        raise RuntimeError(f"No skater rows came back for season {season_id}")
+    bios = roster_bios(http, season_id, teams)
+    missing = sorted({r["player_id"] for r in rows} - set(bios))
+    logger.info("Looking up %d players who are on no current roster", len(missing))
+    for player_id in missing:
+        try:
+            bios[player_id] = bio_from(http.get_json(f"{WEB_URL}/player/{player_id}/landing"))
+        except requests.HTTPError as e:
+            logger.warning("No bio for player %s (%s)", player_id, e)
+            bios[player_id] = {}
+    for r in rows:
+        r.update(bios.get(r["player_id"], {}))
+        r["source"] = SOURCE
+        r["dataset"] = DATASET
+    df = pd.DataFrame(rows).reindex(columns=COLUMNS)
+    for col in ("height", "weight"):
+        df[col] = pd.to_numeric(df[col], errors="coerce").round(0).astype("Int64")
+    return df.drop_duplicates(subset=["season_id", "team_id", "player_id"])
 
-        df = df.explode("team_id")
 
-        df["games_played"] = summary["gamesPlayed"]
-        df["goals"] = summary["goals"]
-        df["assists"] = summary["assists"]
-        df["points"] = summary["points"]
-        df["pim"] = summary["penaltyMinutes"]
-        df["plus_minus"] = summary["plusMinus"]
+def season_csv_path(season_id: int) -> Path:
+    return Path(os.getenv("NHL_DATA_DIR", "./data/extracted")) / f"skaters_{season_id}.csv"
 
-        traded_player_ids = (
-            df.groupby("player_id")["team_id"]
-            .nunique()
-            .loc[lambda s: s > 1]
-            .index
+
+def extract_season(season_id: int, http: HttpClient | None = None) -> Path:
+    http = http or HttpClient()
+    df = build_season_df(http, season_id)
+    path = season_csv_path(season_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+    logger.info("Wrote %d rows to %s", len(df), path)
+    return path
+
+
+def season_calendar(http: HttpClient) -> list[dict]:
+    """Every season the league lists, as {id, start, end} with aware datetimes."""
+    out = []
+    for s in http.get_json(f"{STATS_URL}/season").get("data", []):
+        if not (s.get("startDate") and s.get("regularSeasonEndDate")):
+            continue
+        out.append(
+            {
+                "id": s["id"],
+                "start": datetime.fromisoformat(s["startDate"]).replace(tzinfo=timezone.utc),
+                "end": datetime.fromisoformat(s["regularSeasonEndDate"]).replace(tzinfo=timezone.utc),
+            }
         )
-
-        traded_rows = df[df["player_id"].isin(traded_player_ids)][
-            ["player_id", "team_id"]
-        ].drop_duplicates()
-
-        logger.info(
-            "Fetching team-specific stats for %d traded player/team combinations",
-            len(traded_rows),
-        )
-
-        team_stat_rows = []
-
-        for _, row in traded_rows.iterrows():
-            team_summary = self.api.fetch_skater_team_summary(
-                season_id=str(season_id),
-                game_type_id=game_type_id,
-                player_id=int(row["player_id"]),
-                team_abbrev=row["team_id"],
-            )
-
-            if not team_summary:
-                continue
-
-            team_stat_rows.append(
-                {
-                    "player_id": row["player_id"],
-                    "team_id": row["team_id"],
-                    "games_played": team_summary["gamesPlayed"],
-                    "goals": team_summary["goals"],
-                    "assists": team_summary["assists"],
-                    "points": team_summary["points"],
-                    "pim": team_summary["penaltyMinutes"],
-                    "plus_minus": team_summary["plusMinus"],
-                }
-            )
-
-        if team_stat_rows:
-            team_stats_df = pd.DataFrame(team_stat_rows)
-            df = df.merge(
-                team_stats_df,
-                on=["player_id", "team_id"],
-                how="left",
-                suffixes=("", "_team"),
-            )
-
-            for col in ["games_played", "goals", "assists", "points", "pim", "plus_minus"]:
-                df[col] = df[f"{col}_team"].fillna(df[col])
-                df.drop(columns=[f"{col}_team"], inplace=True)
-
-        bios = (
-            pd.DataFrame(bios_rows)
-            .rename(
-                columns={
-                    "playerId": "player_id",
-                    "skaterFullName": "player_name",
-                    "birthDate": "birth_date",
-                    "birthCity": "birth_city",
-                    "height": "height",
-                    "weight": "weight",
-                }
-            )
-            .drop_duplicates(subset=["player_id"])
-        )
-
-        df = df.merge(
-            bios[
-                ["player_id", "player_name", "birth_date", "birth_city", "height", "weight"]
-            ],
-            on="player_id",
-            how="left",
-        )
-
-        # ------------------------------------------------------------------
-        # PATCH: backfill missing bios via per-player lookup
-        # ------------------------------------------------------------------
-        missing_bio_ids = (
-            df.loc[df["player_name"].isna(), "player_id"]
-            .dropna()
-            .unique()
-            .astype(int)
-        )
-
-        if len(missing_bio_ids) > 0:
-            logger.warning(
-                "Backfilling bios for %d players missing season bios",
-                len(missing_bio_ids),
-            )
-
-        fallback_rows = []
-        for pid in missing_bio_ids:
-            bio = self.api.fetch_skater_bios_by_player_id(pid)
-            if not bio:
-                continue
-
-            fallback_rows.append(
-                {
-                    "player_id": pid,
-                    "player_name": bio.get("skaterFullName"),
-                    "birth_date": bio.get("birthDate"),
-                    "birth_city": bio.get("birthCity"),
-                    "height": bio.get("height"),
-                    "weight": bio.get("weight"),
-                }
-            )
-
-        if fallback_rows:
-            fallback_df = pd.DataFrame(fallback_rows)
-
-            df = df.merge(
-                fallback_df,
-                on="player_id",
-                how="left",
-                suffixes=("", "_fb"),
-            )
-
-            for col in [
-                "player_name",
-                "birth_date",
-                "birth_city",
-                "height",
-                "weight",
-            ]:
-                df[col] = df[col].fillna(df[f"{col}_fb"])
-                df.drop(columns=[f"{col}_fb"], inplace=True)
-
-        df["team_name"] = df["team_id"].map(self.TEAM_ABBREV_TO_NAME)
-        df["season_id"] = pd.to_numeric(season_id)
-        df["source"] = "api.nhle.com"
-        df["dataset"] = "skater_season_summary"
-        
-        # --- Ensure counting/stat numeric columns are integers (no decimals) ---
-        # Convert all numeric columns *except* IDs/keys to pandas nullable Int64.
-        # This avoids "12.0" in the CSV while keeping missing values as blank.
-        key_cols = {"season_id", "team_id", "player_id"}
-
-        numeric_cols = [
-            c for c in df.columns
-            if c not in key_cols and pd.api.types.is_numeric_dtype(df[c])
-        ]
-
-        for c in numeric_cols:
-            df[c] = pd.to_numeric(df[c], errors="coerce").round(0).astype("Int64")
-        # ---------------------------------------------------------------------
-
-        for col in self.TARGET_COLUMNS:
-            if col not in df.columns:
-                df[col] = None
-
-        df = df[self.TARGET_COLUMNS]
-        df = df.drop_duplicates(subset=["season_id", "team_id", "player_id"])
-
-        logger.info("Final dataframe shape: %s", df.shape)
-        return df
-
-
-
-# -----------------------------------------------------------------------------
-# Writer
-# -----------------------------------------------------------------------------
-class CsvWriter:
-    def __init__(self, path: str):
-        self.path = path
-
-    def write(self, df: pd.DataFrame):
-        os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        df.to_csv(self.path, index=False)
-        logger.info("✅ Wrote CSV to %s", self.path)
-
-
-# -----------------------------------------------------------------------------
-# Entrypoint
-# -----------------------------------------------------------------------------
-def main():
-    output_path = os.getenv("OUTPUT_CSV_PATH", "./data/extracted/extracted.csv")
-    season_id = get_env_var("NHL_SEASON_ID", "20242025")
-    game_type_id = get_env_var("NHL_GAME_TYPE_ID", "2")
-
-    http = HttpClient()
-    api = NhlApiClient(http)
-    service = NhlExtractService(api)
-    writer = CsvWriter(output_path)
-
-    df = service.build_player_season_df(season_id, game_type_id)
-    writer.write(df)
-
-
-if __name__ == "__main__":
-    main()
-
-
-def test_all_players_in_api_are_present_in_csv_by_player_id():
-    """
-    Verify that every skater who played at least one game in season 2024–25
-    (per NHL stats API) has at least one row in the extracted CSV.
-
-    IMPORTANT: This check is by player_id only, so duplicates in the CSV
-    (e.g., traded players with multiple team rows) are fine.
-    """
-    from pathlib import Path
-    import pandas as pd
-
-    from elt.extract import HttpClient, NhlApiClient
-
-    # ----------------------------
-    # Load extracted CSV
-    # ----------------------------
-    csv_path = Path("data/extracted/extracted.csv")
-    assert csv_path.exists(), f"Missing extracted CSV at {csv_path.resolve()}"
-
-    df = pd.read_csv(csv_path)
-
-    # Unique player_ids present in the CSV (traded players will still only count once here)
-    csv_player_ids = set(df["player_id"].dropna().astype(int).unique())
-
-    # ----------------------------
-    # Fetch authoritative list from NHL API (one call)
-    # ----------------------------
-    http = HttpClient()
-    api = NhlApiClient(http)
-
-    SEASON_ID = "20242025"
-    GAME_TYPE_ID = "2"  # regular season
-
-    api_rows = api.fetch_all_skater_season_summary(SEASON_ID, GAME_TYPE_ID)
-
-    # Unique player_ids from API; filter to those who actually played (gamesPlayed > 0)
-    api_player_ids = {
-        int(row["playerId"])
-        for row in api_rows
-        if row.get("gamesPlayed", 0) and int(row["gamesPlayed"]) > 0
-    }
-
-    assert api_player_ids, "API returned zero players — test setup is broken"
-
-    # ----------------------------
-    # Assert coverage: every API player_id must exist in CSV
-    # ----------------------------
-    missing = sorted(api_player_ids - csv_player_ids)
-
-    assert not missing, (
-        f"{len(missing)} players who played in {SEASON_ID} are missing from CSV. "
-        f"Examples: {missing[:10]}"
-    )
+    return sorted(out, key=lambda s: s["id"])

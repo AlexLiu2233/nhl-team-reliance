@@ -8,20 +8,15 @@ twice leaves the same rows, and a row the source has since dropped goes too.
 
 import csv
 import logging
-import os
 from pathlib import Path
 
 import psycopg
 
-from elt.db import SQL_DIR, connect, run_sql_file
+from elt.db import SQL_DIR, run_sql_file
+from elt.extract import COLUMNS
 
 logger = logging.getLogger("nhl_load")
 
-COLUMNS = [
-    "season_id", "team_id", "team_name", "player_id", "player_name", "position",
-    "games_played", "goals", "assists", "points", "pim", "plus_minus",
-    "birth_date", "birth_city", "height", "weight", "source", "dataset",
-]
 KEY = ["season_id", "team_id", "player_id"]
 
 UPSERT = """
@@ -74,15 +69,3 @@ def load_seasons(conn: psycopg.Connection, seasons: list[tuple[int, str, str]]) 
         )
     conn.commit()
     return len(seasons)
-
-
-def main():
-    logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper())
-    csv_path = Path(os.getenv("OUTPUT_CSV_PATH", "./data/extracted/extracted.csv"))
-    with connect() as conn:
-        n = load(conn, csv_path)
-    logger.info("Loaded %d rows into raw_skater_season", n)
-
-
-if __name__ == "__main__":
-    main()
