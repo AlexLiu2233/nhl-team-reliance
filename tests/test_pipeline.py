@@ -195,6 +195,10 @@ def test_team_reliance_query(conn, csv_path):
     assert float(aces["top_player_share"]) == round(100 * 70 / 127, 1)
     assert float(aces["top_three_share"]) == round(100 * 120 / 127, 1)
     assert aces["games_played"] == 82
+    assert aces["team_id"] == "AAA"
+    assert aces["top_three"] == [
+        {"name": "Sam Sniper", "points": 70}, {"name": "Dee Defender", "points": 30}, {"name": "Pat Traded", "points": 20},
+    ]
     # Highest reliance first: Bea Scorer has 80 of the Bears' 95.
     assert rows[0][1] == "Beta Bears"
 
@@ -309,6 +313,43 @@ def test_web_extract_builds_the_csv_columns_without_the_network():
     assert rows.loc[1, "player_name"] == "Pat Traded" and rows.loc[1, "birth_city"] == "Surrey"
     assert rows.loc[2, "height"] == 73 and rows.loc[2, "team_name"] == "Alpha Aces"
     assert not df.isna().any().any()
+
+
+def test_extract_skips_a_missing_team_but_stops_on_a_server_error():
+    import requests
+
+    from elt.extract import stat_rows
+
+    def http_failing_with(status):
+        class FakeHttp:
+            def get_json(self, url, params=None, **_):
+                if "/club-stats/AAA/" in url:
+                    return {"skaters": []}
+                response = requests.Response()
+                response.status_code = status
+                raise requests.HTTPError(f"{status} for {url}", response=response)
+        return FakeHttp()
+
+    teams = {"AAA": "Alpha Aces", "BBB": "Beta Bears"}
+    # 404: the team did not exist that season, so the rest of the league still loads.
+    assert stat_rows(http_failing_with(404), 20242025, teams) == []
+    # Anything else would leave a team off the page without saying so.
+    with pytest.raises(requests.HTTPError):
+        stat_rows(http_failing_with(500), 20242025, teams)
+
+
+def test_report_page_is_replaced_whole(conn, two_season_csv, tmp_path):
+    from elt.load import load_seasons
+    from elt.report import build
+
+    load(conn, two_season_csv)
+    load_seasons(conn, [(20252026, "2025-10-07", "2026-04-17")])
+    transform(conn)
+    out = tmp_path / "index.html"
+    out.write_text("old page", encoding="utf-8")
+    build(conn, out)
+    assert "old page" not in out.read_text(encoding="utf-8")
+    assert [p.name for p in tmp_path.iterdir() if p.suffix == ".tmp"] == []
 
 
 def test_password_is_read_from_the_env_file(tmp_path):

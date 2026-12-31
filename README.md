@@ -7,7 +7,15 @@ does not follow hockey.
 ![The page: all 32 teams ranked by the share of points earned by their top scorer](docs/page.png)
 
 It covers the season being played and the two before it. Each bar is a team's
-current share; the diamond is where the same team stood the season before.
+current share; the diamond is where the same team stood the season before, and
+the number at the end of the row is the change between them. The thin line
+marks the middle team.
+
+On the page you can switch season, switch between the top scorer and the top
+three, order the teams by share, by change since last season or by name, and
+select a team for its three scorers and its rank. The address records the
+view (`#season=2025-26&metric=three&sort=change&team=EDM`), so it can be
+bookmarked and survives an update.
 
 ## How it works
 
@@ -67,7 +75,7 @@ docker compose exec postgres psql -U nhluser -d nhldb
 python -m pytest tests
 ```
 
-22 tests. They run against the real Postgres in a throwaway schema, so they
+24 tests. They run against the real Postgres in a throwaway schema, so they
 never touch loaded data, and they are skipped if the database is not running.
 The extractor and the local server are tested without the network.
 
@@ -77,6 +85,8 @@ The extractor and the local server are tested without the network.
   the page shows shares of points credited, not shares of goals.
 - Early in a season the shares swing widely; a few games are a small sample.
 - Goalies are not included.
+- If the NHL's service fails for any team during an update, the update stops
+  and the page is left as it was, so the page never shows a partial league.
 - The league's calendar comes from a second NHL service
   (`api.nhle.com/stats/rest`). Its season-filtered stats requests stopped
   working in December 2026, which is why stats come from the web API.
